@@ -1,0 +1,568 @@
+<title>Earnings Call Signal Anatomy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column; each JSON field is a "field sheet" = 4 plain-word facts beside its figure. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #161a21; --ink-2: #5b6372; --line: #e3e6eb; --axis: #c2c7cf;
+  --accent: #1f4fa8; --accent-wash: #e8eefa;
+  --pos: #257de0; --neu: #c9ced6; --neu-ink: #3a404b; --cau: #ec4647;
+  --ord-1: #9aa3b0; --ord-2: #f2a600; --ord-3: #dc3c3d;
+  --mark: #ffe9a8; --code-bg: #0f1724; --code-ink: #dfe6f1;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1117; --surface: #171b23; --ink: #eceff4; --ink-2: #9aa3b2; --line: #2a303b; --axis: #474f5c;
+  --accent: #7ea6f0; --accent-wash: #1c2740;
+  --pos: #338ced; --neu: #4a515d; --neu-ink: #e6e9ee; --cau: #eb6263;
+  --ord-1: #6c7584; --ord-2: #d28e05; --ord-3: #eb6263;
+  --mark: #5a4a12; --code-bg: #0a0d13; --code-ink: #dfe6f1; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e1117; --surface: #171b23; --ink: #eceff4; --ink-2: #9aa3b2; --line: #2a303b; --axis: #474f5c;
+  --accent: #7ea6f0; --accent-wash: #1c2740;
+  --pos: #338ced; --neu: #4a515d; --neu-ink: #e6e9ee; --cau: #eb6263;
+  --ord-1: #6c7584; --ord-2: #d28e05; --ord-3: #eb6263;
+  --mark: #5a4a12; --code-bg: #0a0d13; --code-ink: #dfe6f1; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--f-body); }
+.wrap { max-width: 880px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.02em; }
+h2 { font-size: 25px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font: 500 12px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 18px; color: var(--ink-2); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+section { display: flex; flex-direction: column; gap: 18px; padding-block: 36px; border-top: 1px solid var(--line); }
+header { display: flex; flex-direction: column; gap: 16px; padding-bottom: 32px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.88em; }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.note { font-size: 14px; color: var(--ink-2); border-left: 2px solid var(--line); padding-left: 12px; }
+
+.source-chip { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.source-chip b { font-family: var(--f-mono); font-weight: 500; color: var(--ink); background: var(--accent-wash); padding: 2px 8px; border-radius: 4px; }
+
+/* prompt anatomy */
+.prompt { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; font-size: 14.5px; line-height: 1.75; }
+.prompt span { border-radius: 3px; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.k-role { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.k-count { background: color-mix(in srgb, #00b894 22%, transparent); }
+.k-class { background: color-mix(in srgb, #6a4ce2 18%, transparent); }
+.k-score { background: color-mix(in srgb, #f2a600 24%, transparent); }
+.k-cmp { background: color-mix(in srgb, #ee7fac 24%, transparent); }
+.k-rule { background: color-mix(in srgb, var(--ink-2) 18%, transparent); }
+.keyrow { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--ink-2); }
+.keyrow span { display: inline-flex; align-items: center; gap: 6px; }
+.keyrow i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tablebox { overflow-x: auto; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 12px var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); }
+td:first-child { white-space: nowrap; font-weight: 600; }
+
+/* field sheet */
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.facts div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.facts dt { font: 500 11.5px var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+.facts dd { margin: 0; font-size: 14.5px; }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+.fieldname { font-family: var(--f-mono); font-size: 14px; color: var(--accent); }
+
+figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+figcaption { display: flex; flex-direction: column; gap: 4px; }
+figcaption .ft { font: 600 15px var(--f-display); }
+figcaption .fs { font-size: 13px; color: var(--ink-2); }
+.howto { font-size: 13px; color: var(--ink-2); background: var(--bg); border-radius: 6px; padding: 10px 12px; }
+.howto b { color: var(--ink); font-weight: 600; }
+svg text { font-family: var(--f-body); fill: var(--ink-2); }
+.chart svg { font-size: 12px; }
+svg .ink { fill: var(--ink); }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart.wide svg { min-width: 620px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* badges */
+.badge-row { display: flex; flex-direction: column; gap: 8px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.badge-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.badge-row:first-child { padding-top: 0; }
+.badge-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.track { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { font: 500 12.5px var(--f-mono); padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--axis); color: var(--ink-2); }
+.opt.on { background: var(--accent); border: 1px solid var(--accent); color: var(--surface); }
+.opt.on::before { content: "✓ "; }
+.evidence { font-size: 13.5px; color: var(--ink-2); }
+.evidence q { color: var(--ink); }
+
+/* quotes */
+.quote { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.quote:last-child { border-bottom: 0; padding-bottom: 0; }
+.quote:first-child { padding-top: 0; }
+.qn { font: 600 22px var(--f-display); color: var(--cau); line-height: 1.2; }
+.qtext { font-size: 16px; line-height: 1.55; }
+.qtext .ctx { color: var(--ink-2); }
+.qtext mark { background: var(--mark); color: var(--ink); padding: 0 2px; border-radius: 2px; }
+.qmeta { font: 12.5px var(--f-mono); color: var(--ink-2); display: flex; gap: 12px; flex-wrap: wrap; }
+.qwhy { font-size: 13.5px; color: var(--ink-2); }
+
+/* then vs now */
+.shift { display: grid; grid-template-columns: 150px minmax(0,1fr) minmax(0,1fr); gap: 0; font-size: 14px; }
+.shift > div { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.shift .h { font: 500 11.5px var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.shift .lab { font-weight: 600; }
+.shift .now { color: var(--ink); }
+.shift .then { color: var(--ink-2); }
+@media (max-width: 560px) { .shift { grid-template-columns: 1fr 1fr; } .shift .lab { grid-column: 1 / -1; border-bottom: 0; padding-bottom: 0; } .shift .h.lab { display: none; } }
+.verdict { font-size: 17px; line-height: 1.5; border-left: 3px solid var(--accent); padding-left: 14px; }
+
+pre.json { background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 18px; overflow-x: auto; font: 12.5px/1.6 var(--f-mono); margin: 0; }
+.json .k { color: #8fb8ff; } .json .s { color: #b8e0a0; } .json .n { color: #ffcf7a; }
+
+dl.gloss { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 28px; margin: 0; }
+dl.gloss div { min-width: 0; }
+dl.gloss dt { font-weight: 600; font-family: var(--f-display); }
+dl.gloss dd { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 640px) { dl.gloss { grid-template-columns: 1fr; } }
+
+.pitfalls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.pitfalls div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+@media (max-width: 640px) { .pitfalls { grid-template-columns: 1fr; } }
+
+#tip { position: fixed; pointer-events: none; z-index: 20; max-width: 320px; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; }
+[data-tip] { cursor: default; }
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Agent project · part 1 · reading the prompt</span>
+  <h1>Earnings Call Signal Anatomy</h1>
+  <p class="lede">What the "buy-side NLP analyst" prompt asks for, field by field, with a worked example and a figure for every output. This is the seed of the earnings-call analyst agent.</p>
+  <div class="source-chip">Example used: <b>Ardent Motion Systems (ARDM), Q3 FY2026 call</b> a synthetic transcript written for teaching. The company, people and numbers are invented, so every figure here can be checked against the text.</div>
+</header>
+
+<section>
+  <span class="eyebrow">1 · The prompt, colour-coded</span>
+  <h2>Five kinds of work hide in one paragraph</h2>
+  <div class="keyrow">
+    <span><i class="k-role"></i>Role and context</span>
+    <span><i class="k-count"></i>Count or extract</span>
+    <span><i class="k-class"></i>Classify into a fixed list</span>
+    <span><i class="k-score"></i>Score on a scale</span>
+    <span><i class="k-cmp"></i>Compare with last quarter</span>
+    <span><i class="k-rule"></i>Rules for the output</span>
+  </div>
+  <div class="prompt">
+    <span class="k-role">You are a buy-side equity analyst specializing in quantitative NLP signal extraction for a long/short fundamental fund.</span>
+    Analyze the earnings call transcript provided and return a structured JSON object with the following fields:
+    <span class="k-score">overall_sentiment_score (float 0-10 where 10 is exuberant and 0 is dire)</span>,
+    <span class="k-score">tone_breakdown (positive%, neutral%, cautious% summing to 100)</span>,
+    <span class="k-count">hedge_word_count (count occurrences of: challenging, headwinds, softness, uncertainty, cautious, normalization, elongated, mixed, choppy, transitory)</span>,
+    <span class="k-class">guidance_direction (one of: raised, reaffirmed, lowered, withdrawn, not_provided)</span>,
+    <span class="k-class">capex_tone (one of: accelerating, maintained, decelerating, paused)</span>,
+    <span class="k-score">q_and_a_defensiveness_score (float 0-10 measuring how often management deflects, redirects, or provides non-answers to analyst questions)</span>,
+    <span class="k-count">top_three_cautious_phrases (array of exact quotes with surrounding context of 15 words each, plus the speaker and timestamp if available)</span>,
+    <span class="k-class">forward_looking_specificity (one of: quantitative_guidance, qualitative_only, refused_to_guide)</span>, and
+    <span class="k-cmp">biggest_narrative_shift_vs_prior_quarter (one sentence identifying the most material change in framing)</span>.
+    <span class="k-rule">Score conservatively: do not inflate sentiment for boilerplate optimism. Return only the JSON object with no preamble, postamble, or markdown fences.</span>
+  </div>
+  <div class="tablebox"><table>
+    <thead><tr><th>Task type</th><th>Fields</th><th>Who should do it in the agent</th></tr></thead>
+    <tbody>
+      <tr><td>Count / extract</td><td>hedge_word_count, top_three_cautious_phrases</td><td>Code counts exactly. The LLM picks the three quotes, code checks they really appear in the text.</td></tr>
+      <tr><td>Classify</td><td>guidance_direction, capex_tone, forward_looking_specificity</td><td>LLM, forced to choose from the list and to cite the sentence it used.</td></tr>
+      <tr><td>Score</td><td>overall_sentiment_score, tone_breakdown, q_and_a_defensiveness_score</td><td>LLM with a written rubric, so the same call gets the same score every time.</td></tr>
+      <tr><td>Compare</td><td>biggest_narrative_shift_vs_prior_quarter</td><td>LLM, but only if it is also given last quarter's call. The prompt forgets to supply it, so the agent must fetch it.</td></tr>
+      <tr><td>Output rules</td><td>conservative scoring, JSON only</td><td>Code validates the JSON (types, allowed values, sums to 100) and retries on failure.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">The final outcome is one JSON object per company per quarter. On its own it is a description. It becomes a trading signal when the fund compares it with the same company's previous quarters and with other companies: long the names whose language improves, short the names whose language deteriorates.</p>
+</section>
+
+<section>
+  <span class="eyebrow">2 · Words you need first</span>
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <div><dt>Earnings call</dt><dd>A quarterly conference call where the CEO and CFO present results, then answer questions from analysts. The Q&A is unscripted, which is why it leaks the most information.</dd></div>
+    <div><dt>Buy-side vs sell-side</dt><dd>Buy-side analysts work for funds that invest money. Sell-side analysts work for banks and publish research; they are the ones asking questions on the call.</dd></div>
+    <div><dt>Long/short fund</dt><dd>A fund that buys (goes long) stocks it expects to rise and borrows and sells (shorts) stocks it expects to fall. It needs signals that separate good from bad companies, not just "the market will go up".</dd></div>
+    <div><dt>Fundamental</dt><dd>The fund judges companies by their business (sales, profits, plans), as opposed to price patterns alone.</dd></div>
+    <div><dt>Guidance</dt><dd>Management's own forecast for future results, e.g. "full-year revenue of $2.10 to $2.20 billion". Raising it is good news, lowering it is bad news, and the market reacts strongly to both.</dd></div>
+    <div><dt>Capex</dt><dd>Capital expenditure: money spent on factories, machines and buildings. Companies spend more when they expect demand to grow, so cutting capex signals less confidence.</dd></div>
+    <div><dt>Hedge words</dt><dd>Words managers use to soften bad news without saying it plainly: "softness" instead of "falling sales", "normalization" instead of "customers stopped ordering".</dd></div>
+    <div><dt>Book-to-bill</dt><dd>New orders received divided by revenue shipped. Above 1 means the order book is growing; below 1 means it is shrinking.</dd></div>
+    <div><dt>Backlog</dt><dd>Orders already received but not yet delivered. Revenue that is "in the bag".</dd></div>
+    <div><dt>Basis point (bp)</dt><dd>One hundredth of a percent. Gross margin "down 80 basis points" means down 0.8 percentage points.</dd></div>
+    <div><dt>Gross margin</dt><dd>Share of revenue left after paying for making the product. Falls when prices drop or factories run below capacity.</dd></div>
+    <div><dt>Safe harbor statement</dt><dd>The legal sentence at the start of every call saying forecasts may be wrong. It contains words like "uncertainties" that mean nothing about this quarter.</dd></div>
+  </dl>
+</section>
+
+<section id="f-sent">
+  <span class="eyebrow">3 · Score</span>
+  <h2>Overall sentiment</h2>
+  <span class="fieldname">overall_sentiment_score: 3.8</span>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>One number for how good or bad the call sounds overall, from 0 (dire) to 10 (exuberant). 5 is balanced.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>It is the quickest way to rank hundreds of calls. The change from last quarter matters more than the level.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It weighs the substance (results, guidance, orders) and ignores stock phrases such as "never been stronger" because the prompt says to score conservatively.</dd></div>
+    <div><dt>Output</dt><dd>A float, here <code>3.8</code>. Revenue grew and cooling is booming, but orders shrank, guidance slid to the low end and capex was cut.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">Sentiment gauge: ARDM sits in the cautious band</span><span class="fs">0–10 scale, five bands of width 2. The needle shows the conservative score; the grey tick shows what a naive reader who counts every upbeat sentence might give.</span></figcaption>
+    <div class="chart" id="gauge"></div>
+    <div class="howto"><b>How to read it:</b> red bands are bad news, blue bands are good news, grey is balanced. The gap between the grey tick and the needle is the "boilerplate optimism" the prompt tells the model to ignore.</div>
+  </figure>
+</section>
+
+<section id="f-tone">
+  <span class="eyebrow">4 · Score</span>
+  <h2>Tone breakdown</h2>
+  <span class="fieldname">tone_breakdown: {"positive": 34, "neutral": 33, "cautious": 33}</span>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>What share of management's words is upbeat, factual, or cautious. The three numbers add to 100.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>A rising cautious share often comes before a guidance cut. Splitting by section shows where the caution lives.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It labels each sentence positive, neutral or cautious, then weights by length. Here we labelled by hand and skipped analysts and the legal disclaimer.</dd></div>
+    <div><dt>Output</dt><dd>Three percentages. A single number hides the pattern below: the Q&A is more positive than the script.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">Share of management words by tone</span><span class="fs">100% stacked bars, word-weighted, analyst questions and safe-harbor text excluded</span></figcaption>
+    <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neu)"></i>Neutral</span><span><i style="background:var(--cau)"></i>Cautious</span></div>
+    <div class="chart" id="tone"></div>
+    <div class="howto"><b>How to read it:</b> each bar is 100% of the words in that part of the call. The Q&A looks more positive, but most of that positive talk is management changing the subject to cooling when asked about weak orders (see the defensiveness figure).</div>
+  </figure>
+  <figure>
+    <figcaption><span class="ft">Tone ribbon: every sentence along the call</span><span class="fs">One tick per sentence, placed at its time in the call (minutes). Hover a tick to read the sentence.</span></figcaption>
+    <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neu)"></i>Neutral</span><span><i style="background:var(--cau)"></i>Cautious</span></div>
+    <div class="chart wide" id="ribbon"></div>
+    <div class="howto"><b>How to read it:</b> read left to right like a recording. The red cluster in the CFO row around minute 7 is the guidance and capex section. Gaps in a row are when someone else is talking.</div>
+  </figure>
+</section>
+
+<section id="f-hedge">
+  <span class="eyebrow">5 · Count</span>
+  <h2>Hedge-word count</h2>
+  <span class="fieldname">hedge_word_count: 14 in total (13 without the legal disclaimer)</span>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>How often ten specific softening words appear. It is the simplest and most objective field in the prompt.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>Hedge-word counts that jump quarter over quarter tend to come before lower estimates. It is cheap to compute for thousands of calls.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It should not. LLMs miscount. The agent counts with code (a regex per word, plurals included) and only asks the LLM for judgement.</dd></div>
+    <div><dt>Output</dt><dd>A count per word plus a total. You must decide whether "headwind" counts for "headwinds" and whether to skip the disclaimer.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">Occurrences of each hedge word in the ARDM call</span><span class="fs">Counted by code, case-insensitive, singular and plural forms. Hatched part = found only in the safe-harbor disclaimer.</span></figcaption>
+    <div class="legend"><span><i style="background:var(--cau)"></i>Spoken about the business</span><span><i style="background:repeating-linear-gradient(45deg,var(--cau) 0 2px,transparent 2px 5px);border:1px solid var(--cau)"></i>Legal disclaimer only</span></div>
+    <div class="chart" id="hedge"></div>
+    <div class="howto"><b>How to read it:</b> longer bar, more often said. Every word on the list appeared at least once, which is itself unusual. Compare the total (14) with the company's previous calls: the level means little, the jump means a lot.</div>
+  </figure>
+</section>
+
+<section id="f-class">
+  <span class="eyebrow">6 · Classify</span>
+  <h2>Guidance, capex and specificity</h2>
+  <dl class="facts">
+    <div><dt>What they measure</dt><dd>Three multiple-choice questions: did the forecast go up or down, is factory spending speeding up or slowing, and how concrete is the outlook.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>These are the facts the market trades on in the minutes after a call. A fixed list makes them comparable across companies.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It finds the sentence about guidance or capex, then must pick exactly one allowed value. Code rejects anything outside the list.</dd></div>
+    <div><dt>Output</dt><dd>Three labels. Watch the fine print: "reaffirmed" here hides a quiet move to the low end, which the enum cannot express.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">Categorical fields: chosen value among all allowed values</span><span class="fs">Filled pill = the model's answer. Dashed pills = the options it rejected. Evidence sentence below each.</span></figcaption>
+    <div id="badges"></div>
+  </figure>
+</section>
+
+<section id="f-qa">
+  <span class="eyebrow">7 · Score</span>
+  <h2>Q&amp;A defensiveness</h2>
+  <span class="fieldname">q_and_a_defensiveness_score: 5.0</span>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>How often management dodges analyst questions, from 0 (answers everything) to 10 (answers nothing).</dd></div>
+    <div><dt>Why the fund cares</dt><dd>Dodging the hardest questions usually means the answer is bad. Research on calls finds evasive answers predict weaker future results.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It pairs each question with its answer and grades it: direct (0), partial (0.5), deflect (1). Score = 10 × average grade.</dd></div>
+    <div><dt>Output</dt><dd>(0+1+0.5+0+0.5+1) ÷ 6 × 10 = <code>5.0</code>. Both full dodges were on the two most important questions.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">How each analyst question was answered</span><span class="fs">One row per question, in call order. Dot position = grade. Hover a dot to see the answer.</span></figcaption>
+    <div class="chart wide" id="qa"></div>
+    <div class="howto"><b>How to read it:</b> dots further right are worse. Look at which questions got pushed right: what changed since last quarter (Q2) and next year's outlook (Q6). Easy questions about the strong cooling business got direct answers.</div>
+  </figure>
+</section>
+
+<section id="f-quotes">
+  <span class="eyebrow">8 · Extract</span>
+  <h2>Top three cautious phrases</h2>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>The three sentences that carry the most worrying information, quoted word for word with about 15 words of context.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>A portfolio manager reads these three lines instead of a 25-minute transcript, and can check the score against the evidence.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It ranks cautious sentences by how much they change the outlook. Code then searches the transcript so a made-up quote is caught.</dd></div>
+    <div><dt>Output</dt><dd>An array of three objects: quote, speaker, timestamp.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">The three quotes, ranked by impact</span><span class="fs">Highlighted = the cautious core. Grey = surrounding context that makes up the 15-word window.</span></figcaption>
+    <div id="quotes"></div>
+  </figure>
+</section>
+
+<section id="f-spec">
+  <span class="eyebrow">9 · Compare</span>
+  <h2>Biggest narrative shift vs prior quarter</h2>
+  <dl class="facts">
+    <div><dt>What it measures</dt><dd>The single most important change in how management describes the business compared with three months ago.</dd></div>
+    <div><dt>Why the fund cares</dt><dd>Markets price the story. When the story changes ("recovery" becomes "choppy") prices tend to follow over the next weeks.</dd></div>
+    <div><dt>How the LLM makes it</dt><dd>It needs both calls. It lines up the same topics in each and picks the change with the biggest effect on forecasts.</dd></div>
+    <div><dt>Output</dt><dd>One sentence.</dd></div>
+  </dl>
+  <figure>
+    <figcaption><span class="ft">Then vs now: the same topics, three months apart</span><span class="fs">Q2 FY2026 framing on the left, Q3 FY2026 on the right</span></figcaption>
+    <div class="shift" id="shift"></div>
+    <div class="chart" id="dumbbell"></div>
+    <p class="verdict" id="verdict"></p>
+  </figure>
+</section>
+
+<section>
+  <span class="eyebrow">10 · Final outcome</span>
+  <h2>The JSON the prompt returns</h2>
+  <p class="muted">This is the whole deliverable for one call. Count fields come from code, judgement fields follow the rubric above.</p>
+  <pre class="json" id="json"></pre>
+</section>
+
+<section>
+  <span class="eyebrow">11 · What this means for the agent</span>
+  <h2>Where a single prompt breaks</h2>
+  <div class="pitfalls">
+    <div><h3>Counting</h3><span class="muted">LLMs are unreliable counters. Code counts, the LLM judges.</span></div>
+    <div><h3>Missing input</h3><span class="muted">"vs prior quarter" needs last quarter's transcript. The agent's first tool is a transcript fetcher.</span></div>
+    <div><h3>Made-up quotes</h3><span class="muted">"Exact quotes" must be verified by string search, with a retry if one is not found.</span></div>
+    <div><h3>Score drift</h3><span class="muted">"3.8" means nothing without a rubric and examples. Fix the rubric, run each call several times and report the spread.</span></div>
+  </div>
+  <p class="note">Next step: run the prompt on a few real calls for the same company, compare the LLM's fields with the code-computed ones, and turn the quarter-over-quarter changes into a long/short ranking.</p>
+</section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const TR = __TRANSCRIPT__;
+const OUT = __OUTPUT__;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const svg = (w, h) => el("svg", { viewBox: `0 0 ${w} ${h}`, role: "img" });
+const sec = t => { const [h, m, s] = t.split(":").map(Number); return h * 3600 + m * 60 + s; };
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+/* ---------- gauge ---------- */
+(() => {
+  const W = 440, H = 220, cx = 220, cy = 170, r = 130, sw = 26, s = svg(W, H);
+  const bands = [["Dire", "var(--cau)", 1], ["Cautious", "var(--cau)", .45], ["Balanced", "var(--neu)", 1], ["Upbeat", "var(--pos)", .45], ["Exuberant", "var(--pos)", 1]];
+  const ang = v => Math.PI * (1 - v / 10);
+  const pt = (v, rr) => [cx + rr * Math.cos(ang(v)), cy - rr * Math.sin(ang(v))];
+  bands.forEach(([name, col, op], i) => {
+    const a = i * 2 + 0.04, b = i * 2 + 2 - 0.04, [x1, y1] = pt(a, r), [x2, y2] = pt(b, r);
+    s.append(el("path", { d: `M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2}`, stroke: col, "stroke-width": sw, fill: "none", opacity: op }));
+    const [lx, ly] = pt(i * 2 + 1, r + sw / 2 + 8);
+    s.append(el("text", { x: lx, y: ly + 4, "text-anchor": i < 2 ? "end" : i > 2 ? "start" : "middle", "font-size": 11.5 }, name));
+  });
+  for (let v = 0; v <= 10; v += 2) { const [x, y] = pt(v, r - sw / 2 - 10); s.append(el("text", { x, y: y + 4, "text-anchor": "middle", "font-size": 11 }, v)); }
+  const naive = 6.1, [nx1, ny1] = pt(naive, r - sw / 2), [nx2, ny2] = pt(naive, r + sw / 2 + 4);
+  s.append(el("line", { x1: nx1, y1: ny1, x2: nx2, y2: ny2, stroke: "var(--ink-2)", "stroke-width": 3, "stroke-linecap": "round" }));
+  const v = OUT.overall_sentiment_score, [tx, ty] = pt(v, r - 8);
+  s.append(el("line", { x1: cx, y1: cy, x2: tx, y2: ty, stroke: "var(--ink)", "stroke-width": 3, "stroke-linecap": "round" }));
+  s.append(el("circle", { cx, cy, r: 7, fill: "var(--ink)" }));
+  const big = el("text", { x: cx, y: cy + 42, "text-anchor": "middle", class: "ink", "font-size": 30, "font-weight": 600, style: "font-family:var(--f-display)" }, v.toFixed(1));
+  const t2 = el("tspan", { "font-size": 14, "font-weight": 400, dx: 4, style: "fill:var(--ink-2)" }, "/ 10"); big.append(t2); s.append(big);
+  const [lx, ly] = pt(naive, r - sw / 2 - 26);
+  s.append(el("text", { x: lx, y: ly + 4, "text-anchor": "middle", "font-size": 11 }, "naive 6.1"));
+  s.setAttribute("viewBox", `0 0 ${W} ${H + 4}`);
+  s.style.maxWidth = "500px"; s.style.margin = "0 auto";
+  document.getElementById("gauge").append(s);
+})();
+
+/* ---------- tone ---------- */
+function tone(filter) {
+  const w = { "+": 0, "=": 0, "-": 0 };
+  TR.segments.forEach(g => { if (g.role.startsWith("Analyst") || g.role === "Head of Investor Relations" || !filter(g)) return; g.s.forEach(([t, x]) => w[t] += x.split(/\s+/).length); });
+  const T = w["+"] + w["="] + w["-"], p = Math.round(100 * w["+"] / T), c = Math.round(100 * w["-"] / T);
+  return { positive: p, neutral: 100 - p - c, cautious: c, words: T };
+}
+(() => {
+  const rows = [["Whole call", tone(() => true)], ["Prepared remarks", tone(g => g.section !== "qa")], ["Q&A answers", tone(g => g.section === "qa")]];
+  const W = 720, L = 130, R = 24, bh = 30, gap = 18, H = rows.length * (bh + gap) + 24, s = svg(W, H), sc = (W - L - R) / 100;
+  [0, 25, 50, 75, 100].forEach(t => { s.append(el("line", { x1: L + t * sc, x2: L + t * sc, y1: 0, y2: H - 20, stroke: "var(--line)" })); s.append(el("text", { x: L + t * sc, y: H - 4, "text-anchor": "middle", "font-size": 11 }, t + "%")); });
+  rows.forEach(([name, d], i) => {
+    const y = i * (bh + gap) + 4; let x = L;
+    s.append(el("text", { x: 0, y: y + bh / 2 + 4, class: "ink", "font-size": 13, "font-weight": i === 0 ? 600 : 400 }, name));
+    [["positive", "var(--pos)", "#fff"], ["neutral", "var(--neu)", "var(--neu-ink)"], ["cautious", "var(--cau)", "#fff"]].forEach(([k, col, ink], j) => {
+      const w = d[k] * sc - 2;
+      const r = el("rect", { x, y, width: Math.max(w, 0), height: bh, rx: 4, fill: col, "data-tip": `${name}: ${d[k]}% ${k} (${d.words} words in total)` });
+      s.append(r);
+      if (w > 34) s.append(el("text", { x: x + w / 2, y: y + bh / 2 + 4, "text-anchor": "middle", "font-size": 12.5, "font-weight": 600, style: `fill:${ink}`, "pointer-events": "none" }, d[k] + "%"));
+      x += d[k] * sc;
+    });
+  });
+  document.getElementById("tone").append(s);
+})();
+
+/* ---------- ribbon ---------- */
+(() => {
+  const segs = TR.segments, end = sec(segs[segs.length - 1].t) + 60;
+  const lanes = [["CEO · Marcus Hale", g => g.role === "CEO"], ["CFO · Priya Natarajan", g => g.role === "CFO"], ["Analysts (questions)", g => g.role.startsWith("Analyst")], ["IR · disclaimer", g => g.role.startsWith("Head")]];
+  const W = 760, L = 150, R = 12, lh = 34, top = 26, H = top + lanes.length * lh + 28, s = svg(W, H), sc = (W - L - R) / end;
+  const qaStart = sec(segs.find(g => g.section === "qa").t);
+  s.append(el("rect", { x: L + qaStart * sc, y: top - 8, width: (end - qaStart) * sc, height: lanes.length * lh + 8, fill: "var(--accent-wash)" }));
+  s.append(el("text", { x: L + 4, y: 14, "font-size": 11.5, "font-weight": 600 }, "PREPARED REMARKS"));
+  s.append(el("text", { x: L + qaStart * sc + 6, y: 14, "font-size": 11.5, "font-weight": 600 }, "Q&A"));
+  for (let m = 0; m <= Math.floor(end / 60); m += 5) { const x = L + m * 60 * sc; s.append(el("line", { x1: x, x2: x, y1: top - 8, y2: top + lanes.length * lh, stroke: "var(--line)" })); s.append(el("text", { x, y: H - 6, "text-anchor": "middle", "font-size": 11 }, m + " min")); }
+  const col = { "+": "var(--pos)", "=": "var(--neu)", "-": "var(--cau)" }, nm = { "+": "Positive", "=": "Neutral", "-": "Cautious" };
+  lanes.forEach(([name, f], li) => {
+    const y = top + li * lh;
+    s.append(el("text", { x: 0, y: y + 15, class: "ink", "font-size": 12.5 }, name));
+    s.append(el("line", { x1: L, x2: W - R, y1: y + 22, y2: y + 22, stroke: "var(--axis)" }));
+    segs.forEach((g, gi) => {
+      if (!f(g)) return;
+      const a = sec(g.t), b = gi + 1 < segs.length ? sec(segs[gi + 1].t) : end, step = (b - a) / g.s.length;
+      g.s.forEach(([t, txt], k) => {
+        const x = L + (a + step * (k + .5)) * sc;
+        s.append(el("rect", { x: x - 3, y: y + 2, width: 6, height: 20, rx: 2, fill: col[t], "data-tip": `[${g.t}] ${g.speaker} · ${nm[t]}\n“${txt}”` }));
+      });
+    });
+  });
+  document.getElementById("ribbon").append(s);
+})();
+
+/* ---------- hedge ---------- */
+const PAT = { challenging: /\bchallenging\b/gi, headwinds: /\bheadwinds?\b/gi, softness: /\bsoftness\b/gi, uncertainty: /\buncertaint(?:y|ies)\b/gi, cautious: /\bcautious\b/gi, normalization: /\bnormali[sz]ation\b/gi, elongated: /\belongated\b/gi, mixed: /\bmixed\b/gi, choppy: /\bchoppy\b/gi, transitory: /\btransitory\b/gi };
+(() => {
+  const rows = Object.keys(PAT).map(w => {
+    let biz = 0, legal = 0, where = [];
+    TR.segments.forEach(g => g.s.forEach(([, x]) => { const n = (x.match(PAT[w]) || []).length; if (!n) return; if (g.role.startsWith("Head")) legal += n; else { biz += n; where.push(`${g.speaker.split(" ")[1]} ${g.t}`); } }));
+    return { w, biz, legal, where };
+  }).sort((a, b) => (b.biz + b.legal) - (a.biz + a.legal) || b.biz - a.biz || a.w.localeCompare(b.w));
+  const W = 640, L = 120, R = 40, bh = 18, gap = 9, top = 4, H = top + rows.length * (bh + gap) + 22, s = svg(W, H), max = 3, sc = (W - L - R) / max;
+  const defs = el("defs"), p = el("pattern", { id: "hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  p.append(el("rect", { width: 2, height: 5, fill: "var(--cau)" })); defs.append(p); s.append(defs);
+  for (let t = 0; t <= max; t++) { const x = L + t * sc; s.append(el("line", { x1: x, x2: x, y1: 0, y2: H - 20, stroke: t ? "var(--line)" : "var(--axis)" })); s.append(el("text", { x, y: H - 4, "text-anchor": "middle", "font-size": 11 }, t)); }
+  rows.forEach((r, i) => {
+    const y = top + i * (bh + gap);
+    s.append(el("text", { x: L - 10, y: y + bh / 2 + 4, "text-anchor": "end", class: "ink", "font-size": 12.5, style: "font-family:var(--f-mono)" }, r.w));
+    const tip = `“${r.w}”: ${r.biz} in business talk${r.legal ? `, ${r.legal} in the disclaimer` : ""}${r.where.length ? "\nSaid by: " + r.where.join(", ") : ""}`;
+    if (r.biz) s.append(el("rect", { x: L, y, width: r.biz * sc - 2, height: bh, rx: 4, fill: "var(--cau)", "data-tip": tip }));
+    if (r.legal) s.append(el("rect", { x: L + r.biz * sc, y: y + .5, width: r.legal * sc - 2, height: bh - 1, rx: 4, fill: "url(#hatch)", stroke: "var(--cau)", "data-tip": tip }));
+    s.append(el("text", { x: L + (r.biz + r.legal) * sc + 6, y: y + bh / 2 + 4, class: "ink", "font-size": 12.5 }, r.biz + r.legal));
+  });
+  document.getElementById("hedge").append(s);
+})();
+
+/* ---------- badges ---------- */
+(() => {
+  const B = [
+    ["guidance_direction", "Guidance direction", ["raised", "reaffirmed", "lowered", "withdrawn", "not_provided"], "“For the full year, we are reaffirming revenue guidance of $2.10 to $2.20 billion.” But also: “we now expect to land toward the lower end of that range.” A quiet downgrade inside a reaffirm."],
+    ["capex_tone", "Capex tone", ["accelerating", "maintained", "decelerating", "paused"], "“We expect fiscal 2027 capital expenditure of about 6% of sales, compared with roughly 9% we discussed last quarter.” Spending continues, but slower: decelerating, not paused."],
+    ["forward_looking_specificity", "Forward-looking specificity", ["quantitative_guidance", "qualitative_only", "refused_to_guide"], "A dollar range for this year counts as quantitative. Note the CFO refused to frame fiscal 2027, so next quarter this could slip to refused_to_guide."]
+  ];
+  document.getElementById("badges").innerHTML = B.map(([k, title, opts, ev]) => `
+    <div class="badge-row">
+      <div class="badge-head"><h3>${title}</h3><span class="fieldname">${k}</span></div>
+      <div class="track">${opts.map(o => `<span class="opt${o === OUT[k] ? " on" : ""}">${o}</span>`).join("")}</div>
+      <p class="evidence">${ev.replace(/“([^”]+)”/g, "<q>$1</q>")}</p>
+    </div>`).join("");
+})();
+
+/* ---------- Q&A ---------- */
+(() => {
+  const topics = { 1: "Does the low end assume no Q4 recovery?", 2: "What changed since “firmly underway”?", 3: "How much price was given up?", 4: "Size the cooling backlog", 5: "Why delay Monterrey?", 6: "Framework for FY2027 growth?" };
+  const qs = TR.segments.filter(g => g.response).map(g => ({ q: g.q, resp: g.response, who: g.speaker, ans: g.s.map(x => x[1]).join(" "), asker: TR.segments.find(a => a.q === g.q && !a.response).speaker }));
+  const cols = ["direct", "partial", "deflect"], colour = { direct: "var(--ord-1)", partial: "var(--ord-2)", deflect: "var(--ord-3)" };
+  const W = 720, L = 300, R = 30, top = 30, rh = 34, H = top + qs.length * rh + 10, s = svg(W, H), cw = (W - L - R) / 3;
+  cols.forEach((c, i) => {
+    const x = L + cw * (i + .5);
+    s.append(el("text", { x, y: 16, "text-anchor": "middle", class: "ink", "font-size": 12.5, "font-weight": 600 }, `${c} (${[0, .5, 1][i]})`));
+    s.append(el("line", { x1: x, x2: x, y1: top - 6, y2: H - 10, stroke: "var(--line)" }));
+  });
+  qs.forEach((d, i) => {
+    const y = top + i * rh + rh / 2;
+    s.append(el("text", { x: 0, y: y - 3, class: "ink", "font-size": 12.5 }, `Q${d.q}  ${topics[d.q]}`));
+    s.append(el("text", { x: 0, y: y + 12, "font-size": 11 }, `asked by ${d.asker}, answered by ${d.who.split(" ")[0]}`));
+    s.append(el("line", { x1: L + cw * .5, x2: L + cw * 2.5, y1: y, y2: y, stroke: "var(--axis)", "stroke-dasharray": "2 4" }));
+    const x = L + cw * (cols.indexOf(d.resp) + .5);
+    s.append(el("circle", { cx: x, cy: y, r: 16, fill: "transparent", "data-tip": `Q${d.q} · ${d.resp}\n“${d.ans}”` }));
+    s.append(el("circle", { cx: x, cy: y, r: 8, fill: colour[d.resp], stroke: "var(--surface)", "stroke-width": 2, "pointer-events": "none" }));
+  });
+  document.getElementById("qa").append(s);
+})();
+
+/* ---------- quotes ---------- */
+(() => {
+  const why = [
+    "Guidance is technically unchanged, but the midpoint just moved down by $50 million. This is the line the market reacts to.",
+    "Delaying a factory is a costly signal: management is betting demand will not need the capacity in 2027.",
+    "Slower customer approvals mean revenue slides into later quarters, which matches the book-to-bill falling below 1."
+  ];
+  const core = ["we now expect to land toward the lower end", "phase the second stage of our Monterrey expansion", "elongated sales cycles"];
+  document.getElementById("quotes").innerHTML = OUT.top_three_cautious_phrases.map((q, i) => {
+    const t = esc(q.quote), c = esc(core[i]), at = t.toLowerCase().indexOf(c.toLowerCase());
+    const html = at < 0 ? t : `<span class="ctx">${t.slice(0, at)}</span><mark>${t.slice(at, at + c.length)}</mark><span class="ctx">${t.slice(at + c.length)}</span>`;
+    return `<div class="quote"><div class="qn">${i + 1}</div><div class="stack" style="gap:6px">
+      <p class="qtext">“…${html.replace(/\.(<\/span>)?$/, "$1")}…”</p>
+      <div class="qmeta"><span>${esc(q.speaker)}</span><span>${q.timestamp}</span><span>${q.quote.split(/\s+/).length} words</span></div>
+      <p class="qwhy">${why[i]}</p></div></div>`;
+  }).join("");
+})();
+
+/* ---------- shift ---------- */
+(() => {
+  const rows = [
+    ["Demand story", "Industrial recovery “firmly underway”", "Automation demand “mixed”, Europe “choppy”, sales cycles “elongated”"],
+    ["Guidance", "Raised to $2.10–2.20B", "Reaffirmed, but “toward the lower end”"],
+    ["Monterrey phase two", "Announced for mid FY2027", "Pushed to FY2028"],
+    ["Data-center cooling", "An “emerging option”", "“A real growth engine”, 14% of sales, $310M backlog"]
+  ];
+  document.getElementById("shift").innerHTML = `<div class="h lab">Topic</div><div class="h">Q2 (then)</div><div class="h">Q3 (now)</div>` +
+    rows.map(([a, b, c]) => `<div class="lab">${a}</div><div class="then">${b}</div><div class="now">${c}</div>`).join("");
+  // two numeric shifts, each on its own scale (never a shared axis for different units)
+  const D = [["FY2027 capex, % of sales", 9, 6, 0, 10, v => v + "%"], ["Book-to-bill (orders ÷ shipments)", 1.08, 0.97, 0.8, 1.2, v => v.toFixed(2)]];
+  const W = 720, L = 230, R = 30, rh = 46, H = D.length * rh + 6, s = svg(W, H);
+  D.forEach(([name, a, b, lo, hi, f], i) => {
+    const y = i * rh + 22, sc = v => L + (v - lo) / (hi - lo) * (W - L - R);
+    s.append(el("text", { x: 0, y: y + 4, class: "ink", "font-size": 12.5 }, name));
+    s.append(el("line", { x1: sc(lo), x2: sc(hi), y1: y, y2: y, stroke: "var(--line)", "stroke-width": 1 }));
+    s.append(el("text", { x: sc(lo), y: y + 20, "font-size": 10.5, "text-anchor": "start" }, f(lo)));
+    s.append(el("text", { x: sc(hi), y: y + 20, "font-size": 10.5, "text-anchor": "end" }, f(hi)));
+    if (name.startsWith("Book")) { s.append(el("line", { x1: sc(1), x2: sc(1), y1: y - 8, y2: y + 8, stroke: "var(--axis)" })); s.append(el("text", { x: sc(1), y: y + 20, "font-size": 10.5, "text-anchor": "middle" }, "1.00 = flat")); }
+    s.append(el("line", { x1: sc(a), x2: sc(b), y1: y, y2: y, stroke: "var(--cau)", "stroke-width": 2 }));
+    s.append(el("circle", { cx: sc(a), cy: y, r: 6, fill: "var(--surface)", stroke: "var(--ink-2)", "stroke-width": 2, "data-tip": `${name}, Q2: ${f(a)}` }));
+    s.append(el("circle", { cx: sc(b), cy: y, r: 6, fill: "var(--cau)", stroke: "var(--surface)", "stroke-width": 2, "data-tip": `${name}, Q3: ${f(b)}` }));
+    s.append(el("text", { x: sc(a), y: y - 11, "text-anchor": "middle", "font-size": 11 }, "Q2 " + f(a)));
+    s.append(el("text", { x: sc(b), y: y - 11, "text-anchor": "middle", class: "ink", "font-size": 11, "font-weight": 600 }, "Q3 " + f(b)));
+  });
+  document.getElementById("dumbbell").append(s);
+  document.getElementById("verdict").textContent = OUT.biggest_narrative_shift_vs_prior_quarter;
+})();
+
+/* ---------- JSON ---------- */
+document.getElementById("json").innerHTML = esc(JSON.stringify(OUT, null, 2))
+  .replace(/"([^"]+)":/g, '<span class="k">"$1"</span>:')
+  .replace(/: "([^"]*)"/g, ': <span class="s">"$1"</span>')
+  .replace(/^(\s+)"([^"]*)"(,?)$/gm, '$1<span class="s">"$2"</span>$3')
+  .replace(/: (-?\d+\.?\d*)/g, ': <span class="n">$1</span>');
+
+/* ---------- tooltip ---------- */
+(() => {
+  const tip = document.getElementById("tip");
+  document.addEventListener("pointermove", e => {
+    const t = e.target.closest && e.target.closest("[data-tip]");
+    if (!t) { tip.hidden = true; return; }
+    tip.textContent = t.getAttribute("data-tip"); tip.style.whiteSpace = "pre-line"; tip.hidden = false;
+    const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  document.addEventListener("pointerleave", () => tip.hidden = true);
+})();
+</script>
