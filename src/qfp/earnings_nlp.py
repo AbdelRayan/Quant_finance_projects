@@ -1,0 +1,158 @@
+"""Earnings-call NLP signal extraction: the seed of the earnings-call analyst agent.
+
+Two layers:
+1. Deterministic text features that code can compute exactly (hedge-word counts,
+   15-word quote context, label-based tone shares). These are used to check the LLM.
+2. The LLM layer: the analyst prompt, a call to Claude, and a validator that checks
+   the returned JSON against the schema the prompt asks for.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+
+HEDGE_WORDS = [
+    "challenging", "headwinds", "softness", "uncertainty", "cautious",
+    "normalization", "elongated", "mixed", "choppy", "transitory",
+]
+# Regex per hedge word. Singular/plural forms count ("headwind", "uncertainties").
+HEDGE_PATTERNS = {
+    "challenging": r"\bchallenging\b",
+    "headwinds": r"\bheadwinds?\b",
+    "softness": r"\bsoftness\b",
+    "uncertainty": r"\buncertaint(?:y|ies)\b",
+    "cautious": r"\bcautious\b",
+    "normalization": r"\bnormali[sz]ation\b",
+    "elongated": r"\belongated\b",
+    "mixed": r"\bmixed\b",
+    "choppy": r"\bchoppy\b",
+    "transitory": r"\btransitory\b",
+}
+
+ENUMS = {
+    "guidance_direction": ["raised", "reaffirmed", "lowered", "withdrawn", "not_provided"],
+    "capex_tone": ["accelerating", "maintained", "decelerating", "paused"],
+    "forward_looking_specificity": ["quantitative_guidance", "qualitative_only", "refused_to_guide"],
+}
+
+ANALYST_PROMPT = """You are a buy-side equity analyst specializing in quantitative NLP signal extraction for a long/short fundamental fund. Analyze the earnings call transcript provided and return a structured JSON object with the following fields: overall_sentiment_score (float 0-10 where 10 is exuberant and 0 is dire), tone_breakdown (positive%, neutral%, cautious% summing to 100), hedge_word_count (count occurrences of: challenging, headwinds, softness, uncertainty, cautious, normalization, elongated, mixed, choppy, transitory), guidance_direction (one of: raised, reaffirmed, lowered, withdrawn, not_provided), capex_tone (one of: accelerating, maintained, decelerating, paused), q_and_a_defensiveness_score (float 0-10 measuring how often management deflects, redirects, or provides non-answers to analyst questions), top_three_cautious_phrases (array of exact quotes with surrounding context of 15 words each, plus the speaker and timestamp if available), forward_looking_specificity (one of: quantitative_guidance, qualitative_only, refused_to_guide), and biggest_narrative_shift_vs_prior_quarter (one sentence identifying the most material change in framing). Score conservatively: do not inflate sentiment for boilerplate optimism. Return only the JSON object with no preamble, postamble, or markdown fences."""
+
+RESPONSE_WEIGHT = {"direct": 0.0, "partial": 0.5, "deflect": 1.0}
+SAFE_HARBOR_ROLE = "Head of Investor Relations"
+
+
+# ---------- transcript helpers ----------
+def load_transcript(path: str) -> dict:
+    with open(path) as f:
+        return json.load(f)
+
+
+def sentences(tr: dict, skip_safe_harbor: bool = False):
+    """Yield (segment, tone_label, sentence) for every sentence in the call."""
+    for seg in tr["segments"]:
+        if skip_safe_harbor and seg["role"] == SAFE_HARBOR_ROLE:
+            continue
+        for tone, text in seg["s"]:
+            yield seg, tone, text
+
+
+def to_text(tr: dict) -> str:
+    """Flatten to the plain 'Speaker [time]: text' transcript an LLM would see."""
+    lines = [f"{tr['company']} - {tr['call']} - {tr['date']}", ""]
+    for seg in tr["segments"]:
+        body = " ".join(t for _, t in seg["s"])
+        lines.append(f"[{seg['t']}] {seg['speaker']} ({seg['role']}): {body}")
+    return "\n".join(lines)
+
+
+# ---------- deterministic features ----------
+def hedge_word_counts(tr: dict, skip_safe_harbor: bool = False) -> dict:
+    counts = Counter({w: 0 for w in HEDGE_WORDS})
+    for _, _, text in sentences(tr, skip_safe_harbor):
+        for w, pat in HEDGE_PATTERNS.items():
+            counts[w] += len(re.findall(pat, text, flags=re.I))
+    return dict(counts)
+
+
+def tone_breakdown(tr: dict, sections=None) -> dict:
+    """Word-weighted share of positive / neutral / cautious management sentences.
+
+    Analyst questions and the safe-harbor boilerplate are left out: we score how
+    management talks, not how analysts ask.
+    """
+    words = Counter()
+    for seg, tone, text in sentences(tr, skip_safe_harbor=True):
+        if seg["role"].startswith("Analyst"):
+            continue
+        if sections and seg["section"] not in sections:
+            continue
+        words[tone] += len(text.split())
+    total = sum(words.values()) or 1
+    pct = {k: round(100 * words[s] / total) for k, s in
+           [("positive", "+"), ("neutral", "="), ("cautious", "-")]}
+    pct["neutral"] += 100 - sum(pct.values())  # make rounding sum to exactly 100
+    return pct
+
+
+def defensiveness_score(tr: dict) -> float:
+    """0 = every analyst question answered directly, 10 = every one deflected."""
+    labels = [seg["response"] for seg in tr["segments"] if seg.get("response")]
+    return round(10 * sum(RESPONSE_WEIGHT[r] for r in labels) / len(labels), 1)
+
+
+def quote_context(tr: dict, phrase: str, window: int = 15) -> dict | None:
+    """Find `phrase` and return a `window`-word span centred on it, with speaker and time."""
+    for seg in tr["segments"]:
+        body = " ".join(t for _, t in seg["s"])
+        idx = body.lower().find(phrase.lower())
+        if idx < 0:
+            continue
+        before = body[:idx].split()
+        hit = phrase.split()
+        after = body[idx + len(phrase):].split()
+        pad = max(window - len(hit), 0)
+        left = before[-(pad // 2):] if pad // 2 else []
+        right = after[: pad - len(left)]
+        return {"quote": " ".join(left + [body[idx:idx + len(phrase)]] + right),
+                "speaker": f"{seg['speaker']}, {seg['role']}", "timestamp": seg["t"]}
+    return None
+
+
+# ---------- LLM layer ----------
+def call_llm(transcript_text: str, prior_quarter: str = "", model: str = "claude-sonnet-5-5") -> dict:
+    """Send the analyst prompt + transcript to Claude and parse the JSON reply."""
+    import anthropic  # optional dependency: pip install anthropic
+
+    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    user = transcript_text
+    if prior_quarter:
+        user = f"Prior quarter summary (for the narrative-shift field):\n{prior_quarter}\n\nTranscript:\n{transcript_text}"
+    msg = client.messages.create(
+        model=model, max_tokens=2000, system=ANALYST_PROMPT,
+        messages=[{"role": "user", "content": user}],
+    )
+    return json.loads(msg.content[0].text)
+
+
+def validate_output(out: dict) -> list[str]:
+    """Return a list of schema problems (empty list = valid)."""
+    errs = []
+    for f in ["overall_sentiment_score", "q_and_a_defensiveness_score"]:
+        v = out.get(f)
+        if not isinstance(v, (int, float)) or not 0 <= v <= 10:
+            errs.append(f"{f} must be a number in [0, 10], got {v!r}")
+    tb = out.get("tone_breakdown", {})
+    if set(tb) != {"positive", "neutral", "cautious"} or round(sum(tb.values())) != 100:
+        errs.append(f"tone_breakdown must have positive/neutral/cautious summing to 100, got {tb!r}")
+    hw = out.get("hedge_word_count", {})
+    if not isinstance(hw, dict) or set(hw) - set(HEDGE_WORDS) - {"total"}:
+        errs.append("hedge_word_count must map the ten hedge words to counts")
+    for f, allowed in ENUMS.items():
+        if out.get(f) not in allowed:
+            errs.append(f"{f} must be one of {allowed}, got {out.get(f)!r}")
+    if len(out.get("top_three_cautious_phrases", [])) != 3:
+        errs.append("top_three_cautious_phrases must have exactly 3 items")
+    if not isinstance(out.get("biggest_narrative_shift_vs_prior_quarter"), str):
+        errs.append("biggest_narrative_shift_vs_prior_quarter must be one sentence")
+    return errs

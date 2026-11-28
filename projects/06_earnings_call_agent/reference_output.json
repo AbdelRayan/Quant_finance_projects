@@ -1,0 +1,43 @@
+{
+  "overall_sentiment_score": 3.8,
+  "tone_breakdown": {
+    "positive": 34,
+    "neutral": 33,
+    "cautious": 33
+  },
+  "hedge_word_count": {
+    "challenging": 2,
+    "headwinds": 2,
+    "softness": 2,
+    "uncertainty": 2,
+    "cautious": 1,
+    "normalization": 1,
+    "elongated": 1,
+    "mixed": 1,
+    "choppy": 1,
+    "transitory": 1,
+    "total": 14
+  },
+  "guidance_direction": "reaffirmed",
+  "capex_tone": "decelerating",
+  "q_and_a_defensiveness_score": 5.0,
+  "top_three_cautious_phrases": [
+    {
+      "quote": "the macro uncertainty, we now expect to land toward the lower end of that range.",
+      "speaker": "Priya Natarajan, CFO",
+      "timestamp": "00:06:30"
+    },
+    {
+      "quote": "have decided to phase the second stage of our Monterrey expansion over a longer period.",
+      "speaker": "Marcus Hale, CEO",
+      "timestamp": "00:04:05"
+    },
+    {
+      "quote": "approve projects, and we are seeing elongated sales cycles on large line upgrades. Book-to-bill was",
+      "speaker": "Marcus Hale, CEO",
+      "timestamp": "00:01:40"
+    }
+  ],
+  "forward_looking_specificity": "quantitative_guidance",
+  "biggest_narrative_shift_vs_prior_quarter": "Management moved from calling the industrial recovery 'firmly underway' to describing demand as mixed, choppy and elongated, and pushed Monterrey phase two out a year, so data-center cooling is now the only growth story they defend."
+}
