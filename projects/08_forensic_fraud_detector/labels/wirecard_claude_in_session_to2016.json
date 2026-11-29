@@ -1,0 +1,62 @@
+{
+ "_produced_by": "Produced in-session by Claude in a Claude Code session on 2026-11-29, NOT via the API (ANTHROPIC_API_KEY was not set). Same instructions as forensic_llm.FULL_PROMPT + OUTPUT_CONTRACT, applied to wirecard.llm_panel (as-printed panel plus the like-for-like variant) and the management reports up to the window's last year. The reading searched the full report texts rather than select_passages' 40k-character cut. Hindsight caveat: the reader knew Wirecard collapsed in June 2020, so this is not a blind test; the API run (python wirecard.py --llm) is the cleaner test.",
+ "_window": "annual reports 2014-2016 only",
+ "gaps": [
+  {
+   "gap_id": "G1",
+   "metric_trend": "Like-for-like trade and other receivables grew 60% in 2015 and 68% in 2016 against revenue growth of 28.3% and 33.3%; trade-only DSO rose from 43.0 days (2014) to 67.5 days (2016), +57%; like-for-like DSRI 1.247 (2015) and 1.26 (2016)",
+   "contradictory_management_claim": {
+    "quote": "outstanding receivables are continually tracked",
+    "context": "Risk report reassures that receivables are monitored by the internal debtor and liquidity management system; the economic report lists trade and other receivables up 60% (68% in 2016) with no explanation of what they are or why they outgrow revenue.",
+    "source_id": "Wirecard Annual Report 2015, management report",
+    "date": "2016-04-07"
+   },
+   "severity_score": 6.0,
+   "fraud_pattern_match": "receivables_quality_deterioration",
+   "recommended_diligence_step": "Ask for the counterparty list and ageing of 'trade and other receivables' (outside acquiring); confirm the largest balances directly with the counterparties and check cash collected after year end.",
+   "checks": {
+    "quote": {
+     "status": "exact",
+     "similarity": 1.0,
+     "words": 5,
+     "match": "outstanding receivables are continually tracked"
+    },
+    "source_found": "Wirecard Annual Report 2015, management report",
+    "problems": [],
+    "passed": true
+   }
+  },
+  {
+   "gap_id": "G2",
+   "metric_trend": "Like-for-like cash conversion fell from 1.25 (2015) to 1.00 (2016) and like-for-like accruals rose from -0.014 to 0.000; printed cash conversion, which adds banking deposits from 2016, was 1.10 (2016)",
+   "contradictory_management_claim": {
+    "quote": "had a comfortable volume of own liquidity to meet its payment obligations",
+    "context": "Management points readers to its own 'adjusted' operating cash flow, which strips out receivable and deposit movements as 'merely transitory', as proof of cash generation.",
+    "source_id": "Wirecard Annual Report 2016, management report",
+    "date": "2017-04-06"
+   },
+   "severity_score": 5.0,
+   "fraud_pattern_match": "receivables_quality_deterioration",
+   "recommended_diligence_step": "Rebuild operating cash flow without acquiring pass-through items and banking deposits, reconcile every 'adjusted' elimination to balance-sheet movements, and compare the result with EBITDA year by year.",
+   "checks": {
+    "quote": {
+     "status": "exact",
+     "similarity": 1.0,
+     "words": 12,
+     "match": "had a comfortable volume of own liquidity to meet its payment obligations"
+    },
+    "source_found": "Wirecard Annual Report 2016, management report",
+    "problems": [],
+    "passed": true
+   }
+  }
+ ],
+ "composite_risk_score": 4.5,
+ "recommendation": "watch",
+ "short_thesis_or_pass": "Watch, not yet short. Headline numbers are clean: M-Score well below the line, printed cash flow above profit, Altman Z'' safe. But once acquiring pass-through items are separated, the ordinary trade receivables grew about twice as fast as revenue in 2015 and 2016, and like-for-like cash conversion slipped to 1.00. Management answers with its own 'adjusted' cash flow rather than explaining the receivables. Ask for the receivable counterparties before sizing anything.",
+ "verification": {
+  "gaps": 2,
+  "passed": 2,
+  "composite_in_range": true
+ }
+}

@@ -1,0 +1,25 @@
+spec,window_end,year,dso,cash_conversion,accruals_ratio,m_score,altman_z2,rules_fired,numbers_only_score
+as printed,2016,2014,215.3,1.2,-0.012,-2.24,3.75,none,
+as printed,2016,2015,211.6,1.25,-0.014,-2.37,2.93,none,
+as printed,2016,2016,210.3,1.1,-0.009,-2.32,3.43,none,1.0
+as printed,2017,2014,215.3,1.2,-0.012,-2.24,3.75,none,
+as printed,2017,2015,211.6,1.25,-0.014,-2.37,2.93,none,
+as printed,2017,2016,210.3,1.1,-0.009,-2.32,3.43,none,
+as printed,2017,2017,174.3,2.17,-0.076,-2.59,2.95,dio_jump,3.2
+as printed,2018,2014,215.3,1.2,-0.012,-2.24,3.75,none,
+as printed,2018,2015,211.6,1.25,-0.014,-2.37,2.93,none,
+as printed,2018,2016,210.3,1.1,-0.009,-2.32,3.43,none,
+as printed,2018,2017,174.3,2.17,-0.076,-2.59,2.95,dio_jump,
+as printed,2018,2018,188.7,2.16,-0.077,-2.48,3.56,receivables_outgrow_sales,3.2
+like-for-like,2016,2014,43.0,1.2,-0.012,,3.75,none,
+like-for-like,2016,2015,53.6,1.25,-0.014,-2.13,2.93,dso_jump; receivables_outgrow_sales,
+like-for-like,2016,2016,67.5,1.0,0.0,-2.03,3.43,dso_jump; receivables_outgrow_sales,5.5
+like-for-like,2017,2014,43.0,1.2,-0.012,,3.75,none,
+like-for-like,2017,2015,53.6,1.25,-0.014,-2.13,2.93,dso_jump; receivables_outgrow_sales,
+like-for-like,2017,2016,67.5,1.0,0.0,-2.03,3.43,dso_jump; receivables_outgrow_sales,
+like-for-like,2017,2017,66.1,1.34,-0.022,-2.23,2.95,dio_jump,3.2
+like-for-like,2018,2014,43.0,1.2,-0.012,,3.75,none,
+like-for-like,2018,2015,53.6,1.25,-0.014,-2.13,2.93,dso_jump; receivables_outgrow_sales,
+like-for-like,2018,2016,67.5,1.0,0.0,-2.03,3.43,dso_jump; receivables_outgrow_sales,
+like-for-like,2018,2017,66.1,1.34,-0.022,-2.23,2.95,dio_jump,
+like-for-like,2018,2018,64.7,1.34,-0.023,-2.35,3.56,none,1.0
