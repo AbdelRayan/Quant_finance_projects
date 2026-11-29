@@ -48,3 +48,20 @@ def test_from_structured_real_format():
     assert [g["role"] for g in tr["segments"]] == ["Operator", "Management", "Management", "Operator", "Analyst"]
     assert nlp.hedge_word_counts(tr, True, management_only=True)["softness"] == 0
     assert nlp.verify_quotes(tr, ["We see headwinds in PCs.", "made-up quote"]) == [True, False]
+
+
+def test_negation_and_header_turns():
+    rec = {"content": "x " * 10, "structured_content": [
+        {"speaker": "Executives", "text": "Jane Doe - CEO"},
+        {"speaker": "Analysts", "text": "Bob Roe - Bank"},
+        {"speaker": "Operator", "text": "Welcome. Your first question will come later."},
+        {"speaker": "Jane Doe", "text": "It is not going to be a headwind. FX was a headwind."},
+        {"speaker": "Operator", "text": "Our first question comes from Bob."},
+        {"speaker": "Bob Roe", "text": "Any headwinds?"}]}
+    tr = nlp.from_structured(rec)
+    assert [g["role"] for g in tr["segments"]] == ["Header", "Header", "Operator", "Management", "Operator", "Analyst"]
+    assert nlp.hedge_word_counts(tr, management_only=True)["headwinds"] == 2
+    assert nlp.hedge_word_counts(tr, management_only=True, skip_negated=True)["headwinds"] == 1
+    hits = nlp.hedge_hits(tr)
+    assert sum(h["negated"] for h in hits) == 1
+    assert 0 < nlp.coverage(rec) < 10
