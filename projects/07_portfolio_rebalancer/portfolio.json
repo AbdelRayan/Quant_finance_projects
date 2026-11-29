@@ -1,0 +1,131 @@
+{
+  "client": "Demo client (synthetic)",
+  "as_of": "2026-11-27",
+  "base_currency": "USD",
+  "cash_usd": 25000.0,
+  "lots": [
+    {
+      "ticker": "AAPL",
+      "shares": 421,
+      "cost_basis": 189.78,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L01"
+    },
+    {
+      "ticker": "MSFT",
+      "shares": 219,
+      "cost_basis": 364.98,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L02"
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 1269,
+      "cost_basis": 47.26,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L03"
+    },
+    {
+      "ticker": "AMZN",
+      "shares": 422,
+      "cost_basis": 141.86,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L04"
+    },
+    {
+      "ticker": "GOOGL",
+      "shares": 447,
+      "cost_basis": 134.2,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L05"
+    },
+    {
+      "ticker": "JPM",
+      "shares": 391,
+      "cost_basis": 153.13,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L06"
+    },
+    {
+      "ticker": "JNJ",
+      "shares": 390,
+      "cost_basis": 153.56,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L07"
+    },
+    {
+      "ticker": "XOM",
+      "shares": 499,
+      "cost_basis": 100.08,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L08"
+    },
+    {
+      "ticker": "PG",
+      "shares": 410,
+      "cost_basis": 146.08,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L09"
+    },
+    {
+      "ticker": "ARDM",
+      "shares": 704,
+      "cost_basis": 42.58,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L10"
+    },
+    {
+      "ticker": "AGG",
+      "shares": 3157,
+      "cost_basis": 95.02,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L11"
+    },
+    {
+      "ticker": "GLD",
+      "shares": 371,
+      "cost_basis": 188.29,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L12"
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 110,
+      "cost_basis": 271.29,
+      "purchase_date": "2026-03-16",
+      "lot_id": "L13"
+    },
+    {
+      "ticker": "JNJ",
+      "shares": 69,
+      "cost_basis": 216.46,
+      "purchase_date": "2026-07-01",
+      "lot_id": "L14"
+    },
+    {
+      "ticker": "XOM",
+      "shares": 208,
+      "cost_basis": 95.83,
+      "purchase_date": "2026-11-09",
+      "lot_id": "L15"
+    }
+  ],
+  "benchmark_name": "Client policy portfolio (60% stocks / 30% bonds / 7% gold / 3% cash)",
+  "benchmark_weights": {
+    "AAPL": 0.08,
+    "MSFT": 0.08,
+    "NVDA": 0.06,
+    "AMZN": 0.06,
+    "GOOGL": 0.06,
+    "JPM": 0.06,
+    "JNJ": 0.06,
+    "XOM": 0.05,
+    "PG": 0.06,
+    "ARDM": 0.03,
+    "AGG": 0.3,
+    "GLD": 0.07,
+    "CASH": 0.03
+  },
+  "market_index": "SPY",
+  "data_source": "synthetic prices (seed 73), not real market data"
+}

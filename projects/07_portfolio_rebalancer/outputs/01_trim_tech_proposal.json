@@ -1,0 +1,682 @@
+{
+  "request": "Tech has grown far too big in my portfolio. Bring technology back to 22% and keep any single stock at 8% or less. Don't sell my Apple. I'm done with oil, sell all the Exxon. Keep at least 3% in cash, keep beta below 0.75, and don't realise more than $450,000 of gains, and no short-term gains at all.",
+  "constraint_spec": {
+    "max_single_stock_weight": 0.08,
+    "sector_caps": {
+      "Technology": 0.22
+    },
+    "min_cash_weight": 0.03,
+    "max_beta": 0.75,
+    "no_sell": [
+      "AAPL"
+    ],
+    "sell_all": [
+      "XOM"
+    ],
+    "avoid_short_term_gains": true,
+    "max_realized_gain_usd": 450000
+  },
+  "feasible": true,
+  "portfolio_value_usd": 2358680.35,
+  "proposed_trades": [
+    {
+      "ticker": "MSFT",
+      "action": "SELL",
+      "share_count": 104,
+      "price": 1604.39,
+      "notional_usd": 166856.56,
+      "percent_of_portfolio_delta": -0.07074148898556772,
+      "rationale": "Trim Microsoft from 14.9% to 7.8% of the portfolio (above the 8% single-stock cap; Technology sector cap 22%; overweight vs 8.0% benchmark; lowers beta).",
+      "reason_tags": [
+        "above the 8% single-stock cap",
+        "Technology sector cap 22%",
+        "overweight vs 8.0% benchmark",
+        "lowers beta"
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "action": "SELL",
+      "share_count": 911,
+      "price": 320.47,
+      "notional_usd": 291948.17,
+      "percent_of_portfolio_delta": -0.12377606401817016,
+      "rationale": "Trim Nvidia from 18.7% to 6.4% of the portfolio (above the 8% single-stock cap; Technology sector cap 22%; overweight vs 6.0% benchmark; lowers beta).",
+      "reason_tags": [
+        "above the 8% single-stock cap",
+        "Technology sector cap 22%",
+        "overweight vs 6.0% benchmark",
+        "lowers beta"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "action": "SELL",
+      "share_count": 47,
+      "price": 490.18,
+      "notional_usd": 23038.46,
+      "percent_of_portfolio_delta": -0.009767521063208065,
+      "rationale": "Trim Amazon from 8.8% to 7.8% of the portfolio (above the 8% single-stock cap; overweight vs 6.0% benchmark; lowers beta).",
+      "reason_tags": [
+        "above the 8% single-stock cap",
+        "overweight vs 6.0% benchmark",
+        "lowers beta"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "action": "SELL",
+      "share_count": 79,
+      "price": 590.05,
+      "notional_usd": 46613.95,
+      "percent_of_portfolio_delta": -0.019762724525177827,
+      "rationale": "Trim JPMorgan Chase from 9.8% to 7.8% of the portfolio (above the 8% single-stock cap; overweight vs 6.0% benchmark; lowers beta).",
+      "reason_tags": [
+        "above the 8% single-stock cap",
+        "overweight vs 6.0% benchmark",
+        "lowers beta"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "action": "BUY",
+      "share_count": 135,
+      "price": 233.88,
+      "notional_usd": 31573.8,
+      "percent_of_portfolio_delta": 0.013386214032774721,
+      "rationale": "Add to Johnson & Johnson from 4.6% to 5.9% of the portfolio (underweight vs 6.0% benchmark).",
+      "reason_tags": [
+        "underweight vs 6.0% benchmark"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "action": "SELL",
+      "share_count": 707,
+      "price": 90.81,
+      "notional_usd": 64202.67,
+      "percent_of_portfolio_delta": -0.027219741750932887,
+      "rationale": "Sell all of Exxon Mobil (2.7% of the portfolio; client asked to exit; lowers beta).",
+      "reason_tags": [
+        "client asked to exit",
+        "lowers beta"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "action": "BUY",
+      "share_count": 148,
+      "price": 210.38,
+      "notional_usd": 31136.24,
+      "percent_of_portfolio_delta": 0.013200703520508832,
+      "rationale": "Add to Procter & Gamble from 3.7% to 5.0% of the portfolio (underweight vs 6.0% benchmark).",
+      "reason_tags": [
+        "underweight vs 6.0% benchmark"
+      ]
+    },
+    {
+      "ticker": "ARDM",
+      "action": "BUY",
+      "share_count": 1718,
+      "price": 24.41,
+      "notional_usd": 41936.38,
+      "percent_of_portfolio_delta": 0.017779594424484013,
+      "rationale": "Add to Ardent Motion Systems (fictional small cap) from 0.7% to 2.5% of the portfolio (underweight vs 3.0% benchmark).",
+      "reason_tags": [
+        "underweight vs 3.0% benchmark"
+      ]
+    },
+    {
+      "ticker": "AGG",
+      "action": "BUY",
+      "share_count": 2137,
+      "price": 115.57,
+      "notional_usd": 246973.09,
+      "percent_of_portfolio_delta": 0.1047081644615388,
+      "rationale": "Add to US aggregate bond ETF from 15.5% to 25.9% of the portfolio (underweight vs 30.0% benchmark; diversifier, low correlation with stocks).",
+      "reason_tags": [
+        "underweight vs 30.0% benchmark",
+        "diversifier, low correlation with stocks"
+      ]
+    },
+    {
+      "ticker": "GLD",
+      "action": "BUY",
+      "share_count": 185,
+      "price": 281.32,
+      "notional_usd": 52044.2,
+      "percent_of_portfolio_delta": 0.022064965267548857,
+      "rationale": "Add to Gold ETF from 4.4% to 6.6% of the portfolio (underweight vs 7.0% benchmark; diversifier, low correlation with stocks).",
+      "reason_tags": [
+        "underweight vs 7.0% benchmark",
+        "diversifier, low correlation with stocks"
+      ]
+    }
+  ],
+  "pre_post_metrics": {
+    "expected_return": {
+      "pre": 0.08666000285503575,
+      "post": 0.07195073698559433
+    },
+    "volatility": {
+      "pre": 0.17458008292085866,
+      "post": 0.1132453223489451
+    },
+    "sharpe_ratio": {
+      "pre": 0.26726990888295,
+      "post": 0.28213736623172725
+    },
+    "sortino_ratio": {
+      "pre": 0.37945138254180794,
+      "post": 0.39978949030051364
+    },
+    "max_drawdown_estimate": {
+      "pre": -0.19846269248386428,
+      "post": -0.13386925035899844
+    },
+    "tracking_error_vs_benchmark": {
+      "pre": 0.07345646611991913,
+      "post": 0.013631414391698978
+    },
+    "beta": {
+      "pre": 0.933200057100715,
+      "post": 0.6390147397118865
+    },
+    "concentration_risk": {
+      "pre": 0.6765264059625544,
+      "post": 0.5700314330426333
+    }
+  },
+  "top5_holdings": {
+    "pre": [
+      "NVDA",
+      "AGG",
+      "MSFT",
+      "JPM",
+      "AMZN"
+    ],
+    "post": [
+      "AGG",
+      "MSFT",
+      "JPM",
+      "AMZN",
+      "AAPL"
+    ]
+  },
+  "sector_exposures_pre_post": {
+    "Bonds": {
+      "pre": 0.1546858564366299,
+      "post": 0.2593940208981687,
+      "benchmark": 0.29999999999999993,
+      "delta_vs_benchmark_pre": -0.14531414356337002,
+      "delta_vs_benchmark_post": -0.040605979101831224
+    },
+    "Cash": {
+      "pre": 0.010599147103591208,
+      "post": 0.09072704573979261,
+      "benchmark": 0.029999999999999992,
+      "delta_vs_benchmark_pre": -0.019400852896408784,
+      "delta_vs_benchmark_post": 0.060727045739792616
+    },
+    "Commodities": {
+      "pre": 0.044249200617625016,
+      "post": 0.06631416588517387,
+      "benchmark": 0.06999999999999999,
+      "delta_vs_benchmark_pre": -0.025750799382374977,
+      "delta_vs_benchmark_post": -0.0036858341148261198
+    },
+    "Communication Services": {
+      "pre": 0.0756061116971615,
+      "post": 0.0756061116971615,
+      "benchmark": 0.059999999999999984,
+      "delta_vs_benchmark_pre": 0.015606111697161515,
+      "delta_vs_benchmark_post": 0.015606111697161515
+    },
+    "Consumer Discretionary": {
+      "pre": 0.08769986997178315,
+      "post": 0.07793234890857509,
+      "benchmark": 0.059999999999999984,
+      "delta_vs_benchmark_pre": 0.02769986997178317,
+      "delta_vs_benchmark_post": 0.017932348908575105
+    },
+    "Consumer Staples": {
+      "pre": 0.0365695165095177,
+      "post": 0.049770220030026534,
+      "benchmark": 0.059999999999999984,
+      "delta_vs_benchmark_pre": -0.023430483490482282,
+      "delta_vs_benchmark_post": -0.01022977996997345
+    },
+    "Energy": {
+      "pre": 0.027219741750932887,
+      "post": 0.0,
+      "benchmark": 0.04999999999999999,
+      "delta_vs_benchmark_pre": -0.0227802582490671,
+      "delta_vs_benchmark_post": -0.04999999999999999
+    },
+    "Financials": {
+      "pre": 0.09781297834613324,
+      "post": 0.07805025382095541,
+      "benchmark": 0.059999999999999984,
+      "delta_vs_benchmark_pre": 0.03781297834613326,
+      "delta_vs_benchmark_post": 0.01805025382095543
+    },
+    "Health Care": {
+      "pre": 0.045513127711434065,
+      "post": 0.058899341744208786,
+      "benchmark": 0.059999999999999984,
+      "delta_vs_benchmark_pre": -0.014486872288565919,
+      "delta_vs_benchmark_post": -0.0011006582557911981
+    },
+    "Industrials": {
+      "pre": 0.0072857010912903055,
+      "post": 0.025065295515774317,
+      "benchmark": 0.029999999999999992,
+      "delta_vs_benchmark_pre": -0.022714298908709685,
+      "delta_vs_benchmark_post": -0.004934704484225675
+    },
+    "Technology": {
+      "pre": 0.41275874876390095,
+      "post": 0.2182411957601631,
+      "benchmark": 0.21999999999999997,
+      "delta_vs_benchmark_pre": 0.19275874876390098,
+      "delta_vs_benchmark_post": -0.0017588042398368753
+    }
+  },
+  "factor_exposures": {
+    "growth": {
+      "pre": 0.425784579917996,
+      "post": 0.13340825485596847,
+      "benchmark": 0.030505957785211254,
+      "tilt_pre": 0.39527862213278475,
+      "tilt_post": 0.10290229707075722
+    },
+    "value": {
+      "pre": -0.4105207683720192,
+      "post": -0.15668301660997258,
+      "benchmark": -0.07849914829066355,
+      "tilt_pre": -0.3320216200813557,
+      "tilt_post": -0.078183868319309
+    },
+    "momentum": {
+      "pre": 0.39730627486363435,
+      "post": 0.1690595647588656,
+      "benchmark": 0.11609015672981521,
+      "tilt_pre": 0.2812161181338192,
+      "tilt_post": 0.05296940802905038
+    },
+    "quality": {
+      "pre": 0.3298503490897378,
+      "post": 0.16365050147241075,
+      "benchmark": 0.12320520451193759,
+      "tilt_pre": 0.2066451445778003,
+      "tilt_post": 0.04044529696047321
+    },
+    "low_vol": {
+      "pre": -0.2355544371082447,
+      "post": 0.00837587533869898,
+      "benchmark": 0.04113901400770969,
+      "tilt_pre": -0.27669345111595445,
+      "tilt_post": -0.03276313866901072
+    },
+    "size": {
+      "pre": -0.36394658376640604,
+      "post": -0.1562195001673149,
+      "benchmark": -0.11269288403053615,
+      "tilt_pre": -0.2512536997358698,
+      "tilt_post": -0.04352661613677874
+    }
+  },
+  "tax_impact_estimate": {
+    "lots": [
+      {
+        "lot_id": "L02",
+        "ticker": "MSFT",
+        "shares_sold": 104,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 364.98,
+        "proceeds_usd": 166856.56,
+        "realized_gain_usd": 128898.64,
+        "wash_sale_risk": false
+      },
+      {
+        "lot_id": "L03",
+        "ticker": "NVDA",
+        "shares_sold": 911,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 47.26,
+        "proceeds_usd": 291948.17,
+        "realized_gain_usd": 248894.31,
+        "wash_sale_risk": false
+      },
+      {
+        "lot_id": "L04",
+        "ticker": "AMZN",
+        "shares_sold": 47,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 141.86,
+        "proceeds_usd": 23038.46,
+        "realized_gain_usd": 16371.04,
+        "wash_sale_risk": false
+      },
+      {
+        "lot_id": "L06",
+        "ticker": "JPM",
+        "shares_sold": 79,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 153.13,
+        "proceeds_usd": 46613.95,
+        "realized_gain_usd": 34516.68,
+        "wash_sale_risk": false
+      },
+      {
+        "lot_id": "L08",
+        "ticker": "XOM",
+        "shares_sold": 499,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 100.08,
+        "proceeds_usd": 45314.19,
+        "realized_gain_usd": -4625.73,
+        "wash_sale_risk": true
+      },
+      {
+        "lot_id": "L15",
+        "ticker": "XOM",
+        "shares_sold": 208,
+        "purchase_date": "2026-11-09",
+        "days_held": 18,
+        "term": "short",
+        "cost_basis": 95.83,
+        "proceeds_usd": 18888.48,
+        "realized_gain_usd": -1044.16,
+        "wash_sale_risk": false
+      }
+    ],
+    "short_term_gain_usd": -1044.16,
+    "long_term_gain_usd": 424054.94,
+    "net_realized_gain_usd": 423010.78,
+    "estimated_tax_usd": 84810.99,
+    "tax_rates_assumed": {
+      "short_term": 0.37,
+      "long_term": 0.2
+    },
+    "wash_sale_flags": [
+      {
+        "lot_id": "L08",
+        "ticker": "XOM",
+        "shares_sold": 499,
+        "purchase_date": "2023-11-27",
+        "days_held": 1096,
+        "term": "long",
+        "cost_basis": 100.08,
+        "proceeds_usd": 45314.19,
+        "realized_gain_usd": -4625.73,
+        "wash_sale_risk": true
+      }
+    ],
+    "wash_sale_rule": "A loss is disallowed if the same security is bought within 30 days before or after the sale. Do not repurchase flagged tickers before 2026-12-28."
+  },
+  "constraint_compliance_check": [
+    {
+      "constraint": "No single stock above 8% (largest after: MSFT)",
+      "type": "max",
+      "limit": 0.08,
+      "pre": 0.18736245036339919,
+      "post": 0.07822376185904122,
+      "buffer": 0.0017762381409587857,
+      "unit": "weight",
+      "satisfied": true
+    },
+    {
+      "constraint": "Technology at most 22%",
+      "type": "max",
+      "limit": 0.22,
+      "pre": 0.41275874876390095,
+      "post": 0.2182411957601631,
+      "buffer": 0.001758804239836903,
+      "unit": "weight",
+      "satisfied": true
+    },
+    {
+      "constraint": "Cash at least 3%",
+      "type": "min",
+      "limit": 0.03,
+      "pre": 0.010599147103591208,
+      "post": 0.09072704573979261,
+      "buffer": 0.06072704573979261,
+      "unit": "weight",
+      "satisfied": true
+    },
+    {
+      "constraint": "Beta at most 0.75",
+      "type": "max",
+      "limit": 0.75,
+      "pre": 0.933200057100715,
+      "post": 0.6390147397118865,
+      "buffer": 0.11098526028811351,
+      "unit": "beta",
+      "satisfied": true
+    },
+    {
+      "constraint": "Realised gains at most $450,000",
+      "type": "max",
+      "limit": 450000,
+      "pre": 0.0,
+      "post": 423010.78,
+      "buffer": 26989.219999999972,
+      "unit": "usd",
+      "satisfied": true
+    },
+    {
+      "constraint": "Do not sell AAPL",
+      "type": "max",
+      "limit": 0,
+      "pre": 0,
+      "post": 0,
+      "buffer": 0,
+      "unit": "shares",
+      "satisfied": true
+    },
+    {
+      "constraint": "Exit XOM completely",
+      "type": "max",
+      "limit": 0,
+      "pre": 0.027219741750932887,
+      "post": 0.0,
+      "buffer": 0.0,
+      "unit": "weight",
+      "satisfied": true
+    },
+    {
+      "constraint": "No short-term gains realised",
+      "type": "max",
+      "limit": 0,
+      "pre": 0,
+      "post": 0,
+      "buffer": 0,
+      "unit": "lots",
+      "satisfied": true
+    }
+  ],
+  "all_constraints_satisfied": true,
+  "execution_notes": {
+    "sequence": [
+      {
+        "step": 1,
+        "ticker": "NVDA",
+        "action": "SELL",
+        "share_count": 911,
+        "percent_of_adv": 3.644e-06,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 2,
+        "ticker": "MSFT",
+        "action": "SELL",
+        "share_count": 104,
+        "percent_of_adv": 4.727272727272727e-06,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 3,
+        "ticker": "XOM",
+        "action": "SELL",
+        "share_count": 707,
+        "percent_of_adv": 4.713333333333333e-05,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 4,
+        "ticker": "JPM",
+        "action": "SELL",
+        "share_count": 79,
+        "percent_of_adv": 8.777777777777778e-06,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 5,
+        "ticker": "AMZN",
+        "action": "SELL",
+        "share_count": 47,
+        "percent_of_adv": 1.175e-06,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 6,
+        "ticker": "AGG",
+        "action": "BUY",
+        "share_count": 2137,
+        "percent_of_adv": 0.00030528571428571426,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 7,
+        "ticker": "GLD",
+        "action": "BUY",
+        "share_count": 185,
+        "percent_of_adv": 2.3125e-05,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 8,
+        "ticker": "ARDM",
+        "action": "BUY",
+        "share_count": 1718,
+        "percent_of_adv": 0.11453333333333333,
+        "liquidity_flag": "thin",
+        "order_type": "limit order worked over several days (at most 10% of daily volume a day)",
+        "order_short": "Limit order, worked over ~2 days",
+        "days_to_complete": 2
+      },
+      {
+        "step": 9,
+        "ticker": "JNJ",
+        "action": "BUY",
+        "share_count": 135,
+        "percent_of_adv": 1.9285714285714285e-05,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      },
+      {
+        "step": 10,
+        "ticker": "PG",
+        "action": "BUY",
+        "share_count": 148,
+        "percent_of_adv": 2.1142857142857144e-05,
+        "liquidity_flag": "ok",
+        "order_type": "marketable limit order (limit a few cents through the quote)",
+        "order_short": "Marketable limit",
+        "days_to_complete": 1
+      }
+    ],
+    "sequencing_rule": "Sells first, largest first, so their cash funds the buys; buys go in once sells are filled. Thin names are worked slowly with limit orders.",
+    "thinly_traded": [
+      "ARDM"
+    ]
+  },
+  "weights": {
+    "pre": {
+      "AAPL": 0.07643104755589285,
+      "MSFT": 0.14896525084460893,
+      "NVDA": 0.18736245036339919,
+      "AMZN": 0.08769986997178315,
+      "GOOGL": 0.0756061116971615,
+      "JPM": 0.09781297834613324,
+      "JNJ": 0.045513127711434065,
+      "XOM": 0.027219741750932887,
+      "PG": 0.0365695165095177,
+      "ARDM": 0.0072857010912903055,
+      "AGG": 0.1546858564366299,
+      "GLD": 0.044249200617625016,
+      "CASH": 0.010599147103591208
+    },
+    "post": {
+      "AAPL": 0.07643104755589285,
+      "MSFT": 0.07822376185904122,
+      "NVDA": 0.06358638634522902,
+      "AMZN": 0.07793234890857509,
+      "GOOGL": 0.0756061116971615,
+      "JPM": 0.07805025382095541,
+      "JNJ": 0.058899341744208786,
+      "XOM": 0.0,
+      "PG": 0.049770220030026534,
+      "ARDM": 0.025065295515774317,
+      "AGG": 0.2593940208981687,
+      "GLD": 0.06631416588517387,
+      "CASH": 0.09072704573979261
+    },
+    "benchmark": {
+      "AAPL": 0.07999999999999999,
+      "MSFT": 0.07999999999999999,
+      "NVDA": 0.059999999999999984,
+      "AMZN": 0.059999999999999984,
+      "GOOGL": 0.059999999999999984,
+      "JPM": 0.059999999999999984,
+      "JNJ": 0.059999999999999984,
+      "XOM": 0.04999999999999999,
+      "PG": 0.059999999999999984,
+      "ARDM": 0.029999999999999992,
+      "AGG": 0.29999999999999993,
+      "GLD": 0.06999999999999999,
+      "CASH": 0.029999999999999992
+    }
+  },
+  "one_paragraph_rationale": "We propose selling $592,660 and buying $403,664 across 10 trades. Volatility moves from 17.5% to 11.3%, beta from 0.93 to 0.64, and the top five holdings from 68% to 57% of the portfolio. Net realised gains are $423,011 (estimated tax $84,811). Every constraint you set is met.",
+  "assumptions": [
+    "'8% or less' applies to individual stocks, not to the bond and gold ETFs",
+    "beta is measured against the US stock market (SPY)"
+  ],
+  "not_expressible": []
+}

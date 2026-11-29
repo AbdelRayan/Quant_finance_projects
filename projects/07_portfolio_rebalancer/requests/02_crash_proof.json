@@ -1,0 +1,11 @@
+{
+  "request": "I'm scared of a crash. Get my beta under 0.5 and my volatility under 9%, but don't sell any Nvidia or Microsoft, and don't trade more than 10% of the portfolio.",
+  "reference_spec": {
+    "max_beta": 0.5,
+    "max_volatility": 0.09,
+    "no_sell": ["NVDA", "MSFT"],
+    "max_turnover": 0.10,
+    "assumptions": ["'trade more than 10%' read as one-way turnover: (buys + sells) / 2 at most 10% of the portfolio"],
+    "not_expressible": []
+  }
+}

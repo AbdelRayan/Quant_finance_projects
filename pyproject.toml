@@ -18,6 +18,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "jupyter"]
+agent = ["duckdb>=1.0", "anthropic>=0.40"]
+rebalance = ["cvxpy>=1.5", "openpyxl>=3.1", "anthropic>=0.40"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

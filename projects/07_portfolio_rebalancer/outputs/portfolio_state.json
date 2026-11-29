@@ -1,0 +1,288 @@
+{
+  "as_of": "2026-11-27",
+  "base_currency": "USD",
+  "total_value_usd": 2358680.35,
+  "cash_usd": 25000.0,
+  "positions": [
+    {
+      "ticker": "AAPL",
+      "name": "Apple",
+      "sector": "Technology",
+      "shares": 421,
+      "price": 428.21,
+      "market_value_usd": 180276.41,
+      "weight": 0.0764,
+      "benchmark_weight": 0.08
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "sector": "Technology",
+      "shares": 219,
+      "price": 1604.39,
+      "market_value_usd": 351361.41,
+      "weight": 0.149,
+      "benchmark_weight": 0.08
+    },
+    {
+      "ticker": "NVDA",
+      "name": "Nvidia",
+      "sector": "Technology",
+      "shares": 1379,
+      "price": 320.47,
+      "market_value_usd": 441928.13,
+      "weight": 0.1874,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "sector": "Consumer Discretionary",
+      "shares": 422,
+      "price": 490.18,
+      "market_value_usd": 206855.96,
+      "weight": 0.0877,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet",
+      "sector": "Communication Services",
+      "shares": 447,
+      "price": 398.95,
+      "market_value_usd": 178330.65,
+      "weight": 0.0756,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMorgan Chase",
+      "sector": "Financials",
+      "shares": 391,
+      "price": 590.05,
+      "market_value_usd": 230709.55,
+      "weight": 0.0978,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson",
+      "sector": "Health Care",
+      "shares": 459,
+      "price": 233.88,
+      "market_value_usd": 107350.92,
+      "weight": 0.0455,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "XOM",
+      "name": "Exxon Mobil",
+      "sector": "Energy",
+      "shares": 707,
+      "price": 90.81,
+      "market_value_usd": 64202.67,
+      "weight": 0.0272,
+      "benchmark_weight": 0.05
+    },
+    {
+      "ticker": "PG",
+      "name": "Procter & Gamble",
+      "sector": "Consumer Staples",
+      "shares": 410,
+      "price": 210.38,
+      "market_value_usd": 86255.8,
+      "weight": 0.0366,
+      "benchmark_weight": 0.06
+    },
+    {
+      "ticker": "ARDM",
+      "name": "Ardent Motion Systems (fictional small cap)",
+      "sector": "Industrials",
+      "shares": 704,
+      "price": 24.41,
+      "market_value_usd": 17184.64,
+      "weight": 0.0073,
+      "benchmark_weight": 0.03
+    },
+    {
+      "ticker": "AGG",
+      "name": "US aggregate bond ETF",
+      "sector": "Bonds",
+      "shares": 3157,
+      "price": 115.57,
+      "market_value_usd": 364854.49,
+      "weight": 0.1547,
+      "benchmark_weight": 0.3
+    },
+    {
+      "ticker": "GLD",
+      "name": "Gold ETF",
+      "sector": "Commodities",
+      "shares": 371,
+      "price": 281.32,
+      "market_value_usd": 104369.72,
+      "weight": 0.0442,
+      "benchmark_weight": 0.07
+    }
+  ],
+  "tax_lots": [
+    {
+      "ticker": "AAPL",
+      "shares": 421,
+      "cost_basis": 189.78,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L01"
+    },
+    {
+      "ticker": "MSFT",
+      "shares": 219,
+      "cost_basis": 364.98,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L02"
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 1269,
+      "cost_basis": 47.26,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L03"
+    },
+    {
+      "ticker": "AMZN",
+      "shares": 422,
+      "cost_basis": 141.86,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L04"
+    },
+    {
+      "ticker": "GOOGL",
+      "shares": 447,
+      "cost_basis": 134.2,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L05"
+    },
+    {
+      "ticker": "JPM",
+      "shares": 391,
+      "cost_basis": 153.13,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L06"
+    },
+    {
+      "ticker": "JNJ",
+      "shares": 390,
+      "cost_basis": 153.56,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L07"
+    },
+    {
+      "ticker": "XOM",
+      "shares": 499,
+      "cost_basis": 100.08,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L08"
+    },
+    {
+      "ticker": "PG",
+      "shares": 410,
+      "cost_basis": 146.08,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L09"
+    },
+    {
+      "ticker": "ARDM",
+      "shares": 704,
+      "cost_basis": 42.58,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L10"
+    },
+    {
+      "ticker": "AGG",
+      "shares": 3157,
+      "cost_basis": 95.02,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L11"
+    },
+    {
+      "ticker": "GLD",
+      "shares": 371,
+      "cost_basis": 188.29,
+      "purchase_date": "2023-11-27",
+      "lot_id": "L12"
+    },
+    {
+      "ticker": "NVDA",
+      "shares": 110,
+      "cost_basis": 271.29,
+      "purchase_date": "2026-03-16",
+      "lot_id": "L13"
+    },
+    {
+      "ticker": "JNJ",
+      "shares": 69,
+      "cost_basis": 216.46,
+      "purchase_date": "2026-07-01",
+      "lot_id": "L14"
+    },
+    {
+      "ticker": "XOM",
+      "shares": 208,
+      "cost_basis": 95.83,
+      "purchase_date": "2026-11-09",
+      "lot_id": "L15"
+    }
+  ],
+  "sector_exposures": {
+    "Bonds": 0.1547,
+    "Cash": 0.0106,
+    "Commodities": 0.0442,
+    "Communication Services": 0.0756,
+    "Consumer Discretionary": 0.0877,
+    "Consumer Staples": 0.0366,
+    "Energy": 0.0272,
+    "Financials": 0.0978,
+    "Health Care": 0.0455,
+    "Industrials": 0.0073,
+    "Technology": 0.4128
+  },
+  "benchmark_sector_exposures": {
+    "Bonds": 0.3,
+    "Cash": 0.03,
+    "Commodities": 0.07,
+    "Communication Services": 0.06,
+    "Consumer Discretionary": 0.06,
+    "Consumer Staples": 0.06,
+    "Energy": 0.05,
+    "Financials": 0.06,
+    "Health Care": 0.06,
+    "Industrials": 0.03,
+    "Technology": 0.22
+  },
+  "factor_exposures": {
+    "growth": 0.4258,
+    "value": -0.4105,
+    "momentum": 0.3973,
+    "quality": 0.3299,
+    "low_vol": -0.2356,
+    "size": -0.3639
+  },
+  "risk_metrics": {
+    "expected_return": 0.0867,
+    "volatility": 0.1746,
+    "sharpe_ratio": 0.2673,
+    "sortino_ratio": 0.3795,
+    "max_drawdown_estimate": -0.1985,
+    "tracking_error_vs_benchmark": 0.0735,
+    "beta": 0.9332,
+    "concentration_risk": 0.6765,
+    "top5_holdings": [
+      "NVDA",
+      "AGG",
+      "MSFT",
+      "JPM",
+      "AMZN"
+    ]
+  },
+  "benchmark": "Client policy portfolio (60% stocks / 30% bonds / 7% gold / 3% cash)",
+  "data_source": "synthetic prices (seed 73), not real market data"
+}
