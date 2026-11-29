@@ -29,3 +29,20 @@ def test_quote_context_is_15_words_and_exact():
 def test_validator_flags_bad_enum():
     errs = nlp.validate_output({"guidance_direction": "up"})
     assert any("guidance_direction" in e for e in errs)
+
+
+def test_from_structured_real_format():
+    rec = {"symbol": "XYZ", "company_name": "XYZ Corp", "year": 2024, "quarter": 2, "date": "2024-08-01 17:00:00",
+           "structured_content": [
+               {"speaker": "Operator", "text": "Welcome to the call."},
+               {"speaker": "Jane Doe", "text": "Today we will make forward-looking statements. Uncertainty applies."},
+               {"speaker": "CEO", "text": "Demand was choppy. We see headwinds in PCs."},
+               {"speaker": "Operator", "text": "We will now open the line for questions. First question comes from Bob."},
+               {"speaker": "Bob", "text": "Why the softness?"},
+           ]}
+    tr = nlp.from_structured(rec)
+    assert [s["section"] for s in tr["segments"]] == ["prepared"] * 3 + ["qa"] * 2
+    assert tr["segments"][1]["boilerplate"]
+    c = nlp.hedge_word_counts(tr, skip_safe_harbor=True)
+    assert c["uncertainty"] == 0 and c["choppy"] == 1 and c["headwinds"] == 1 and c["softness"] == 1
+    assert nlp.verify_quotes(tr, ["We see headwinds in PCs.", "made-up quote"]) == [True, False]

@@ -12,6 +12,7 @@ This first step breaks the analyst prompt into its tasks and works one example e
 | `reference_output.json` | The JSON the prompt should return for that call. |
 | `run.py` | Computes the count-type fields with code, writes the reference JSON. `--llm` also sends the prompt to Claude and validates its answer. |
 | `page_template.html`, `build_page.py` | The explainer page with one figure per field. |
+| `real_call_intel.ipynb` | The code on a real call: Intel Q2 2024 (dividend suspended) vs Q1 2024, from the Hugging Face dataset `kurry/sp500_earnings_transcripts` (MIT, ~33k S&P 500 calls 2005 to May 2025). Hedge counts, hits in context, Intel's hedge rate on every call since 2015, optional Claude run with quote checks. |
 | `../../src/qfp/earnings_nlp.py` | The prompt, hedge-word regexes, quote context, tone shares, defensiveness score, LLM call and schema validator. |
 
 ## Design rule: code counts, the LLM judges
@@ -23,7 +24,7 @@ This first step breaks the analyst prompt into its tasks and works one example e
 
 ## Next steps
 
-1. Transcript fetcher tool (current + prior quarter) for a few real companies.
+1. ~~Transcript source~~ done: `from_structured()` converts rows of the Hugging Face dataset. Extend to many companies.
 2. Run the LLM several times per call; compare its fields with the code-computed ones and report the spread.
 3. Turn quarter-over-quarter changes into a cross-sectional long/short ranking and backtest it.
 
