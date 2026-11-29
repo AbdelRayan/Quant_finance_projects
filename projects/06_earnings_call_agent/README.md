@@ -24,7 +24,7 @@ This first step breaks the analyst prompt into its tasks and works one example e
 
 ## First real-data result (Intel, Q2 2024)
 
-The hedge-word count did **not** flag Intel's dividend-suspension call: 4.6 hedge words per 10k management words vs 6.1 on the prior usable call and an 8.3 average since 2015. The bad news was said plainly, with words that are not hedges. Three data fixes were needed first (Q&A detection, analyst vs management, header turns), plus a quality gate (Q1 2024 is broken in the source) and a negation filter. Details in `real_call_intel.ipynb`.
+The hedge-word count did **not** flag Intel's dividend-suspension call: 4.6 hedge words per 10k management words vs 6.1 on the prior usable call and an 8.3 average since 2015. The bad news was said plainly, with words that are not hedges. Three data fixes were needed first (Q&A detection, analyst vs management, header turns), plus a quality gate (Q1 2024 is broken in the source) and a negation filter. The judgement fields do flag it (section 4 of the notebook, same figures as the ARDM explainer): sentiment 2.8/10, guidance lowered, capex decelerating, Q&A defensiveness 5.0/10, and a shift from "growth every quarter of 2024" to "protect cash". Judgement labels are in `labels/intel_2024Q2_labels.json` (made by Claude with `earnings_nlp.LABEL_PROMPT`; regenerate with `label_with_claude()`), figures come from `src/qfp/earnings_viz.py`. Details in `real_call_intel.ipynb`.
 
 ## Next steps
 
