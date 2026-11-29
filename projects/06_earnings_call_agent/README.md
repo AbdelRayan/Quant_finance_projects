@@ -22,6 +22,10 @@ This first step breaks the analyst prompt into its tasks and works one example e
 - **Score** (sentiment, tone, defensiveness): LLM with a written rubric. Defensiveness = 10 x mean grade, direct 0 / partial 0.5 / deflect 1.
 - **Compare** (narrative shift): needs the prior quarter's call, which the prompt does not supply. The agent must fetch it.
 
+## First real-data result (Intel, Q2 2024)
+
+The hedge-word count did **not** flag Intel's dividend-suspension call: 4.6 hedge words per 10k management words vs 6.1 on the prior usable call and an 8.3 average since 2015. The bad news was said plainly, with words that are not hedges. Three data fixes were needed first (Q&A detection, analyst vs management, header turns), plus a quality gate (Q1 2024 is broken in the source) and a negation filter. Details in `real_call_intel.ipynb`.
+
 ## Next steps
 
 1. ~~Transcript source~~ done: `from_structured()` converts rows of the Hugging Face dataset. Extend to many companies.
