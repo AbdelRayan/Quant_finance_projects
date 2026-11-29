@@ -1,0 +1,232 @@
+{
+ "call": "Intel Q2 2024 (2024-08-01)",
+ "prior": "Intel Q4 2023 (2024-01-25)",
+ "labelled_by": "Claude, in a Claude Code session, reading the transcript sentence by sentence with the rules in earnings_nlp.LABEL_PROMPT. Re-create with earnings_nlp.label_with_claude() and an API key.",
+ "tones": {
+  "1": "==========",
+  "2": "=-==--=+==+====----=====-======-====--==+==+++++=+=--====+=======+=+=+++++==+===+=++==++==+++==========-====",
+  "3": "==----===--+==+=====+---++-+-+=----+--==-==-===-=====-+=--+===-====",
+  "4": "====",
+  "7": "===+=--======",
+  "8": "=",
+  "10": "===++++=======",
+  "11": "==",
+  "14": "======----=-==-==-===",
+  "15": "=",
+  "17": "=+++=--++=-=+=++",
+  "18": "==",
+  "21": "=++=+==++==+",
+  "22": "+=+",
+  "23": "=",
+  "25": "====",
+  "26": "==",
+  "29": "==++=-=-+++++===++",
+  "30": "=",
+  "32": "===+++===",
+  "33": "==",
+  "36": "===--===+==-----+",
+  "37": "=",
+  "39": "===-===========+=+++==+",
+  "40": "==",
+  "43": "=",
+  "44": "=",
+  "45": "=",
+  "47": "==----=+",
+  "48": "+",
+  "49": "=",
+  "50": "+=",
+  "51": "=------",
+  "52": "=+=+",
+  "53": "=",
+  "55": "=-=====+",
+  "56": "==",
+  "59": "==++=+=+++++",
+  "60": "=",
+  "62": "===+===+++=-+====--=="
+ },
+ "qa": [
+  {
+   "q": 1,
+   "question_turn": 6,
+   "answer_turns": [
+    7
+   ],
+   "topic": "Are the core issues diagnosed? Plan B?",
+   "grade": "deflect"
+  },
+  {
+   "q": 2,
+   "question_turn": 9,
+   "answer_turns": [
+    10
+   ],
+   "topic": "Restructuring impact on R&D, foundry, CHIPS",
+   "grade": "direct"
+  },
+  {
+   "q": 3,
+   "question_turn": 13,
+   "answer_turns": [
+    14
+   ],
+   "topic": "Structural changes behind the cuts",
+   "grade": "partial"
+  },
+  {
+   "q": 4,
+   "question_turn": 16,
+   "answer_turns": [
+    17
+   ],
+   "topic": "Competitive puts and takes for 2025",
+   "grade": "partial"
+  },
+  {
+   "q": 5,
+   "question_turn": 20,
+   "answer_turns": [
+    21,
+    22
+   ],
+   "topic": "Gross margins beyond 2025",
+   "grade": "partial"
+  },
+  {
+   "q": 6,
+   "question_turn": 24,
+   "answer_turns": [
+    25
+   ],
+   "topic": "OpEx exit rate for 2025",
+   "grade": "deflect"
+  },
+  {
+   "q": 7,
+   "question_turn": 28,
+   "answer_turns": [
+    29
+   ],
+   "topic": "Has the server gap closed?",
+   "grade": "partial"
+  },
+  {
+   "q": 8,
+   "question_turn": 31,
+   "answer_turns": [
+    32
+   ],
+   "topic": "Signs of a server refresh",
+   "grade": "partial"
+  },
+  {
+   "q": 9,
+   "question_turn": 35,
+   "answer_turns": [
+    36
+   ],
+   "topic": "Why gross margin missed",
+   "grade": "direct"
+  },
+  {
+   "q": 10,
+   "question_turn": 38,
+   "answer_turns": [
+    39
+   ],
+   "topic": "Foundry customers less committed?",
+   "grade": "partial"
+  },
+  {
+   "q": 11,
+   "question_turn": 42,
+   "answer_turns": [
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "topic": "Size of the Ireland margin headwind",
+   "grade": "partial"
+  },
+  {
+   "q": 12,
+   "question_turn": 54,
+   "answer_turns": [
+    55
+   ],
+   "topic": "Foundry breakeven sooner than 2027?",
+   "grade": "direct"
+  },
+  {
+   "q": 13,
+   "question_turn": 58,
+   "answer_turns": [
+    59
+   ],
+   "topic": "Why client flat-to-down vs competitor",
+   "grade": "deflect"
+  },
+  {
+   "q": 14,
+   "question_turn": 61,
+   "answer_turns": [
+    62
+   ],
+   "topic": "Are 18A foundry customers committed?",
+   "grade": "partial"
+  }
+ ],
+ "overall_sentiment_score": 2.8,
+ "naive_sentiment_score": 5.6,
+ "guidance_direction": "lowered",
+ "guidance_evidence": "\"While we expect to deliver sequential revenue growth through the rest of the year, the pace of the recovery will be slower than expected, which is reflected in our Q3 outlook.\" Q3 revenue $12.5-13.5B with EPS of -$0.03, after promising revenue and EPS growth every quarter of 2024 in January.",
+ "capex_tone": "decelerating",
+ "capex_evidence": "\"We now expect gross CapEx in 2024 to be between $25 billion and $27 billion. That is a reduction of over 20% from our plan entering the year.\" Still large, so decelerating rather than paused.",
+ "forward_looking_specificity": "quantitative_guidance",
+ "specificity_evidence": "Numeric Q3 range ($12.5-13.5B, ~38% gross margin, EPS -$0.03) plus 2025 targets (OpEx ~$17.5B, net CapEx $12-14B). But the OpEx exit rate and 2026 gross margin were refused.",
+ "cautious_phrases": [
+  {
+   "phrase": "We are taking the added step of suspending the dividend",
+   "turn": 2,
+   "why": "Cutting the dividend is the clearest signal that cash is tight; companies avoid it unless they must."
+  },
+  {
+   "phrase": "We are targeting a headcount reduction of greater than 15%",
+   "turn": 2,
+   "why": "A cut this size means management expects revenue to stay weak for a long time, not one bad quarter."
+  },
+  {
+   "phrase": "the pace of the recovery will be slower than expected",
+   "turn": 2,
+   "why": "Directly reverses January's promise of growth every quarter of 2024; this is the guidance cut in plain words."
+  }
+ ],
+ "then_vs_now": [
+  {
+   "topic": "Results vs plan",
+   "then": "\"Solid Q4 results exceeding expectations for the fourth quarter in a row\"; gross margin 48.8%, beat guidance",
+   "now": "\"Q2 profitability was disappointing\"; gross margin 38.7%, EPS $0.02"
+  },
+  {
+   "topic": "2024 outlook",
+   "then": "Revenue and EPS growth \"each quarter of fiscal year '24\"",
+   "now": "\"Pace of the recovery will be slower than expected\"; Q3 EPS guided to -$0.03"
+  },
+  {
+   "topic": "Capital spending",
+   "then": "Gross CapEx to increase in 2024 for five nodes in four years",
+   "now": "2024 gross CapEx cut to $25-27B, over 20% below plan"
+  },
+  {
+   "topic": "Dividend and staff",
+   "then": "Paid $0.5B of dividends; $3B cost-savings target met",
+   "now": "Dividend suspended from Q4; headcount cut of more than 15%, 2025 OpEx $17.5B"
+  }
+ ],
+ "biggest_narrative_shift_vs_prior_quarter": "Management went from promising revenue and EPS growth in every quarter of 2024 to admitting a slower recovery, cutting capex by over 20%, cutting more than 15% of staff and suspending the dividend: the story changed from investing for growth to protecting cash."
+}

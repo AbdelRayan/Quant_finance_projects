@@ -1,0 +1,199 @@
+{
+ "call": "Intel Q4 2019 (2020-01-23)",
+ "prior": "Intel Q3 2019 (2019-10-24)",
+ "labelled_by": "Claude, in a Claude Code session, reading the transcript sentence by sentence with the rules in earnings_nlp.LABEL_PROMPT. Re-create with earnings_nlp.label_with_claude() and an API key.",
+ "tones": {
+  "1": "=============",
+  "2": "=++=+=+====++++=++=++=+====+==+====+=++=+=+=+++==-=+-=++-+++++=+=========++==++=======+++=====",
+  "3": "=+++++++++++==+==+++=+++++=---+++++++===+=--++----====+++++++=",
+  "4": "=====",
+  "7": "=======+++==-=====-=-=--=",
+  "8": "=+--=",
+  "9": "=+-+=",
+  "13": "=+=+++==++====-+=+==",
+  "15": "=",
+  "18": "====+=======",
+  "20": "=++---===++==",
+  "21": "=-=",
+  "23": "=",
+  "26": "=-+===",
+  "27": "--+==+",
+  "31": "=-==",
+  "34": "======",
+  "36": "===",
+  "37": "--==++=+===",
+  "40": "==-++-=+=",
+  "42": "+==++-+",
+  "45": "===-==-==",
+  "46": "===========",
+  "48": "=",
+  "51": "==========",
+  "53": "==",
+  "54": "==+++=========",
+  "55": "=="
+ },
+ "qa": [
+  {
+   "q": 1,
+   "question_turn": 6,
+   "answer_turns": [
+    7,
+    8,
+    9
+   ],
+   "topic": "Revenue path and competition in 2020",
+   "grade": "direct"
+  },
+  {
+   "q": 2,
+   "question_turn": 12,
+   "answer_turns": [
+    13
+   ],
+   "topic": "Share of sales on 10nm",
+   "grade": "partial"
+  },
+  {
+   "q": 3,
+   "question_turn": 17,
+   "answer_turns": [
+    18
+   ],
+   "topic": "Ice Lake server timing",
+   "grade": "direct"
+  },
+  {
+   "q": 4,
+   "question_turn": 19,
+   "answer_turns": [
+    20,
+    21
+   ],
+   "topic": "Still short of PC supply?",
+   "grade": "direct"
+  },
+  {
+   "q": 5,
+   "question_turn": 25,
+   "answer_turns": [
+    26,
+    27
+   ],
+   "topic": "Gross margin drivers in 2020",
+   "grade": "direct"
+  },
+  {
+   "q": 6,
+   "question_turn": 30,
+   "answer_turns": [
+    31
+   ],
+   "topic": "DCG growth by segment",
+   "grade": "partial"
+  },
+  {
+   "q": 7,
+   "question_turn": 33,
+   "answer_turns": [
+    34
+   ],
+   "topic": "Overshipping the market?",
+   "grade": "direct"
+  },
+  {
+   "q": 8,
+   "question_turn": 35,
+   "answer_turns": [
+    36,
+    37
+   ],
+   "topic": "Own vs channel inventory",
+   "grade": "direct"
+  },
+  {
+   "q": 9,
+   "question_turn": 39,
+   "answer_turns": [
+    40
+   ],
+   "topic": "When customers rebuild; share gains",
+   "grade": "partial"
+  },
+  {
+   "q": 10,
+   "question_turn": 41,
+   "answer_turns": [
+    42
+   ],
+   "topic": "Shortages beyond client?",
+   "grade": "direct"
+  },
+  {
+   "q": 11,
+   "question_turn": 44,
+   "answer_turns": [
+    45,
+    46
+   ],
+   "topic": "CapEx split and outsourcing",
+   "grade": "partial"
+  },
+  {
+   "q": 12,
+   "question_turn": 50,
+   "answer_turns": [
+    51
+   ],
+   "topic": "What changed in gross margin",
+   "grade": "partial"
+  }
+ ],
+ "overall_sentiment_score": 7.8,
+ "naive_sentiment_score": 8.6,
+ "guidance_direction": "raised",
+ "guidance_evidence": "Q4 beat its own guide by $1B and 2020 is guided to another record ($73.5B revenue, ~$5 EPS) with Q1 \"well above normal seasonal patterns\"; the multi-year plan is \"tracking well ahead of our commitment\".",
+ "capex_tone": "accelerating",
+ "capex_evidence": "\"We expect 2020 CapEx of approximately $17 billion\", up from $16.2B in 2019 after record CapEx in 2018 and 2019, while \"adding 25% wafer capacity this year\".",
+ "forward_looking_specificity": "quantitative_guidance",
+ "specificity_evidence": "Full-year 2020 revenue, EPS, gross margin (59%), spending, CapEx and free cash flow, plus a full Q1 guide ($19B, ~61% gross margin, EPS $1.30).",
+ "cautious_phrases": [
+  {
+   "phrase": "planning for an increasingly competitive environment",
+   "turn": 3,
+   "why": "The only real warning on the call: AMD was gaining, and this is management pricing it in."
+  },
+  {
+   "phrase": "supply remains tight in our PC business",
+   "turn": 2,
+   "why": "A 'good problem' (demand above supply), but it cost sales and annoyed customers."
+  },
+  {
+   "phrase": "a moderating second half dynamic",
+   "turn": 3,
+   "why": "Growth front-loaded into the first half; the second half is guided softer."
+  }
+ ],
+ "then_vs_now": [
+  {
+   "topic": "Results vs plan",
+   "then": "Beat guidance by $1.2B; record revenue",
+   "now": "Beat guidance by $1B; \"fourth consecutive record year\""
+  },
+  {
+   "topic": "Outlook",
+   "then": "2019 revenue outlook raised by $1.5B to $71B",
+   "now": "2020 guided to another record: $73.5B revenue, EPS ~$5"
+  },
+  {
+   "topic": "Supply",
+   "then": "\"Expect to continue to be challenged in the fourth quarter\"",
+   "now": "\"Supply remains tight\", but adding 25% wafer capacity to get out of shortage in 2020"
+  },
+  {
+   "topic": "Capital return",
+   "then": "New $20B buyback authorization",
+   "now": "Dividend raised 5%; $3.5B of the buyback already done"
+  }
+ ],
+ "biggest_narrative_shift_vs_prior_quarter": "Little changed: management kept the record-year story and extended it to 2020; the only new notes were a more competitive, softer second half and gross margin slipping to 59%."
+}

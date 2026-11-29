@@ -7,3 +7,6 @@ venv/
 *.egg-info/
 data/cache/
 .DS_Store
+
+# notebook cache
+projects/06_earnings_call_agent/data_*.parquet
