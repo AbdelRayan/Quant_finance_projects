@@ -1,0 +1,11 @@
+{
+ "gaps": [],
+ "composite_risk_score": 1.5,
+ "recommendation": "pass",
+ "short_thesis_or_pass": "PASS. Northgate Foods' story matches its numbers: DSO stayed near 50 days, gross margin was stable around 0.35, and operating cash flow ran well above net income (cash conversion 1.35-1.55) every year. The M-Score stayed below the threshold throughout. Nothing here for a short.",
+ "verification": {
+  "gaps": 0,
+  "passed": 0,
+  "composite_in_range": true
+ }
+}

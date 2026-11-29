@@ -1,0 +1,16 @@
+company,name,sector,altman_model,planted
+HVP,Halvard Pay,Payments,Z'',True
+BRTA,Brightline Apparel,Apparel,Z,True
+NGF,Northgate Foods,Food,Z,False
+CRSP,Crestpoint Payments,Payments,Z'',False
+TLNX,Talonex Processing,Payments,Z'',False
+MERI,Meridian Card Services,Payments,Z'',False
+QVPY,Quiver Pay,Payments,Z'',False
+ASHW,Ashworth Outdoor,Apparel,Z,False
+LMNA,Lumen Athletic,Apparel,Z,False
+ORVL,Orval Brands,Food,Z,False
+KSTR,Kestrel Industrial,Industrial,Z,False
+VNTA,Vantara Devices,Hardware,Z,False
+PLMD,Palomed Health,Medical,Z,False
+SYLO,Sylo Software,Software,Z'',False
+BRIX,Brixton Building,Industrial,Z,False

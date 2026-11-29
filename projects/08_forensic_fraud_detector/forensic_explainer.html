@@ -1,0 +1,182 @@
+<title>Forensic Fraud Detector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, like an analyst's case file. Each prompt field is an "exhibit": plain meaning, figure, how to read it. */
+:root {
+  --bg: #f4f6f8; --panel: #ffffff; --fg: #141a22; --muted: #566070; --line: #dbe1e8;
+  --accent: #b4432a; --code: #1f5fc4; --ok: #12813a; --warn: #a86a00; --bad: #c9302c;
+  --code-bg: #ebeff4; --chip: #f8e6e1;
+  --f-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1318; --panel: #171c23; --fg: #e7ebf0; --muted: #9aa4b2; --line: #2a313b;
+  --accent: #f07a5c; --code: #6ea2ff; --ok: #3cc46a; --warn: #e0a83c; --bad: #f06a6a;
+  --code-bg: #1f252e; --chip: #3a231d; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1318; --panel: #171c23; --fg: #e7ebf0; --muted: #9aa4b2; --line: #2a313b;
+  --accent: #f07a5c; --code: #6ea2ff; --ok: #3cc46a; --warn: #e0a83c; --bad: #f06a6a;
+  --code-bg: #1f252e; --chip: #3a231d; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 1.55rem; margin-top: 36px; }
+h3 { font-size: 1.1rem; }
+p { margin: 0; max-width: 70ch; }
+.eyebrow { font: 500 .75rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.1rem; color: var(--muted); }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+a { color: var(--code); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.split > * { min-width: 0; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.side ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.tag { font: 600 .68rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; width: fit-content; }
+.tag.code { background: var(--code-bg); color: var(--code); }
+.tag.llm { background: var(--chip); color: var(--accent); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .72rem/1.3 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exhibit { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.exhibit .label { font: 500 .72rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.exhibit img { width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.read { border-left: 3px solid var(--code); padding: 2px 0 2px 14px; color: var(--fg); }
+.read b { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--code); display: block; margin-bottom: 2px; }
+.note { border-left: 3px solid var(--warn); padding: 2px 0 2px 14px; color: var(--muted); }
+.callout { background: var(--chip); border-radius: 10px; padding: 14px 18px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+dt { font-family: var(--f-mono); font-size: .85rem; font-weight: 500; }
+dd { margin: 0; color: var(--muted); min-width: 0; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:12px">
+  <span class="eyebrow">Project 8 · forensic accounting</span>
+  <h1>Forensic fraud detector</h1>
+  <p class="lede">Some companies make their numbers look better than they are. This tool reads five years of a company's accounts and what management said about them, and flags the places where the story and the numbers disagree. Then we test it on Wirecard, which faked about €1.9 billion of cash.</p>
+</header>
+
+<div class="split">
+  <div class="side"><span class="tag code">Code does the maths</span>
+    <ul><li>Beneish M-Score and its 8 parts</li><li>Altman Z-Score (Z, Z′ or Z″)</li><li>Accruals, DSO, DIO, DPO, margins, cash conversion</li><li>8 numbers-only red-flag rules</li><li>Checks the LLM: every quote found word for word, every number found in the panel</li></ul></div>
+  <div class="side"><span class="tag llm">The LLM reads the words</span>
+    <ul><li>Reads the MD&amp;A (the "management's discussion" section of the annual report) and earnings calls</li><li>Finds claims that contradict the numbers</li><li>Names the fraud pattern, scores severity 1–10</li><li>Suggests the next check an analyst would do</li><li>Writes the 30-second short-or-pass note</li></ul></div>
+</div>
+<p class="note">Why split it: an LLM can get arithmetic wrong and can misquote. A wrong number or an invented quote in a fraud accusation is worse than no answer, so the model only does the reading, and code checks what it says.</p>
+
+<h2>The prompt, broken into tasks</h2>
+<div class="tablewrap"><table>
+<tr><th>Prompt field</th><th>Plain words</th><th>Who</th></tr>
+<tr><td>5-year ratio panel</td><td>Ratios that move when profits are being dressed up (list below)</td><td>Code, <code>forensic.ratios()</code></td></tr>
+<tr><td>restatement history</td><td>Years where the company later changed numbers it had already published</td><td>Code, <code>sec_data.restatements()</code> compares first-reported vs later values</td></tr>
+<tr><td>management commentary</td><td>MD&amp;A text from each 10-K, plus earnings calls</td><td>Code fetches, <code>select_passages()</code> trims to the relevant paragraphs</td></tr>
+<tr><td>gap_id, metric_trend</td><td>"DSO rose from 70 to 151 days (+116%)": the number side of a gap</td><td>LLM writes it; code checks every number</td></tr>
+<tr><td>contradictory_management_claim</td><td>A quote under 15 words that says the opposite, with source and date</td><td>LLM finds it; code checks it is really there</td></tr>
+<tr><td>severity_score</td><td>1 = odd, 10 = almost certainly fraud</td><td>LLM</td></tr>
+<tr><td>fraud_pattern_match</td><td>Which known trick it looks like (10 labels)</td><td>LLM; code rejects any other label</td></tr>
+<tr><td>recommended_diligence_step</td><td>What to check next to confirm or refute it</td><td>LLM</td></tr>
+<tr><td>composite_risk_score + short thesis or pass</td><td>One overall score and a paragraph for a portfolio manager</td><td>LLM, shown next to a numbers-only score from code</td></tr>
+</table></div>
+
+<h2>Words you will meet</h2>
+<div class="exhibit"><dl>
+<dt>DSO</dt><dd>Days sales outstanding = receivables ÷ revenue × 365. How many days customers take to pay. If sales are fake, the "customers" never pay, so DSO climbs.</dd>
+<dt>DIO</dt><dd>Days inventory = inventory ÷ cost of goods × 365. How long goods sit before being sold.</dd>
+<dt>DPO</dt><dd>Days payables = payables ÷ cost of goods × 365. How long the company takes to pay its own suppliers.</dd>
+<dt>Accruals ratio</dt><dd>(Net income − operating cash flow) ÷ average total assets. Profit that has not arrived as cash. Accounting choices live here, so high accruals are the classic warning sign.</dd>
+<dt>Cash conversion</dt><dd>Operating cash flow ÷ net income. 1.0 means every euro of profit arrived as cash. Below 0.8 for years is a red flag.</dd>
+<dt>Beneish M-Score</dt><dd>A score built in 1999 from companies caught manipulating earnings. Eight ratios, each about 1.0 for a steady firm. Above −1.78 = "likely manipulator".</dd>
+<dt>Altman Z-Score</dt><dd>A 1968 bankruptcy-risk score. Z for listed manufacturers, Z′ when no share price is used, Z″ for service firms like payments. It measures distress, not fraud.</dd>
+<dt>MD&amp;A</dt><dd>Management's Discussion and Analysis: the part of the annual report where management explains the year in its own words. In German reports it is the <i>Lagebericht</i> (management report).</dd>
+<dt>Channel stuffing</dt><dd>Shipping more goods to distributors than they can sell, to book the sales early. Shows up as rising DSO and DIO and falling margins (discounts).</dd>
+<dt>Round-tripping</dt><dd>Money leaves the company (as a loan or prepayment) and comes back dressed as revenue.</dd>
+</dl></div>
+
+<h2>Demo: 15 fictional companies</h2>
+<p>The SEC site and Wirecard's site are blocked from the cloud machine, so the demo uses made-up companies. Two have planted manipulation: <b>Halvard Pay (HVP)</b>, a payments firm built to look like Wirecard, and <b>Brightline Apparel (BRTA)</b>, which stuffs its channel in 2017–2018. <b>Northgate Foods (NGF)</b> is a clean control. The management texts are also made up. The gap answers below are hand-written reference answers, not a model run; code verified all 8 quotes and every number in them.</p>
+
+<div class="exhibit"><span class="label">Exhibit 1 · panel screen</span>
+<img src="figures/demo/00_peer_scatter.png" alt="Scatter of M-Score against cash conversion for 15 companies; HVP and BRTA sit in the shaded danger corner">
+<p class="read"><b>How to read it</b>Each dot is a company in 2018. Right of the dashed vertical line = M-Score says "likely manipulator". Below the horizontal line = less than 80 cents of cash per euro of profit. The shaded corner has both problems, and only the two planted companies are there.</p></div>
+
+<div class="exhibit"><span class="label">Exhibit 2 · M-Score over time</span>
+<img src="figures/demo/00_m_score_heatmap.png" alt="Heatmap of M-Score by company and year">
+<p class="read"><b>How to read it</b>Rows are companies, columns are years. Orange cells and bold numbers are above −1.78. Brightline jumps across the line in 2017, the year the stuffing starts. Halvard Pay creeps up slowly and only just crosses it: a slow fraud barely moves the M-Score, which is why the narrative check matters.</p></div>
+
+<div class="exhibit"><span class="label">Exhibit 3 · Beneish components (HVP)</span>
+<img src="figures/demo/HVP_01_m_score.png" alt="Line of HVP M-Score by year and bars of each component's contribution in 2018">
+<p class="read"><b>How to read it</b>Left: the score each year against the −1.78 line. Right: how many points each of the 8 ratios adds compared with a steady company. Orange pushes the score up. For HVP the push comes from fast sales growth (SGI), profit not backed by cash (TATA) and receivables outgrowing sales (DSRI).</p></div>
+
+<div class="split">
+<div class="exhibit"><span class="label">Exhibit 4 · DSO, DIO, DPO (HVP)</span>
+<img src="figures/demo/HVP_02_days.png" alt="Lines of days sales outstanding and days payable for HVP">
+<p class="read"><b>How to read it</b>Growth was a steady 33–36% a year, yet customers took longer every year to pay: 70 days to 151. Steady growth cannot explain that, so the "timing effect" answer does not hold.</p></div>
+<div class="exhibit"><span class="label">Exhibit 5 · cash vs profit (HVP)</span>
+<img src="figures/demo/HVP_03_cash_vs_profit.png" alt="Bars of net income and operating cash flow for HVP">
+<p class="read"><b>How to read it</b>Grey = profit reported, blue = cash that came in. The number on top is cash ÷ profit. Red means below 0.8. The gap between the bars widens every year.</p></div>
+</div>
+
+<div class="split">
+<div class="exhibit"><span class="label">Exhibit 6 · Altman Z″ (HVP)</span>
+<img src="figures/demo/HVP_05_altman.png" alt="Altman Z double-prime for HVP rising inside the safe zone">
+<p class="read"><b>How to read it</b>Green = safe, yellow = grey zone, red = distress. HVP looks safer every year because its reported profits and assets are growing. Wirecard also looked safe. A bankruptcy score cannot see fake profits.</p></div>
+<div class="exhibit"><span class="label">Exhibit 7 · margins (BRTA)</span>
+<img src="figures/demo/BRTA_04_margins.png" alt="Gross margin and SG&A share for Brightline Apparel">
+<p class="read"><b>How to read it</b>Gross margin falls from 48% to 38% in the same two years that sales growth jumps. Real demand lets prices hold; discounts to get distributors to take stock do not.</p></div>
+</div>
+
+<div class="exhibit"><span class="label">Exhibit 8 · numbers-only red flags (HVP)</span>
+<img src="figures/demo/HVP_06_flags.png" alt="Grid of red-flag rules by year for HVP">
+<p class="read"><b>How to read it</b>Each row is a simple rule, each column a year. A red dot means the rule fired. Receivables outgrowing sales fires from 2014, four years before the M-Score crosses its line. This gives the numbers-only score you can compare with the LLM's score.</p></div>
+
+<div class="exhibit"><span class="label">Exhibit 9 · narrative-vs-numbers gaps (HVP)</span>
+<img src="figures/demo/HVP_08_gaps.png" alt="Five gap cards for Halvard Pay with severity bars, the numbers, management quotes and verification ticks">
+<p class="read"><b>How to read it</b>One row per gap, worst first. The bar is severity out of 10, the grey text under it is the fraud pattern. Black text is what the numbers say. The orange italic line is what management said, with its source and date. Green tick = code found that exact quote in the source and every number in the panel. A red cross would list what failed.</p></div>
+
+<div class="exhibit"><span class="label">Exhibit 10 · gaps (BRTA)</span>
+<img src="figures/demo/BRTA_08_gaps.png" alt="Three gap cards for Brightline Apparel, all channel stuffing">
+<p class="read"><b>How to read it</b>Same layout. All three gaps point to the same trick, channel stuffing, which makes the case stronger than three unrelated oddities.</p></div>
+
+<div class="exhibit"><span class="label">Exhibit 11 · composite risk and recommendation</span>
+<img src="figures/demo/09_risk_scores.png" alt="Bars comparing numbers-only score and composite risk score for HVP, BRTA and NGF">
+<p class="read"><b>How to read it</b>Grey = numbers only (how many rules fired), orange = the composite score from numbers plus words, with the call. The clean company gets a pass with no gaps: the prompt says to flag only real contradictions, and NGF's text matches its numbers.</p></div>
+
+<h2>The Wirecard test</h2>
+<p>Rule: use only what was public before the collapse in June 2020. That means the annual reports for 2014 to 2018. The 2019 report was never signed off because €1.9 billion said to sit in trustee accounts did not exist.</p>
+<div class="exhibit"><span class="label">Exhibit 12 · step 1, Wirecard's own headline numbers</span>
+<img src="figures/wirecard/01_key_figures.png" alt="Wirecard revenue, EBITDA and adjusted operating cash flow 2014 to 2018, plus two ratios">
+<p class="read"><b>How to read it</b>These are the key figures printed on page 1 of each annual report (checked against the reports). On these alone Wirecard looks fine: revenue up 3.4× in four years, and "adjusted" cash flow at about 0.9 of EBITDA. The word <i>adjusted</i> is the clue. It is Wirecard's own definition. Step 3 replaces it with the full cash-flow statement and the balance sheet (receivables, the money held by "partners").</p></div>
+<div class="callout"><p><b>Still to run (on your Mac):</b> step 2 downloads the five PDFs and pulls out the management reports. Then the balance sheet and cash-flow lines go into <code>data/wirecard_line_items.csv</code>, each with its page number, and step 3 runs the full panel and the Claude reading. That answers the real question: would the M-Score, the red-flag rules or the narrative check have caught it in 2016, 2017 or 2018?</p></div>
+
+<h2>The 18 real companies</h2>
+<p>Each is tested on the five years before its problem became public, using numbers as first reported (what an analyst knew then), next to peers from the same industry and years.</p>
+<div class="tablewrap"><table>
+<tr><th>Case</th><th>Years</th><th>What happened</th><th>Peers</th></tr>
+<tr><td>Under Armour</td><td class="num">2012–16</td><td>Pulled sales forward to hit growth targets (SEC 2021)</td><td>Nike, Lululemon</td></tr>
+<tr><td>MiMedx</td><td class="num">2012–16</td><td>Channel stuffing, revenue restated, executives convicted</td><td>Medtronic</td></tr>
+<tr><td>Kraft Heinz</td><td class="num">2015–18</td><td>Procurement savings restated (SEC 2019)</td><td>General Mills</td></tr>
+<tr><td>General Electric</td><td class="num">2014–18</td><td>Misled investors on power profits and insurance reserves (SEC 2020)</td><td>Honeywell</td></tr>
+<tr><td>Super Micro Computer</td><td class="num">2013–17</td><td>Revenue recognition restated FY2015–17 (SEC 2020)</td><td>HP Inc</td></tr>
+<tr><td>Valeant</td><td class="num">2011–15</td><td>Undisclosed related pharmacy (Philidor), 2014 revenue restated</td><td>(none yet)</td></tr>
+<tr><td>Synchronoss</td><td class="num">2012–16</td><td>2015–16 revenue restated (SEC 2022)</td><td>(none yet)</td></tr>
+<tr><td>Wirecard</td><td class="num">2014–18</td><td>Fake partner revenue and €1.9bn missing cash</td><td>Visa, Mastercard, PayPal, Fiserv, Global Payments</td></tr>
+</table></div>
+
+<h2>Run it</h2>
+<div class="exhibit"><dl>
+<dt>python run.py</dt><dd>Demo panel and every figure above (works offline).</dd>
+<dt>python run.py --llm</dt><dd>Same, but Claude writes the gap analysis; code verifies it.</dd>
+<dt>python run.py --sec [--llm]</dt><dd>The 18 US companies from SEC EDGAR (on your Mac, with <code>SEC_USER_AGENT</code> set).</dd>
+<dt>python wirecard.py --key-figures | --download | [--llm]</dt><dd>The three Wirecard steps.</dd>
+</dl></div>
+</div>

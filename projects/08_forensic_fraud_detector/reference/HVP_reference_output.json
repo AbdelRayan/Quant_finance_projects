@@ -1,0 +1,72 @@
+{
+ "gaps": [
+  {
+   "gap_id": "HVP-1",
+   "metric_trend": "Operating cash flow fell from 0.92 of net income (2014) to 0.38 (2018) every year; accruals ratio rose from 0.008 to 0.062 of assets.",
+   "contradictory_management_claim": {
+    "quote": "our cash conversion remains strong",
+    "context": "CEO's opening remarks answering short-seller criticism, while cash conversion was 0.50 in 2017.",
+    "source_id": "HVP Q4 2017 earnings call",
+    "date": "2018-02-14"
+   },
+   "severity_score": 8.5,
+   "fraud_pattern_match": "receivables_quality_deterioration",
+   "recommended_diligence_step": "Rebuild cash flow from the statement itself (not the 'adjusted' figure); ask the auditor for direct confirmation of cash and trustee balances with the banks."
+  },
+  {
+   "gap_id": "HVP-2",
+   "metric_trend": "DSO more than doubled from 70 days (2014) to 151 days (2018), +116%; receivables grew 60-66% a year against revenue growth of 33-36%.",
+   "contradictory_management_claim": {
+    "quote": "That is simply a timing effect.",
+    "context": "CFO's answer to an analyst asking why DSO has risen every year since 2014.",
+    "source_id": "HVP Q4 2017 earnings call",
+    "date": "2018-02-14"
+   },
+   "severity_score": 8.0,
+   "fraud_pattern_match": "premature_revenue_recognition",
+   "recommended_diligence_step": "A timing effect would leave DSO flat when growth is steady; growth was a steady 33-36% yet DSO rose every year. Ask for receivables by partner and ageing; test whether year-end partner balances were collected in Q1."
+  },
+  {
+   "gap_id": "HVP-3",
+   "metric_trend": "Receivables grew 60% in 2018 and DSO reached 151 days while revenue grew 33%.",
+   "contradictory_management_claim": {
+    "quote": "Our receivables position is healthy.",
+    "context": "2018 management report, next to the statement that third-party partners process transactions on the Group's behalf.",
+    "source_id": "HVP 2018 annual report, management report",
+    "date": "2019-04-25"
+   },
+   "severity_score": 7.5,
+   "fraud_pattern_match": "round_tripping",
+   "recommended_diligence_step": "Identify the third-party acquiring partners, check their licences, size and ownership; visit or call the merchants they are said to serve. Circular flows (prepayments out, receivables in) are a round-tripping signature."
+  },
+  {
+   "gap_id": "HVP-4",
+   "metric_trend": "DEPI 1.09 in 2017: depreciation as a share of assets slowed, adding to reported profit while cash conversion fell to 0.50.",
+   "contradictory_management_claim": {
+    "quote": "which we now expect to use for longer",
+    "context": "2018 management report explaining moderate depreciation after a review of software useful lives.",
+    "source_id": "HVP 2018 annual report, management report",
+    "date": "2019-04-25"
+   },
+   "severity_score": 4.0,
+   "fraud_pattern_match": "capitalized_expenses",
+   "recommended_diligence_step": "Quantify the profit effect of the useful-life change from the notes; compare useful lives with payment peers."
+  },
+  {
+   "gap_id": "HVP-5",
+   "metric_trend": "Accruals ratio rose every year from 0.008 (2014) to 0.062 (2018) while the company highlights an 'adjusted' operating cash flow.",
+   "contradictory_management_claim": {
+    "quote": "this adjusted figure better reflects the cash-generating power of our business",
+    "context": "2018 management report introducing cash flow adjusted for customer-related transaction balances.",
+    "source_id": "HVP 2018 annual report, management report",
+    "date": "2019-04-25"
+   },
+   "severity_score": 6.5,
+   "fraud_pattern_match": "receivables_quality_deterioration",
+   "recommended_diligence_step": "Reconcile adjusted to reported operating cash flow line by line; ask why the definition changed and what it excludes."
+  }
+ ],
+ "composite_risk_score": 8.5,
+ "recommendation": "short",
+ "short_thesis_or_pass": "SHORT. Halvard Pay reports 33-36% growth with a safe Altman Z, but its profits are not turning into cash: operating cash flow fell from 0.92 to 0.38 of net income in four years and DSO more than doubled to 151 days, while management calls cash conversion 'strong' and receivables 'healthy' and now steers investors to an 'adjusted' cash flow. The growth sits in an undisclosed third-party partner business whose balances are 'held in trustee accounts'. Until the trustee cash and partner receivables are independently confirmed, treat reported earnings as unverified. Size small; the catalyst is an auditor or regulator asking for bank confirmations."
+}
