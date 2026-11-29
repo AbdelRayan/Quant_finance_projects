@@ -65,3 +65,29 @@ def test_negation_and_header_turns():
     hits = nlp.hedge_hits(tr)
     assert sum(h["negated"] for h in hits) == 1
     assert 0 < nlp.coverage(rec) < 10
+
+
+def test_apply_labels_and_viz():
+    import matplotlib
+    matplotlib.use("Agg")
+    from qfp import earnings_viz as viz
+    rec = {"structured_content": [
+        {"speaker": "Operator", "text": "Welcome."},
+        {"speaker": "CEO", "text": "Sales fell. Margins were challenging. We launched a great product."},
+        {"speaker": "Operator", "text": "Our first question comes from Bob."},
+        {"speaker": "Bob", "text": "What is next year's guide?"},
+        {"speaker": "CEO", "text": "Too early to say. We are confident in the long term."}]}
+    tr = nlp.from_structured(rec)
+    labels = {"tones": {"1": "--+", "4": "=="}, "qa": [{"q": 1, "question_turn": 3, "answer_turns": [4],
+              "topic": "Next year", "grade": "deflect"}],
+              "overall_sentiment_score": 3.0, "guidance_direction": "not_provided", "guidance_evidence": "$1",
+              "capex_tone": "maintained", "capex_evidence": "", "forward_looking_specificity": "refused_to_guide",
+              "specificity_evidence": "", "cautious_phrases": [{"phrase": "Sales fell", "turn": 1, "why": "x"}],
+              "then_vs_now": [{"topic": "a", "then": "b", "now": "c"}], "biggest_narrative_shift_vs_prior_quarter": "s"}
+    nlp.apply_labels(tr, labels)
+    assert nlp.defensiveness_score(tr) == 10.0
+    assert nlp.tone_breakdown(tr)["cautious"] > 0
+    for f in [viz.sentiment_gauge(3.0, "t", 5.0), viz.tone_bars({"All": nlp.tone_breakdown(tr)}, "t"),
+              viz.tone_ribbon(tr, "t"), viz.hedge_bars(nlp.hedge_word_counts(tr), "t"), viz.enum_badges(labels, "t"),
+              viz.qa_chart(tr, labels, "t"), viz.quote_cards(tr, labels, "t"), viz.then_vs_now(labels, "t", "a", "b")]:
+        f.canvas.draw()

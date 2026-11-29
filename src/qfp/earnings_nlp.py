@@ -165,7 +165,7 @@ def tone_breakdown(tr: dict, sections=None) -> dict:
     """
     words = Counter()
     for seg, tone, text in sentences(tr, skip_safe_harbor=True):
-        if seg["role"].startswith("Analyst"):
+        if seg["role"].startswith("Analyst") or seg["role"] in ("Operator", "Header"):
             continue
         if sections and seg["section"] not in sections:
             continue
@@ -199,6 +199,51 @@ def quote_context(tr: dict, phrase: str, window: int = 15) -> dict | None:
         return {"quote": " ".join(left + [body[idx:idx + len(phrase)]] + right),
                 "speaker": f"{seg['speaker']}, {seg['role']}", "timestamp": seg["t"]}
     return None
+
+
+# ---------- judgement labels (from an LLM) ----------
+LABEL_PROMPT = """You are labelling an earnings call for a long/short fund. You get the call as numbered turns,
+each split into numbered sentences, plus the prior quarter's call. Return only JSON with:
+- "tones": {turn_index: string with one character per sentence: "+" positive, "=" neutral/factual, "-" cautious}
+  for every Management turn. Score conservatively: boilerplate optimism ("we are excited", "well positioned") is "=".
+- "qa": list of {"q": n, "question_turn": i, "answer_turns": [i, ...], "topic": "<= 8 words",
+  "grade": "direct" | "partial" | "deflect"} for every analyst question.
+- "overall_sentiment_score": float 0-10 (10 exuberant, 0 dire), conservative.
+- "guidance_direction": raised | reaffirmed | lowered | withdrawn | not_provided, with "guidance_evidence" (exact sentence).
+- "capex_tone": accelerating | maintained | decelerating | paused, with "capex_evidence".
+- "forward_looking_specificity": quantitative_guidance | qualitative_only | refused_to_guide, with "specificity_evidence".
+- "cautious_phrases": 3 items {"phrase": exact substring of one turn, "turn": i, "why": one sentence}.
+- "then_vs_now": 4 items {"topic", "then", "now"} comparing the prior call with this one.
+- "biggest_narrative_shift_vs_prior_quarter": one sentence."""
+
+
+def apply_labels(tr: dict, labels: dict) -> dict:
+    """Copy LLM labels onto a transcript: sentence tones and Q&A answer grades."""
+    for k, tones in labels["tones"].items():
+        seg = tr["segments"][int(k)]
+        if len(tones) != len(seg["s"]):
+            raise ValueError(f"turn {k}: {len(tones)} tone labels for {len(seg['s'])} sentences")
+        seg["s"] = [[t, x] for t, (_, x) in zip(tones, seg["s"])]
+    for qa in labels["qa"]:
+        tr["segments"][qa["question_turn"]]["q"] = qa["q"]
+        for j, a in enumerate(qa["answer_turns"]):
+            tr["segments"][a]["q"] = qa["q"]
+            if j == 0:
+                tr["segments"][a]["response"] = qa["grade"]
+    return tr
+
+
+def label_with_claude(tr: dict, prior: dict, model: str = "claude-sonnet-5-5") -> dict:
+    """Ask Claude for the judgement labels (needs ANTHROPIC_API_KEY)."""
+    import anthropic
+
+    def numbered(t):
+        return "\n".join(f"[turn {i} | {g['speaker']} | {g['role']} | {g['section']}] " +
+                         " ".join(f"({j}) {x}" for j, (_, x) in enumerate(g["s"])) for i, g in enumerate(t["segments"]))
+    msg = anthropic.Anthropic().messages.create(
+        model=model, max_tokens=16000, system=LABEL_PROMPT,
+        messages=[{"role": "user", "content": f"PRIOR CALL:\n{to_text(prior)}\n\nCALL TO LABEL:\n{numbered(tr)}"}])
+    return json.loads(msg.content[0].text)
 
 
 # ---------- LLM layer ----------
