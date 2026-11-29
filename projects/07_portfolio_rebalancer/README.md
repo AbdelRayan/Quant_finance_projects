@@ -68,6 +68,8 @@ with betas near 1.7 and 1.1, so no trade list meets all four. Options:
 
 ## Figures (`figures/<request>/`)
 
+All of them, with plain-words notes, in `rebalancer_explainer.html` (open it locally, or the published copy: https://claude.ai/artifact/FTjXyq7UzJYeqPFoCPJ3nP).
+
 | File | Field | How to read it |
 |---|---|---|
 | `01_drift` | input | Dot = weight today, ring = benchmark weight. Orange line: grew above target. |
