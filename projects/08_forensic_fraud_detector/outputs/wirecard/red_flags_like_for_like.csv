@@ -1,0 +1,6 @@
+year,rule,description
+2015,dso_jump,DSO up more than 20% in a year
+2015,receivables_outgrow_sales,Receivables grew 10+ points faster than revenue
+2016,dso_jump,DSO up more than 20% in a year
+2016,receivables_outgrow_sales,Receivables grew 10+ points faster than revenue
+2017,dio_jump,Inventory days up more than 20%

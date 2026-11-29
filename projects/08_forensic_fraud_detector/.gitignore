@@ -1,1 +1,3 @@
 data/wirecard/pdf/
+# report text extracted from the PDFs: rebuilt by wirecard.py --download
+data/wirecard/text/

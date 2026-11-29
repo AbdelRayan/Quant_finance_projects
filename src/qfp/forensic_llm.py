@@ -148,9 +148,16 @@ ALIASES = {  # words that name a panel metric in free text
 
 def _panel_numbers(panel_json: dict, metrics: set[str] | None = None) -> set[float]:
     """Numbers the model may legitimately quote for ``metrics`` (default: all): values, x100,
-    years, and changes between years (relative %, multiple, difference)."""
+    years, and changes between years (relative %, multiple, difference).
+
+    ``panel_json["variants"]`` (optional) maps a name to another {"years": ...} panel of the same
+    company on a different definition (e.g. Wirecard like-for-like); its numbers count as well.
+    """
+    nums: set[float] = set()
+    for v in (panel_json.get("variants") or {}).values():
+        nums |= _panel_numbers(v, metrics)
     years = panel_json["years"]
-    nums = {float(y) for y in years}
+    nums |= {float(y) for y in years}
     allm = {k for row in years.values() for k, v in row.items() if isinstance(v, (int, float))}
     for k in (allm & metrics) if metrics else allm:
         series = [(y, row.get(k)) for y, row in years.items() if isinstance(row.get(k), (int, float))]

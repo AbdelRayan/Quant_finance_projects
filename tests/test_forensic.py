@@ -116,3 +116,42 @@ def test_sec_helpers():
            + "x" * 300 + "</p><p>Item 7A. Quantitative and Qualitative Disclosures</p>")
     body = sd.extract_item7(sd.html_to_text(raw))
     assert "Revenue grew strongly" in body and "Quantitative" not in body
+
+
+def test_numbers_from_a_variant_panel_count_as_supported():
+    main = {"years": {"2015": {"dso": 210.0}, "2016": {"dso": 211.0}}}
+    text = "Trade-only DSO rose from 43.0 days (2015) to 67.5 days (2016)"
+    assert fl.unsupported_numbers(text, main) == ["43.0", "67.5"]
+    main["variants"] = {"like_for_like": {"years": {"2015": {"dso": 43.0}, "2016": {"dso": 67.5}}}}
+    assert fl.unsupported_numbers(text, main) == []
+    assert fl.unsupported_numbers("DSO 150.0 days (2016)", main) == ["150.0"]   # still checked
+
+
+def _wirecard():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wirecard", DEMO / "wirecard.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_management_report_runs_from_its_first_header_to_the_balance_sheet():
+    wc = _wirecard()
+    pages = {1: "Contents\nMANAGEMENT REPORT 40", 19: "Chapter opener without header",
+             20: "MANAGEMENT REPORT I. FOUNDATIONS\nWe grew.", 21: "MANAGEMENT REPORT III. RISKS\nRisks.",
+             22: "Consolidated balance sheet – assets\nin kEUR", 23: "Notes: management report mentioned"}
+    text = "\n\n".join(f"[page {p}]\n{t}" for p, t in pages.items())
+    mr = wc.management_report(text)
+    assert "[page 19]" in mr and "We grew." in mr and "Risks." in mr
+    assert "Contents" not in mr and "Consolidated balance sheet" not in mr and "Notes:" not in mr
+
+
+def test_wirecard_line_items_have_a_source_row_per_cell():
+    li = pd.read_csv(DEMO / "data" / "wirecard_line_items.csv").set_index("year")
+    src = pd.read_csv(DEMO / "data" / "wirecard_line_items_sources.csv")
+    summed = src.groupby(["year", "item"])["value"].sum()
+    for y, row in li.iterrows():
+        for item, v in row.dropna().items():
+            assert summed[(y, item)] == pytest.approx(v, abs=1e-6), (y, item)
+    # balance sheets add up: liabilities + equity = total assets (EUR m, rounding)
+    assert ((li["total_liabilities"] + li["equity_book"] - li["total_assets"]).abs() < 0.2).all()
