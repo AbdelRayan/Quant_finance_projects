@@ -81,30 +81,40 @@ def from_structured(rec: dict) -> dict:
     operator first invites questions is Q&A. Paragraphs that read the safe-harbor
     statement are flagged as boilerplate so hedge counts can skip them.
     """
-    segs, section = [], "prepared"
+    segs, section, seen_speaker = [], "prepared", False
     for i, turn in enumerate(rec["structured_content"]):
         speaker, text = (turn.get("speaker") or "Unknown").strip(), (turn.get("text") or "").strip()
         if not text:
             continue
-        if section == "prepared" and speaker.lower().startswith("operator") and QA_START_HINT.search(text):
+        is_op = speaker.lower().startswith("operator")
+        # The operator's welcome often says "there will be a Q&A session later", so Q&A
+        # only starts at an operator turn that comes after someone else has spoken.
+        if section == "prepared" and is_op and seen_speaker and QA_START_HINT.search(text):
             section = "qa"
+        seen_speaker = seen_speaker or not is_op
         segs.append({
-            "t": f"turn {i}", "speaker": speaker, "role": "Operator" if speaker.lower().startswith("operator") else "",
+            "t": f"turn {i}", "speaker": speaker, "role": "Operator" if is_op else "",
             "section": section, "boilerplate": bool(SAFE_HARBOR_HINT.search(text)) and section == "prepared",
             "s": [["=", x] for x in SENT_SPLIT.split(text) if x],
         })
+    # Speakers in the prepared remarks are management; anyone else in Q&A is an analyst.
+    mgmt = {g["speaker"] for g in segs if g["section"] == "prepared" and g["role"] != "Operator"}
+    for g in segs:
+        if g["role"] != "Operator":
+            g["role"] = "Management" if g["speaker"] in mgmt else "Analyst"
     return {"company": rec.get("company_name", ""), "ticker": rec.get("symbol", ""),
             "call": f"Q{rec.get('quarter')} {rec.get('year')} earnings call", "date": str(rec.get("date", "")),
             "segments": segs}
 
 
 def hedge_hits(tr: dict, skip_safe_harbor: bool = True) -> list[dict]:
-    """Every hedge-word hit with its speaker and the sentence it sits in."""
+    """Every hedge-word hit with its speaker, role and the sentence it sits in."""
     rows = []
     for seg, _, text in sentences(tr, skip_safe_harbor):
         for w, pat in HEDGE_PATTERNS.items():
             for _ in re.findall(pat, text, flags=re.I):
-                rows.append({"word": w, "speaker": seg["speaker"], "section": seg["section"], "sentence": text})
+                rows.append({"word": w, "speaker": seg["speaker"], "role": seg["role"],
+                             "section": seg["section"], "sentence": text})
     return rows
 
 
@@ -116,9 +126,12 @@ def verify_quotes(tr: dict, quotes: list[str]) -> list[bool]:
 
 
 # ---------- deterministic features ----------
-def hedge_word_counts(tr: dict, skip_safe_harbor: bool = False) -> dict:
+def hedge_word_counts(tr: dict, skip_safe_harbor: bool = False, management_only: bool = False) -> dict:
+    """Hedge-word counts. management_only drops analysts' questions and the operator."""
     counts = Counter({w: 0 for w in HEDGE_WORDS})
-    for _, _, text in sentences(tr, skip_safe_harbor):
+    for seg, _, text in sentences(tr, skip_safe_harbor):
+        if management_only and (seg["role"].startswith("Analyst") or seg["role"] == "Operator"):
+            continue
         for w, pat in HEDGE_PATTERNS.items():
             counts[w] += len(re.findall(pat, text, flags=re.I))
     return dict(counts)

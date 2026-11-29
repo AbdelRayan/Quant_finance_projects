@@ -34,7 +34,7 @@ def test_validator_flags_bad_enum():
 def test_from_structured_real_format():
     rec = {"symbol": "XYZ", "company_name": "XYZ Corp", "year": 2024, "quarter": 2, "date": "2024-08-01 17:00:00",
            "structured_content": [
-               {"speaker": "Operator", "text": "Welcome to the call."},
+               {"speaker": "Operator", "text": "Welcome. There will be a question-and-answer session later."},
                {"speaker": "Jane Doe", "text": "Today we will make forward-looking statements. Uncertainty applies."},
                {"speaker": "CEO", "text": "Demand was choppy. We see headwinds in PCs."},
                {"speaker": "Operator", "text": "We will now open the line for questions. First question comes from Bob."},
@@ -45,4 +45,6 @@ def test_from_structured_real_format():
     assert tr["segments"][1]["boilerplate"]
     c = nlp.hedge_word_counts(tr, skip_safe_harbor=True)
     assert c["uncertainty"] == 0 and c["choppy"] == 1 and c["headwinds"] == 1 and c["softness"] == 1
+    assert [g["role"] for g in tr["segments"]] == ["Operator", "Management", "Management", "Operator", "Analyst"]
+    assert nlp.hedge_word_counts(tr, True, management_only=True)["softness"] == 0
     assert nlp.verify_quotes(tr, ["We see headwinds in PCs.", "made-up quote"]) == [True, False]
