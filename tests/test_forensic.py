@@ -155,3 +155,45 @@ def test_wirecard_line_items_have_a_source_row_per_cell():
             assert summed[(y, item)] == pytest.approx(v, abs=1e-6), (y, item)
     # balance sheets add up: liabilities + equity = total assets (EUR m, rounding)
     assert ((li["total_liabilities"] + li["equity_book"] - li["total_assets"]).abs() < 0.2).all()
+
+
+def test_weak_cash_conversion_does_not_fire_on_a_loss_with_positive_cash_flow():
+    f = steady((2015, 2016))
+    f.loc[2016, "net_income"], f.loc[2016, "cfo"] = -100.0, 200.0     # loss year, cash still came in
+    assert "weak_cash_conversion" not in set(fx.red_flags(fx.ratios(f))["rule"])
+    f.loc[2016, "net_income"], f.loc[2016, "cfo"] = 150.0, 50.0       # profit not backed by cash
+    assert "weak_cash_conversion" in set(fx.red_flags(fx.ratios(f))["rule"])
+
+
+def test_no_cogs_gives_a_neutral_gmi_and_missing_debt_counts_as_none():
+    f = steady(g=0.1).drop(columns=["cogs", "long_term_debt"])
+    r = fx.ratios(f)
+    assert r["GMI"].iloc[1:].eq(1.0).all() and r["m_score"].iloc[1:].notna().all()
+
+
+def _facts(**tags):
+    """Minimal SEC company-facts JSON: tag -> list of (end, val, filed[, start])."""
+    def row(t):
+        d = {"end": t[0], "val": t[1], "filed": t[2], "form": "10-K", "accn": t[2]}
+        if len(t) > 3:
+            d["start"] = t[3]
+        return d
+    return {"facts": {"us-gaap": {k: {"units": {"USD": [row(t) for t in v]}} for k, v in tags.items()}}}
+
+
+def test_sec_loader_merges_tags_across_years_and_takes_the_total_revenue(monkeypatch):
+    facts = _facts(SalesRevenueNet=[("2014-12-31", 90, "2015-02-01", "2014-01-01")],
+                   SalesRevenueGoodsNet=[("2014-12-31", 100, "2015-02-01", "2014-01-01")],
+                   RevenueFromContractWithCustomerExcludingAssessedTax=[("2018-12-31", 300, "2019-02-01", "2018-01-01")],
+                   Assets=[("2014-12-31", 1000, "2015-02-01"), ("2018-12-31", 1500, "2019-02-01"),
+                           ("2014-12-31", 1100, "2016-02-01")],
+                   IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest=[
+                       ("2018-12-31", 40, "2019-02-01", "2018-01-01")],
+                   InterestExpense=[("2018-12-31", 5, "2019-02-01", "2018-01-01")])
+    monkeypatch.setattr(sd, "company_facts", lambda cik: facts)
+    fin = sd.annual_line_items(1)
+    assert fin.loc[2014, "revenue"] == 100 and fin.loc[2018, "revenue"] == 300   # both tags used, total taken
+    assert fin.loc[2014, "total_assets"] == 1000                                   # as first reported
+    assert fin.loc[2018, "ebit"] == 45                                             # pre-tax + interest fallback
+    rs = sd.restatements(1)
+    assert list(rs["item"]) == ["total_assets"] and rs["change"].iloc[0] == pytest.approx(0.1)

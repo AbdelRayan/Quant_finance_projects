@@ -1,0 +1,19 @@
+ticker,role,years,m_score_last,m_score_max,years_above_1_78,cash_conv_last,dso_change,altman_last,zone_last,rules_last_year,rules_in_window,numbers_only_score
+UAA,case,2012-2016,-2.36,-0.9,2,1.18,0.35,2.75,grey,receivables_outgrow_sales,8,3.2
+MDXG,case,2012-2016,-2.61,-0.76,3,2.16,-0.03,2.66,grey,dio_jump,11,3.2
+KHC,case,2015-2018,-3.07,-1.91,0,-0.25,0.71,0.34,distress,dso_jump; receivables_outgrow_sales; margin_squeeze; altman_distress,11,10.0
+GE,case,2014-2018,,,0,-0.2,0.04,,,margin_squeeze,6,3.2
+SMCI,case,2013-2017,-1.89,-1.52,3,-1.44,0.02,2.82,grey,weak_cash_conversion; high_accruals; dio_jump,15,7.8
+BHC,case,2011-2015,-2.47,-1.87,0,-7.65,0.35,0.32,distress,altman_distress,10,3.2
+SNCR,case,2012-2016,-3.07,-2.31,0,-2.6,0.02,2.75,safe,dso_jump; receivables_outgrow_sales,5,5.5
+V,peer,2014-2018,-2.59,-2.46,0,1.23,-0.09,3.48,safe,,1,1.0
+MA,peer,2014-2018,-2.15,-2.15,0,1.06,-0.11,7.05,safe,,3,1.0
+PYPL,peer,2014-2018,-2.54,-1.7,1,2.67,1.5,2.43,grey,,6,1.0
+FI,peer,2014-2018,-2.61,-2.53,0,1.31,0.14,4.81,safe,,0,1.0
+GPN,peer,2014-2018,-2.63,-1.82,0,2.45,0.42,1.4,grey,dso_jump; receivables_outgrow_sales,6,5.5
+NKE,peer,2012-2016,-2.23,-2.23,0,0.86,-0.13,3.08,safe,,0,1.0
+LULU,peer,2012-2016,-2.86,-1.69,1,1.27,-0.15,5.18,safe,,3,1.0
+GIS,peer,2015-2018,-2.63,-2.37,0,1.6,0.21,1.3,grey,,3,1.0
+HON,peer,2014-2018,-2.54,-2.49,0,0.95,-0.09,1.88,grey,,0,1.0
+HPQ,peer,2013-2017,-2.64,-2.58,0,1.46,-0.4,1.81,grey,,1,1.0
+MDT,peer,2012-2016,-2.66,-1.82,0,1.71,-0.16,1.17,distress,altman_distress,4,3.2

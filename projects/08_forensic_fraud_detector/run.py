@@ -40,12 +40,17 @@ def analyse_company(co, fin_co, model, sources, reference, use_llm, restat, out,
         fv.gap_cards(answer, label, figs / f"{co}_08_gaps.png")
         res.update(composite_risk_score=answer["composite_risk_score"], recommendation=answer["recommendation"],
                    gaps=answer["verification"]["gaps"], verified=answer["verification"]["passed"])
-    fv.m_score_parts(window, label, figs / f"{co}_01_m_score.png")
-    fv.working_capital_days(window, label, figs / f"{co}_02_days.png")
-    fv.cash_vs_profit(fin_co, window, label, path=figs / f"{co}_03_cash_vs_profit.png")
-    fv.margins(window, label, figs / f"{co}_04_margins.png")
-    fv.altman(window, label, figs / f"{co}_05_altman.png")
-    fv.flag_timeline(r, label, figs / f"{co}_06_flags.png")
+    plots = [(fv.m_score_parts, (window, label, figs / f"{co}_01_m_score.png"), {}),
+             (fv.working_capital_days, (window, label, figs / f"{co}_02_days.png"), {}),
+             (fv.cash_vs_profit, (fin_co, window, label), {"path": figs / f"{co}_03_cash_vs_profit.png"}),
+             (fv.margins, (window, label, figs / f"{co}_04_margins.png"), {}),
+             (fv.altman, (window, label, figs / f"{co}_05_altman.png"), {}),
+             (fv.flag_timeline, (r, label, figs / f"{co}_06_flags.png"), {})]
+    for f, args, kw in plots:
+        try:   # a company with a missing line item (GE: no current assets) loses that figure only
+            f(*args, **kw)
+        except (IndexError, ValueError, KeyError) as e:
+            print(f"{co}: {f.__name__} skipped ({type(e).__name__}: {e})")
     return res
 
 

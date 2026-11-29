@@ -23,7 +23,9 @@ import pandas as pd
 TAGS = {  # line item -> XBRL us-gaap tags, first match wins
     "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet",
                 "SalesRevenueGoodsNet", "RevenueFromContractWithCustomerIncludingAssessedTax"],
-    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfServices"],
+    "cogs": ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfServices",
+             "CostOfServicesExcludingDepreciationDepletionAndAmortization",
+             "CostOfGoodsAndServicesSoldExcludingDepreciationDepletionAndAmortization"],
     "sga": ["SellingGeneralAndAdministrativeExpense", "GeneralAndAdministrativeExpense"],
     "depreciation": ["Depreciation", "DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
                      "DepreciationAmortizationAndAccretionNet"],
@@ -32,19 +34,30 @@ TAGS = {  # line item -> XBRL us-gaap tags, first match wins
     "cfo": ["NetCashProvidedByUsedInOperatingActivities",
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
     "receivables": ["AccountsReceivableNetCurrent", "ReceivablesNetCurrent"],
-    "inventory": ["InventoryNet"],
-    "payables": ["AccountsPayableCurrent", "AccountsPayableTradeCurrent"],
+    "inventory": ["InventoryNet", "InventoryFinishedGoodsNetOfReserves", "InventoryFinishedGoods"],
+    "payables": ["AccountsPayableCurrent", "AccountsPayableTradeCurrent", "AccountsPayableAndAccruedLiabilitiesCurrent"],
     "current_assets": ["AssetsCurrent"],
     "ppe": ["PropertyPlantAndEquipmentNet"],
     "securities": ["LongTermInvestments", "MarketableSecuritiesNoncurrent", "AvailableForSaleSecuritiesNoncurrent"],
     "total_assets": ["Assets"],
     "current_liabilities": ["LiabilitiesCurrent"],
-    "long_term_debt": ["LongTermDebtNoncurrent", "LongTermDebt"],
+    "long_term_debt": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "LongTermDebt",
+                       "ConvertibleLongTermNotesPayable", "ConvertibleDebtNoncurrent"],
     "total_liabilities": ["Liabilities"],
     "retained_earnings": ["RetainedEarningsAccumulatedDeficit"],
     "equity_book": ["StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"],
 }
-FLOWS = {"revenue", "cogs", "sga", "depreciation", "ebit", "net_income", "cfo"}
+# Items where a filing may tag both the total and a part (Under Armour tags net sales and total
+# net revenues with different revenue tags, and swapped them between 10-Ks): take the largest.
+TAKE_LARGEST = {"revenue"}
+# Used only to fill gaps: EBIT ~ pre-tax income + interest expense (Nike, Honeywell, GE tag no
+# operating income).
+FALLBACK = {
+    "pretax": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+               "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"],
+    "interest": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"],
+}
+FLOWS = {"pretax", "interest", "revenue", "cogs", "sga", "depreciation", "ebit", "net_income", "cfo"}
 CACHE = Path(os.environ.get("QFP_SEC_CACHE", Path.home() / ".cache" / "qfp_sec"))
 
 
@@ -67,15 +80,21 @@ def company_facts(cik: int) -> dict:
 
 
 def _facts_frame(facts: dict, item: str) -> pd.DataFrame:
-    """All annual (10-K, full-year) values of one line item, one row per (period end, filing)."""
+    """All annual (10-K, full-year) values of one line item, one row per (period end, filing, tag).
+
+    Every tag in ``TAGS[item]`` is read, not only the first one that has data: companies switch
+    tags over time (e.g. ``SalesRevenueNet`` until 2017, ``RevenueFromContractWithCustomer...``
+    after), so a first-match rule leaves whole years empty. ``prio`` = position in ``TAGS[item]``
+    (for ``TAKE_LARGEST`` items: larger values first).
+    """
     gaap = facts.get("facts", {}).get("us-gaap", {})
-    for tag in TAGS[item]:
-        units = gaap.get(tag, {}).get("units", {})
-        vals = units.get("USD")
+    parts = []
+    for prio, tag in enumerate({**TAGS, **FALLBACK}[item]):
+        vals = gaap.get(tag, {}).get("units", {}).get("USD")
         if not vals:
             continue
         df = pd.DataFrame(vals)
-        df = df[df["form"].str.startswith("10-K")]
+        df = df[df["form"].str.startswith("10-K")].copy()
         df["end"] = pd.to_datetime(df["end"])
         if item in FLOWS:
             if "start" not in df:
@@ -83,47 +102,81 @@ def _facts_frame(facts: dict, item: str) -> pd.DataFrame:
             days = (df["end"] - pd.to_datetime(df["start"])).dt.days
             df = df[(days > 340) & (days < 380)]
         if len(df):
-            df = df.assign(tag=tag, filed=pd.to_datetime(df["filed"]))
-            return df[["end", "val", "filed", "accn", "tag"]]
-    return pd.DataFrame(columns=["end", "val", "filed", "accn", "tag"])
+            parts.append(df.assign(tag=tag, prio=prio, filed=pd.to_datetime(df["filed"]))
+                         [["end", "val", "filed", "accn", "tag", "prio"]])
+    if not parts:
+        return pd.DataFrame(columns=["end", "val", "filed", "accn", "tag", "prio"])
+    out = pd.concat(parts, ignore_index=True)
+    if item in TAKE_LARGEST:
+        out["prio"] = -out["val"].astype(float)
+    return out
 
 
 def _fiscal_year(end: pd.Timestamp) -> int:
     return end.year if end.month >= 6 else end.year - 1   # a year ending Jan 2016 is fiscal 2015
 
 
-def annual_line_items(cik: int, as_first_reported: bool = True) -> pd.DataFrame:
-    """Index = fiscal year, columns = LINE_ITEMS. Missing items stay NaN."""
+def _pick(df: pd.DataFrame, first: bool = True) -> pd.DataFrame:
+    """One value per period end: the first (or latest) filing, and within it the preferred tag."""
+    return df.sort_values(["filed", "prio"], ascending=[first, True]).drop_duplicates("end", keep="first")
+
+
+def _series(facts: dict, item: str, first: bool) -> pd.Series:
+    df = _facts_frame(facts, item)
+    if df.empty:
+        return pd.Series(dtype=float)
+    s = _pick(df, first).sort_values("end").set_index("end")["val"].astype(float)
+    s.index = [_fiscal_year(e) for e in s.index]
+    return s[~s.index.duplicated(keep="last")]
+
+
+def annual_line_items(cik: int | list[int], as_first_reported: bool = True) -> pd.DataFrame:
+    """Index = fiscal year, columns = LINE_ITEMS. Missing items stay NaN.
+
+    ``cik`` may be a list (a company that changed registrant, e.g. Medtronic Inc -> Medtronic plc
+    in 2015): the first CIK wins, the others fill the years it does not cover.
+    """
+    if isinstance(cik, (list, tuple)):
+        fin = annual_line_items(cik[0], as_first_reported)
+        for c in cik[1:]:
+            fin = fin.combine_first(annual_line_items(c, as_first_reported))
+        return fin[[c for c in TAGS if c in fin]]
     facts = company_facts(cik)
-    out = {}
-    for item in TAGS:
-        df = _facts_frame(facts, item)
-        if df.empty:
-            continue
-        df = df.sort_values("filed", ascending=as_first_reported)
-        first = df.drop_duplicates("end", keep="first")
-        s = first.set_index("end")["val"].astype(float)
-        s.index = [_fiscal_year(e) for e in s.index]
-        out[item] = s[~s.index.duplicated(keep="last")]
+    out = {item: s for item in TAGS if len(s := _series(facts, item, as_first_reported))}
     fin = pd.DataFrame(out).sort_index()
+    pre, intr = _series(facts, "pretax", as_first_reported), _series(facts, "interest", as_first_reported)
+    if len(pre):   # EBIT gaps: pre-tax income + interest expense (interest 0 if not tagged)
+        est = pre.add(intr.reindex(pre.index).fillna(0.0))
+        fin["ebit"] = fin["ebit"].combine_first(est) if "ebit" in fin else est
+        fin = fin.reindex(sorted(fin.index))
     fin.index.name = "year"
-    return fin
+    return fin[[c for c in TAGS if c in fin]]
 
 
-def restatements(cik: int, min_change: float = 0.005) -> pd.DataFrame:
-    """Values for the same period that a later 10-K changed by more than ``min_change`` (0.5%)."""
+def restatements(cik: int | list[int], min_change: float = 0.005) -> pd.DataFrame:
+    """Values for the same period that a later 10-K changed by more than ``min_change`` (0.5%).
+
+    First and latest values are compared on the same XBRL tag, so a company switching tags
+    (with a slightly different definition) is not reported as a restatement.
+    """
+    if isinstance(cik, (list, tuple)):
+        return pd.concat([restatements(c, min_change) for c in cik], ignore_index=True)
     facts = company_facts(cik)
     rows = []
     for item in TAGS:
         df = _facts_frame(facts, item)
         for end, g in df.groupby("end"):
-            g = g.sort_values("filed")
-            first, last = g.iloc[0], g.iloc[-1]
+            first = _pick(g, True).iloc[0]
+            if item in TAKE_LARGEST:
+                last = _pick(g, False).iloc[0]
+            else:
+                last = g[g["tag"] == first["tag"]].sort_values("filed").iloc[-1]
             if first["val"] and abs(last["val"] / first["val"] - 1) > min_change:
                 rows.append({"item": item, "fiscal_year": _fiscal_year(end), "first_reported": first["val"],
                              "first_filed": first["filed"].date(), "latest": last["val"],
                              "latest_filed": last["filed"].date(), "change": last["val"] / first["val"] - 1})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["item", "fiscal_year", "first_reported", "first_filed", "latest",
+                                       "latest_filed", "change"])
 
 
 # ------------------------------------------------------------------ MD&A text

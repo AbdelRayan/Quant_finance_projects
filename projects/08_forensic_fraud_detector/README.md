@@ -163,3 +163,70 @@ What this means, honestly:
 
 7 cases (Under Armour, MiMedx, Kraft Heinz, GE, Super Micro, Valeant, Synchronoss) + Wirecard,
 each on the 5 fiscal years before the problem became public, and 11 industry peers.
+
+## Real companies result
+
+`python run.py --sec` (numbers only; no API key, so no narrative check). Values are **as first
+reported** in each year's 10-K (XBRL company facts), so each window is what an analyst had at the
+time. Per company: `outputs/sec/<ticker>_line_items.csv`, figures in `figures/sec/`, the table below
+in `outputs/sec/summary.csv`.
+
+| Ticker | Role | Years | M-Score, last year | Highest M-Score | Years above -1.78 | Cash conv., last year | Altman, last year | Rules fired, last year | Numbers-only score |
+|---|---|---|---|---|---|---|---|---|---|
+| UAA | case | 2012-16 | -2.36 | -0.90 (2015) | 2 | 1.18 | 2.75 grey | receivables_outgrow_sales | 3.2 |
+| MDXG | case | 2012-16 | -2.61 | -0.76 (2012) | 3 | 2.16 | 2.66 grey | dio_jump | 3.2 |
+| KHC | case | 2015-18 | -3.07 | -1.91 | 0 | -0.25 (loss) | 0.34 distress | dso_jump, receivables_outgrow_sales, margin_squeeze, altman_distress | 10.0 |
+| GE | case | 2014-18 | n/a | n/a | n/a | -0.20 (loss) | n/a | margin_squeeze | 3.2 |
+| SMCI | case | 2013-17 | -1.89 | -1.52 (2015) | 3 | -1.44 | 2.82 grey | weak_cash_conversion, high_accruals, dio_jump | 7.8 |
+| BHC | case | 2011-15 | -2.47 | -1.87 | 0 | -7.65 (loss) | 0.32 distress | altman_distress | 3.2 |
+| SNCR | case | 2012-16 | -3.07 | -2.31 | 0 | -2.60 (loss) | 2.75 safe | dso_jump, receivables_outgrow_sales | 5.5 |
+| V | peer | 2014-18 | -2.59 | -2.46 | 0 | 1.23 | 3.48 safe | none | 1.0 |
+| MA | peer | 2014-18 | -2.15 | -2.15 | 0 | 1.06 | 7.05 safe | none | 1.0 |
+| PYPL | peer | 2014-18 | -2.54 | -1.70 (2015 spin-off) | 1 | 2.67 | 2.43 grey | none | 1.0 |
+| FI | peer | 2014-18 | -2.61 | -2.53 | 0 | 1.31 | 4.81 safe | none | 1.0 |
+| GPN | peer | 2014-18 | -2.63 | -1.82 | 0 | 2.45 | 1.40 grey | dso_jump, receivables_outgrow_sales | 5.5 |
+| NKE | peer | 2012-16 | -2.23 | -2.23 | 0 | 0.86 | 3.08 safe | none | 1.0 |
+| LULU | peer | 2012-16 | -2.86 | -1.69 (2013) | 1 | 1.27 | 5.18 safe | none | 1.0 |
+| GIS | peer | 2015-18 | -2.63 | -2.37 | 0 | 1.60 | 1.30 grey | none | 1.0 |
+| HON | peer | 2014-18 | -2.54 | -2.49 | 0 | 0.95 | 1.88 grey | none | 1.0 |
+| HPQ | peer | 2013-17 | -2.64 | -2.58 | 0 | 1.46 | 1.81 grey | none | 1.0 |
+| MDT | peer | 2012-16 | -2.66 | -1.82 | 0 | 1.71 | 1.17 distress | altman_distress | 3.2 |
+
+Cases vs peers:
+- **M-Score above -1.78:** 8 of 29 case-years (28%) vs 2 of 51 peer-years (4%). Under Armour (2013,
+  2015), MiMedx (2012, 2013, 2015) and Super Micro (2013, 2015, 2016) cross the line. Kraft Heinz,
+  Valeant and Synchronoss never do. GE has no M-Score (no current assets/liabilities in its tags).
+- **Red-flag rules:** 66 rule hits in 34 case-years (1.9 per year) vs 27 in 54 peer-years (0.5).
+  Numbers-only score in the last year: average 5.2 for cases vs 1.6 for peers.
+- **Restatement history** (values a later 10-K changed by > 0.5%): 20 per case on average vs 6.5 per
+  peer. MiMedx, Super Micro and Synchronoss restated revenue or receivables. Spin-offs and
+  discontinued operations count too (GE, HP's 2015 split), so this is a lead, not a verdict.
+- **Misses:** Kraft Heinz and Valeant look bad because of losses (impairments, leverage). That shows up as
+  Altman distress, not manipulation, and their M-Scores are clean. Synchronoss's M-Score is the lowest of
+  all cases. Under Armour's last pre-probe year (2016) is clean (-2.36); its flags were in 2015.
+  Super Micro is the clearest numbers-only catch: cash flow negative in a profitable year, high accruals,
+  M-Score close to the line in all five years.
+- **False alarms:** Global Payments (receivables after its 2016 Heartland merger) and Medtronic (Altman
+  distress after the debt-funded Covidien deal) score like cases; both are acquisition effects.
+
+Loader fixes made for this run (`src/qfp/sec_data.py`, tests in `tests/test_forensic.py`):
+- **Tags:** every tag in the list is read, not just the first one with any data. Companies switch tags
+  over the years, and Under Armour lost 2014-15 revenue and all COGS before 2016 under the old rule.
+- **Revenue:** when a filing tags both a part and the total, the loader takes the largest.
+  Under Armour swapped "net sales" and "total net revenues" between 10-Ks.
+- **More fallback tags:** inventory (Nike), payables (MiMedx), long-term debt (Kraft Heinz, convertible
+  notes), and cost of services excluding D&A (Synchronoss).
+- **EBIT gaps** (Nike, Honeywell, GE) = pre-tax income + interest expense.
+- **Restatements** compare the same tag, so a tag switch is not counted as a restatement.
+- **CIKs:** Synchronoss and Fiserv are not in today's ticker map, so their CIKs are set in `companies.json`.
+  Medtronic uses two CIKs (Medtronic Inc before 2015, Medtronic plc after).
+- **Ratios** (`forensic.py`):
+  - Long-term debt that is not tagged counts as none, like inventory and securities.
+  - Payment firms with no cost of sales (Visa, Mastercard, PayPal) get a neutral GMI of 1.0.
+  - Total liabilities are filled as total assets minus equity, year by year.
+  - `weak_cash_conversion` now needs accruals > 0, so a loss year with positive cash flow no longer
+    counts as "weak".
+- **Figures:** a figure that cannot be drawn (GE's Altman, payment firms' margins) is skipped instead of
+  stopping the run.
+- **Fiscal years** use the majority rule (a year ending January to May is the previous year). Nike's
+  FY2016 (ending May 2016) is therefore "2015" here.

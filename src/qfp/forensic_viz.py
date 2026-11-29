@@ -109,6 +109,9 @@ def peer_scatter(P: pd.DataFrame, year: int, names: dict | None = None, highligh
 def m_score_parts(r: pd.DataFrame, company: str, path=None):
     """Left: M-Score over time vs the line. Right: what pushed it up in the latest year."""
     c = fx.beneish_contributions(r).dropna(how="all")
+    if r["m_score"].dropna().empty:   # a missing line item (e.g. no COGS tag) leaves no M-Score
+        print(f"{company}: no M-Score (missing line items), figure skipped")
+        return None
     last = c.index[-1]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1, 1.25]})
     m = r["m_score"].dropna()
