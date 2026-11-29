@@ -1,0 +1,84 @@
+{
+ "gaps": [
+  {
+   "gap_id": "BRTA-1",
+   "metric_trend": "DIO jumped from 60 days (2016) to 118 days (2018) and DSO from 50 to 92 days, while revenue growth accelerated to 0.14 then 0.19.",
+   "contradictory_management_claim": {
+    "quote": "Inventory in the wholesale channel remains healthy",
+    "context": "FY2017 MD&A, right after revenue growth attributed to expanded shelf space at the largest distributors.",
+    "source_id": "BRTA FY2017 10-K MD&A",
+    "date": "2018-02-27"
+   },
+   "severity_score": 8.0,
+   "fraud_pattern_match": "channel_stuffing",
+   "recommended_diligence_step": "Get sell-through data (retail point-of-sale) and compare with shipments; check Q1 returns and credits to distributors after each year end.",
+   "checks": {
+    "quote": {
+     "status": "exact",
+     "similarity": 1.0,
+     "words": 7,
+     "match": "Inventory in the wholesale channel remains healthy"
+    },
+    "source_found": "BRTA FY2017 10-K MD&A",
+    "problems": [],
+    "passed": true
+   }
+  },
+  {
+   "gap_id": "BRTA-2",
+   "metric_trend": "Cash conversion fell from 1.40 (2016) to 0.30 (2018) as receivables grew 68% in 2017 on 14% revenue growth.",
+   "contradictory_management_claim": {
+    "quote": "It is a working capital timing matter",
+    "context": "CFO's answer on why operating cash flow fell while net income rose.",
+    "source_id": "BRTA Q4 2018 earnings call",
+    "date": "2019-02-21"
+   },
+   "severity_score": 7.0,
+   "fraud_pattern_match": "channel_stuffing",
+   "recommended_diligence_step": "Check whether 'longer terms' and promotional programs coincided with quarter-end shipments; compare receivables ageing at year end and one quarter later.",
+   "checks": {
+    "quote": {
+     "status": "exact",
+     "similarity": 1.0,
+     "words": 7,
+     "match": "It is a working capital timing matter"
+    },
+    "source_found": "BRTA Q4 2018 earnings call",
+    "problems": [],
+    "passed": true
+   }
+  },
+  {
+   "gap_id": "BRTA-3",
+   "metric_trend": "Gross margin fell from 0.481 (2016) to 0.383 (2018) while sales grew fastest in five years.",
+   "contradictory_management_claim": {
+    "quote": "demand from consumers has never been stronger",
+    "context": "CEO's opening on the Q4 2018 call.",
+    "source_id": "BRTA Q4 2018 earnings call",
+    "date": "2019-02-21"
+   },
+   "severity_score": 6.0,
+   "fraud_pattern_match": "channel_stuffing",
+   "recommended_diligence_step": "Strong genuine demand usually lets prices hold; split the margin drop into discounts, terms and mix from the segment notes.",
+   "checks": {
+    "quote": {
+     "status": "exact",
+     "similarity": 1.0,
+     "words": 7,
+     "match": "demand from consumers has never been stronger"
+    },
+    "source_found": "BRTA Q4 2018 earnings call",
+    "problems": [],
+    "passed": true
+   }
+  }
+ ],
+ "composite_risk_score": 7.5,
+ "recommendation": "short",
+ "short_thesis_or_pass": "SHORT (watch for confirmation). Brightline's growth jumped to 14% and 19% just as inventory days nearly doubled, DSO rose to 92 days, gross margin fell nearly 10 points and cash conversion collapsed to 0.30. Management calls the channel 'healthy' and demand 'never stronger', but discounts plus longer payment terms to distributors is the textbook way to pull next year's sales forward. Expect a growth air pocket and margin reset once distributors stop absorbing stock; confirm with sell-through data before sizing up.",
+ "verification": {
+  "gaps": 3,
+  "passed": 3,
+  "composite_in_range": true
+ }
+}

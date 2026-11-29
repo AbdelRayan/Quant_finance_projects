@@ -1,0 +1,6 @@
+year,revenue,ebitda,ebit,net_income,net_income_note,total_assets,equity_book,cfo_adjusted,cfo_label,source,revenue_growth,asset_growth,cfo_adj_to_ebitda,cfo_adj_to_net_income,ebitda_margin,asset_turnover
+2014,601.032,172.941,132.856,107.929,,1995.159,1072.886,143.994,Cash flow on ordinary transactions (adjusted),Annual Report 2015 key figures (prior-year column),,,0.8326,1.3342,0.2877,0.3012
+2015,771.34,227.315,172.844,142.646,,2935.501,1280.513,199.685,Cash flow on ordinary transactions (adjusted),Annual Report 2015 and 2016 key figures,0.2834,0.4713,0.8785,1.3999,0.2947,0.2628
+2016,1028.358,307.363,235.188,266.749,includes Visa Europe share sale gain; restated to 176.888 'adjusted for Visa Europe' in the 2017 report,3482.062,1474.963,283.03,Cash flow on ordinary transactions (adjusted),Annual Report 2016 key figures,0.3332,0.1862,0.9208,1.061,0.2989,0.2953
+2017,1489.954,412.613,314.699,259.719,,4527.521,1635.183,375.693,Cash flow on ordinary transactions (adjusted),Annual Report 2017 key figures (2018 report shows revenue 1488.6 / EBITDA 410.3 after restatement),0.4489,0.3002,0.9105,1.4465,0.2769,0.3291
+2018,2016.2,560.5,438.5,,not in the key-figures table; take it from the income statement,5854.9,1922.7,500.1,Cash flow from operating activities (adjusted),Annual Report 2018 key figures,0.3532,0.2932,0.8922,,0.278,0.3444
