@@ -1,0 +1,98 @@
+{
+  "request": "I'm scared of a crash. Get my beta under 0.5 and my volatility under 9%, but don't sell any Nvidia or Microsoft, and don't trade more than 10% of the portfolio.",
+  "constraint_spec": {
+    "max_beta": 0.5,
+    "max_volatility": 0.09,
+    "no_sell": [
+      "NVDA",
+      "MSFT"
+    ],
+    "max_turnover": 0.1
+  },
+  "feasible": false,
+  "constraint_relaxation_proposal": {
+    "status": "infeasible",
+    "explanation": "No set of trades meets every constraint at once. Each option changes as little as possible; everything not listed stays as the client stated it.",
+    "options": [
+      {
+        "kind": "combined",
+        "changes": [
+          {
+            "constraint": "max_beta",
+            "from": 0.5,
+            "to": 0.71
+          },
+          {
+            "constraint": "max_volatility",
+            "from": 0.09,
+            "to": 0.15
+          }
+        ],
+        "description": "beta limit from 0.50 to 0.71; volatility limit from 9.0% to 15.0%",
+        "relative_change": 1.011111111111111,
+        "label": "Keep every rule, loosen the limits",
+        "relaxed_spec": {
+          "max_beta": 0.71,
+          "max_volatility": 0.15,
+          "no_sell": [
+            "NVDA",
+            "MSFT"
+          ],
+          "max_turnover": 0.1
+        },
+        "result_if_relaxed": {
+          "turnover": 0.09793686965679771,
+          "net_realized_gain_usd": 285094.04,
+          "volatility_post": 0.14284413224244008,
+          "beta_post": 0.7081369724104669,
+          "n_trades": 5,
+          "all_constraints_satisfied": true
+        }
+      },
+      {
+        "kind": "combined",
+        "changes": [
+          {
+            "constraint": "max_beta",
+            "from": 0.5,
+            "to": 0.62
+          },
+          {
+            "constraint": "max_volatility",
+            "from": 0.09,
+            "to": 0.115
+          },
+          {
+            "constraint": "no_sell.NVDA",
+            "from": true,
+            "to": false
+          }
+        ],
+        "description": "beta limit from 0.50 to 0.62; volatility limit from 9.0% to 11.5%; allow selling some NVDA",
+        "relative_change": 3.442222222222222,
+        "label": "Drop a rule (allow selling some NVDA) so the limits move less",
+        "relaxed_spec": {
+          "max_beta": 0.62,
+          "max_volatility": 0.115,
+          "no_sell": [
+            "MSFT"
+          ],
+          "max_turnover": 0.1
+        },
+        "result_if_relaxed": {
+          "turnover": 0.09799587298889398,
+          "net_realized_gain_usd": 355777.9,
+          "volatility_post": 0.10868056235128365,
+          "beta_post": 0.6179984047664169,
+          "n_trades": 3,
+          "all_constraints_satisfied": true
+        }
+      }
+    ],
+    "recommended": 0
+  },
+  "assumptions": [
+    "'trade more than 10%' read as one-way turnover: (buys + sells) / 2 at most 10% of the portfolio"
+  ],
+  "not_expressible": []
+}

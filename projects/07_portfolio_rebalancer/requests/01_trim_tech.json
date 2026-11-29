@@ -1,0 +1,15 @@
+{
+  "request": "Tech has grown far too big in my portfolio. Bring technology back to 22% and keep any single stock at 8% or less. Don't sell my Apple. I'm done with oil, sell all the Exxon. Keep at least 3% in cash, keep beta below 0.75, and don't realise more than $450,000 of gains, and no short-term gains at all.",
+  "reference_spec": {
+    "max_single_stock_weight": 0.08,
+    "sector_caps": {"Technology": 0.22},
+    "min_cash_weight": 0.03,
+    "max_beta": 0.75,
+    "no_sell": ["AAPL"],
+    "sell_all": ["XOM"],
+    "avoid_short_term_gains": true,
+    "max_realized_gain_usd": 450000,
+    "assumptions": ["'8% or less' applies to individual stocks, not to the bond and gold ETFs", "beta is measured against the US stock market (SPY)"],
+    "not_expressible": []
+  }
+}

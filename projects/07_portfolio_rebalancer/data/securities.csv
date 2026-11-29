@@ -1,0 +1,13 @@
+ticker,name,asset_class,sector,adv_shares,market_cap_bn,value_score,growth_score,quality_score
+AAPL,Apple,Equity,Technology,55000000.0,3500.0,-0.8,0.3,1.5
+MSFT,Microsoft,Equity,Technology,22000000.0,3300.0,-0.7,0.8,1.4
+NVDA,Nvidia,Equity,Technology,250000000.0,4000.0,-1.5,2.0,1.2
+AMZN,Amazon,Equity,Consumer Discretionary,40000000.0,2300.0,-0.6,0.9,0.3
+GOOGL,Alphabet,Equity,Communication Services,25000000.0,2600.0,-0.2,0.7,1.0
+JPM,JPMorgan Chase,Equity,Financials,9000000.0,700.0,0.9,-0.1,0.4
+JNJ,Johnson & Johnson,Equity,Health Care,7000000.0,380.0,0.6,-0.6,0.8
+XOM,Exxon Mobil,Equity,Energy,15000000.0,480.0,1.2,-0.9,0.0
+PG,Procter & Gamble,Equity,Consumer Staples,7000000.0,380.0,0.2,-0.5,0.9
+ARDM,Ardent Motion Systems (fictional small cap),Equity,Industrials,15000.0,1.9,0.8,0.2,-1.2
+AGG,US aggregate bond ETF,Bond ETF,Bonds,7000000.0,,0.0,0.0,0.0
+GLD,Gold ETF,Commodity ETF,Commodities,8000000.0,,0.0,0.0,0.0

@@ -1,0 +1,225 @@
+<title>Rebalancer Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column; each prompt field is one "ticket" with its plain-words meaning, figure, and the JSON it produces. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #161a21; --muted: #5b6372; --line: #dfe3ea;
+  --accent: #1f5fc4; --buy: #257de0; --sell: #e0641f; --ok: #12813a; --bad: #d13b3b;
+  --code-bg: #eef1f6; --chip: #e7eefb;
+  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11141a; --panel: #191d25; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2b313c;
+  --accent: #6ea2ff; --buy: #5d9bf0; --sell: #f08a4e; --ok: #3cc46a; --bad: #f06a6a;
+  --code-bg: #20252f; --chip: #1f2a40; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11141a; --panel: #191d25; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2b313c;
+  --accent: #6ea2ff; --buy: #5d9bf0; --sell: #f08a4e; --ok: #3cc46a; --bad: #f06a6a;
+  --code-bg: #20252f; --chip: #1f2a40; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 1.6rem; font-weight: 700; margin-top: 56px; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font: 500 .75rem/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.12rem; color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: .86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre { background: var(--code-bg); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 12.5px/1.55 var(--f-mono); margin: 0; }
+a { color: var(--accent); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split > * { min-width: 0; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.side h3 { display: flex; gap: 10px; align-items: center; }
+.tag { font: 600 .7rem/1 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; }
+.tag.code { background: var(--chip); color: var(--accent); }
+.tag.llm { background: color-mix(in srgb, var(--sell) 18%, transparent); color: var(--sell); }
+.side ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 18px; }
+.flow > div { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel); font-size: .88rem; }
+.flow b { display: block; font-family: var(--f-display); font-size: .95rem; margin-bottom: 4px; }
+.flow .who { font: 500 .68rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: .06em; }
+.flow .who.c { color: var(--accent); } .flow .who.l { color: var(--sell); }
+.client { border-left: 3px solid var(--sell); padding: 6px 0 6px 16px; font-size: 1.05rem; font-style: italic; max-width: 68ch; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kpis > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.kpis .k { font-size: .78rem; color: var(--muted); }
+.kpis .v { font: 600 1.25rem/1.3 var(--f-mono); font-variant-numeric: tabular-nums; }
+.kpis .v span { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.field { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.field h3 .mono { color: var(--accent); font-size: .95rem; font-weight: 500; margin-left: 8px; }
+figure { margin: 0; background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 10px; overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; min-width: 560px; }
+.read { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; font-size: .94rem; }
+.read b { font-family: var(--f-display); }
+.how { color: var(--muted); font-size: .94rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tbl { overflow-x: auto; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+dt { font-family: var(--f-display); font-weight: 700; }
+dd { margin: 0; color: var(--muted); }
+@media (max-width: 720px) {
+  .split, .flow, .kpis { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
+}
+</style>
+
+<div class="wrap stack" style="gap:18px">
+  <div class="eyebrow">Project 7 · AI agent track · synthetic demo data</div>
+  <h1>Conversational portfolio rebalancer</h1>
+  <p class="lede">A client says what they own and what they want in plain English. The tool returns the exact trades, the risk report before and after, the tax bill, a check of every rule they gave, how to place the orders, and the note a wealth manager would send. If the wish list is impossible, it says so and shows the smallest change that would work.</p>
+
+  <h2>The idea in one picture</h2>
+  <p>The original prompt asks one LLM to do everything, including the maths. A fiduciary cannot accept trades that were never actually checked, so the work is split: <b>code does every number, the LLM does the words.</b></p>
+  <div class="flow">
+    <div><span class="who l">LLM</span><b>Read the request</b>Client sentence to a list of rules (the "constraint spec"), then checked by code.</div>
+    <div><span class="who c">Code</span><b>Measure</b>Weights, risk, beta, sectors, styles, tax lots.</div>
+    <div><span class="who c">Code</span><b>Optimise</b>Closest portfolio to the client's policy mix that obeys every rule, at the lowest cost and tax.</div>
+    <div><span class="who c">Code</span><b>Check</b>Whole shares, then every rule re-checked, or the smallest relaxation if impossible.</div>
+    <div><span class="who l">LLM</span><b>Explain</b>One sentence per trade and the client note. Every number it quotes is verified.</div>
+  </div>
+  <div class="split">
+    <div class="side"><h3><span class="tag code">Code</span> exact, repeatable, auditable</h3>
+      <ul><li>Risk report: return, volatility, Sharpe, Sortino, drawdown, tracking error, beta, top-5</li>
+      <li>Trades and share counts from a convex optimiser (<code>cvxpy</code>)</li>
+      <li>Which tax lots to sell (lots are optimiser variables)</li>
+      <li>Rule checks with buffers; "impossible" is a proof, not an opinion</li></ul></div>
+    <div class="side"><h3><span class="tag llm">LLM</span> language in, language out</h3>
+      <ul><li>"Don't sell my Apple" becomes <code>"no_sell": ["AAPL"]</code></li>
+      <li>Writes assumptions it made ("8% applies to single stocks, not ETFs")</li>
+      <li>Writes the per-trade reasons and the client paragraph</li>
+      <li>Any number in its text that the proposal doesn't contain is flagged</li></ul></div>
+  </div>
+
+  <h2>The demo client</h2>
+  <p>$2.36M, bought three years ago at a policy mix of 60% stocks, 30% bonds, 7% gold and 3% cash. The winners grew: technology is now 41% (policy 22%), Nvidia alone 18.7% (policy 6%), and bonds fell to 15.5% (policy 30%). Prices are simulated for real tickers; Ardent Motion (ARDM) is a fictional, thinly traded small cap.</p>
+  <figure><img src="figures/01_trim_tech/01_drift.png" alt="Dumbbell chart of each holding's weight today versus its policy weight"></figure>
+  <p class="how"><b>How to read it.</b> Black dot = weight today, ring = the policy (benchmark) weight. An orange line means the holding grew above its target, a blue line that it shrank below it. "pts" are percentage points.</p>
+  <figure><img src="figures/01_trim_tech/03_risk_vs_money.png" alt="Bars comparing each holding's share of money with its share of risk, before and after"></figure>
+  <p class="how"><b>Why drift is risky.</b> Grey = share of the money, orange = share of the risk. Nvidia is 19% of the money but 44% of the ups and downs, because it swings hard and moves with the other tech names. After the trades no single name dominates.</p>
+
+  <h2>Request 1: it can be done</h2>
+  <p class="client">"Tech has grown far too big. Bring technology back to 22% and keep any single stock at 8% or less. Don't sell my Apple. I'm done with oil, sell all the Exxon. Keep at least 3% in cash, keep beta below 0.75, don't realise more than $450,000 of gains, and no short-term gains at all."</p>
+  <div class="kpis">
+    <div><div class="k">Volatility</div><div class="v">11.3% <span>was 17.5%</span></div></div>
+    <div><div class="k">Beta</div><div class="v">0.64 <span>was 0.93</span></div></div>
+    <div><div class="k">Net realised gain</div><div class="v">$423k <span>tax ≈ $85k</span></div></div>
+    <div><div class="k">Rules passed</div><div class="v">8 / 8 <span>10 trades</span></div></div>
+  </div>
+
+  <div class="field">
+    <h3>What to trade <span class="mono">proposed_trades</span></h3>
+    <p>Each trade: buy or sell, how many shares, how many dollars, how much the holding's share of the portfolio changes, and one sentence of reasoning. Here the tool sells $593k (mostly Nvidia and Microsoft) and buys $404k (mostly bonds and gold); the rest raises cash.</p>
+    <figure><img src="figures/01_trim_tech/04_proposed_trades.png" alt="Horizontal bars, sells to the left and buys to the right"></figure>
+    <p class="how"><b>How to read it.</b> Orange bars to the left are sells, blue bars to the right are buys. The label gives shares, dollars and the change in weight.</p>
+    <pre>{"ticker": "NVDA", "action": "SELL", "share_count": 911, "notional_usd": 291948.17,
+ "percent_of_portfolio_delta": -0.1238,
+ "reason_tags": ["above the 8% single-stock cap", "Technology sector cap 22%",
+                 "overweight vs 6.0% benchmark", "lowers beta"],
+ "rationale": "Trim Nvidia from 18.7% to 6.4% of the portfolio (...)"}</pre>
+  </div>
+
+  <div class="field">
+    <h3>Risk report before and after <span class="mono">pre_post_metrics</span></h3>
+    <p>Eight numbers that describe how risky the portfolio is and what it is expected to earn.</p>
+    <figure><img src="figures/01_trim_tech/05_pre_post_metrics.png" alt="Eight small before-and-after bar charts"></figure>
+    <div class="tbl"><table>
+      <tr><th>Metric</th><th>Plain words</th><th>Here</th></tr>
+      <tr><td>Expected return</td><td>A guess of the yearly return. Uses CAPM: cash rate 4% plus beta × 5% equity premium.</td><td>8.7% → 7.2%</td></tr>
+      <tr><td>Volatility</td><td>Typical size of a year's swing (standard deviation of returns).</td><td>17.5% → 11.3%</td></tr>
+      <tr><td>Sharpe ratio</td><td>Return above cash per unit of volatility.</td><td>0.27 → 0.28</td></tr>
+      <tr><td>Sortino ratio</td><td>Like Sharpe, but only bad days count as risk.</td><td>0.38 → 0.40</td></tr>
+      <tr><td>Max drawdown</td><td>Worst fall from a peak, replaying the last 3 years with these weights.</td><td>−19.8% → −13.4%</td></tr>
+      <tr><td>Tracking error</td><td>How far, per year, the portfolio's return strays from the policy mix.</td><td>7.3% → 1.4%</td></tr>
+      <tr><td>Beta</td><td>How much the portfolio moves when the stock market moves 1%.</td><td>0.93 → 0.64</td></tr>
+      <tr><td>Concentration</td><td>Share of money in the five biggest holdings.</td><td>68% → 57%</td></tr>
+    </table></div>
+    <p class="how"><b>Why Sharpe barely moves.</b> With CAPM, lower beta also means lower assumed return, so risk and reward shrink together. A real desk would plug in its own return forecasts.</p>
+  </div>
+
+  <div class="field">
+    <h3>Industries <span class="mono">sector_exposures_pre_post</span></h3>
+    <p>How much money sits in each industry, before and after, and the gap to the policy mix.</p>
+    <figure><img src="figures/01_trim_tech/06_sector_exposures.png" alt="Grouped bars per sector with benchmark ticks"></figure>
+    <p class="how"><b>How to read it.</b> Grey bar before, blue bar after, black tick the benchmark, dashed orange line the client's cap. Technology goes from +19.3 points over the benchmark to −0.2.</p>
+  </div>
+
+  <div class="field">
+    <h3>Investing style <span class="mono">factor_exposures</span></h3>
+    <p>"Factors" are styles that explain why groups of stocks move together: growth (fast-growing companies), value (cheap ones), momentum (recent winners), quality (steady profits), low volatility (calm prices) and size (smaller companies). Each stock gets a score per style; the portfolio's tilt is the weighted score minus the benchmark's.</p>
+    <figure><img src="figures/01_trim_tech/07_factor_exposures.png" alt="Arrows showing each factor tilt moving from before to after"></figure>
+    <p class="how"><b>How to read it.</b> 0 means the same style as the benchmark. The drifted portfolio leaned hard into growth and momentum (the tech winners); the trades bring every tilt close to zero.</p>
+  </div>
+
+  <div class="field">
+    <h3>Tax bill <span class="mono">tax_impact_estimate</span></h3>
+    <p>A "tax lot" is one purchase: shares bought on one date at one price. Selling a lot realises its gain or loss. The optimiser chooses which lots to sell, so it avoids short-term gains (taxed 37% here vs 20% long-term). A "wash sale" is selling at a loss within 30 days of buying the same stock: the tax loss is then disallowed.</p>
+    <figure><img src="figures/01_trim_tech/08_tax_impact.png" alt="Bars of realised gain or loss for each tax lot sold"></figure>
+    <p class="how"><b>How to read it.</b> One bar per lot sold. Orange = gain (taxed), blue = loss, hatched = held under a year, red text = wash-sale risk. Here the old Exxon lot is sold at a loss 18 days after more Exxon was bought, so it is flagged.</p>
+  </div>
+
+  <div class="field">
+    <h3>Every rule, checked <span class="mono">constraint_compliance_check</span></h3>
+    <p>Each rule the client gave, with its limit, the value after the trades and the buffer (how far it is from breaking). It is recomputed from the final whole-share holdings, not taken from the optimiser.</p>
+    <figure><img src="figures/01_trim_tech/09_constraint_compliance.png" alt="One row per rule showing before and after against the limit"></figure>
+    <p class="how"><b>How to read it.</b> Each row has its own scale. Shaded = not allowed, black tick = the limit, grey dot = before, blue dot = after. The stock cap and tech cap bind (buffer 0.2 points): the optimiser trims exactly as much as needed, plus a small safety margin for rounding.</p>
+    <pre>{"constraint": "Technology at most 22%", "limit": 0.22, "pre": 0.4128,
+ "post": 0.2182, "buffer": 0.0018, "satisfied": true}</pre>
+  </div>
+
+  <div class="field">
+    <h3>How to place the orders <span class="mono">execution_notes</span></h3>
+    <p>Sell first so the cash pays for the buys. A stock is "thinly traded" when the order is large compared with how many shares change hands on a normal day (the average daily volume). Small orders go as marketable limit orders, mid-size ones through VWAP (an algorithm that spreads the order across the day), and thin ones as limit orders worked over several days.</p>
+    <figure><img src="figures/01_trim_tech/10_execution_notes.png" alt="Orders in sequence by size relative to daily volume"></figure>
+    <p class="how"><b>How to read it.</b> Top to bottom is the trading order. Further right means the order is a bigger slice of a day's volume. The Ardent Motion buy is 11% of a day's volume, so it takes about two days.</p>
+  </div>
+
+  <div class="field">
+    <h3>The note to the client <span class="mono">one_paragraph_rationale</span></h3>
+    <p>Written by the LLM from the computed proposal (a template offline). Every number it writes is matched against the proposal; anything unmatched is listed in <code>unsupported_numbers</code>.</p>
+    <p class="client" style="font-style:normal">We propose selling $592,660 and buying $403,664 across 10 trades. Volatility moves from 17.5% to 11.3%, beta from 0.93 to 0.64, and the top five holdings from 68% to 57% of the portfolio. Net realised gains are $423,011 (estimated tax $84,811). Every constraint you set is met.</p>
+  </div>
+
+  <h2>Request 2: it cannot be done</h2>
+  <p class="client">"I'm scared of a crash. Get my beta under 0.5 and my volatility under 9%, but don't sell any Nvidia or Microsoft, and don't trade more than 10% of the portfolio."</p>
+  <p>Nvidia and Microsoft alone are a third of the portfolio, with betas near 1.7 and 1.1. If neither can be sold, beta cannot reach 0.5 however the rest is traded. The prompt says: never force a bad trade, propose a relaxation instead.</p>
+  <div class="field" style="margin-top:8px">
+    <h3>What to relax <span class="mono">constraint_relaxation_proposal</span></h3>
+    <p>First, each limit alone: bisection finds the smallest change that makes a valid trade list exist. Here no single change is enough, so an "elastic" version of the problem lets every rule bend at a price and finds the smallest joint change. It runs twice: once where the client's do-not-sell rules are expensive to bend, once where they are cheap. Each option is re-run end to end and only kept if its trades pass every rule.</p>
+    <figure><img src="figures/02_crash_proof/04_constraint_relaxation.png" alt="Two options, each showing requested limits moving to achievable ones"></figure>
+    <p class="how"><b>How to read it.</b> Red dot = what the client asked, green dot = the smallest value that works. Option 1 keeps both do-not-sell rules (beta 0.71, volatility 15%). Option 2 allows selling some Nvidia and gets much closer (beta 0.62, volatility 11.5%).</p>
+  </div>
+
+  <h2>Words that came up</h2>
+  <dl>
+    <dt>Benchmark / policy mix</dt><dd>The target allocation the client agreed to. Drift is the gap between it and today's weights.</dd>
+    <dt>Weight</dt><dd>A holding's value divided by the whole portfolio's value.</dd>
+    <dt>Correlation</dt><dd>From −1 to 1: how much two holdings move together. High correlation means little diversification.</dd>
+    <dt>Covariance matrix</dt><dd>The table of every pair's co-movement. Portfolio volatility needs it, which is why it is computed in Python, not by adding up single-stock numbers.</dd>
+    <dt>Turnover</dt><dd>(Buys + sells) ÷ 2 ÷ portfolio value: how much of the portfolio is traded.</dd>
+    <dt>Convex optimiser</dt><dd>A solver for problems with one best answer and no traps. It either returns that answer or proves none exists.</dd>
+    <dt>Fiduciary</dt><dd>Legally bound to act in the client's best interest, which is why every rule is checked, not assumed.</dd>
+  </dl>
+
+  <h2>Files</h2>
+  <div class="tbl"><table>
+    <tr><th>Where</th><th>What</th></tr>
+    <tr><td><code>src/qfp/rebalance.py</code></td><td>State and market JSONs, risk model, optimiser with tax lots, trades, compliance, tax, execution, relaxation</td></tr>
+    <tr><td><code>src/qfp/rebalance_llm.py</code></td><td>Request → spec, spec validation, rationale writer with number check, the one-shot prompt and its code audit</td></tr>
+    <tr><td><code>src/qfp/rebalance_viz.py</code></td><td>All figures on this page</td></tr>
+    <tr><td><code>src/qfp/rebalance_excel.py</code></td><td>Excel tracker: holdings, live price (STOCKHISTORY), returns, volatility and beta as formulas, the proposal</td></tr>
+    <tr><td><code>projects/07_portfolio_rebalancer/</code></td><td><code>run.py</code> (<code>--llm</code>, <code>--full-llm</code>, <code>--live</code>, <code>--request</code>), demo data, requests, outputs</td></tr>
+  </table></div>
+  <p class="how">Not run yet: the Claude steps (need an API key) and live Yahoo prices (blocked in the cloud). Both run on the Mac.</p>
+</div>

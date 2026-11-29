@@ -15,6 +15,8 @@ trading costs, and an honest verdict, including when the idea fails.
 | 3 | [EMD rhythms](projects/03_emd_rhythms/) | Can empirical mode decomposition find real cycles in returns? | IMF periods match a pure-noise benchmark; only short-term (~3-day) reversal stands out. 11 of 87 coupled pairs in sample, 0 survived out of sample. | EMD/CEEMDAN, noise benchmarks, multiple testing |
 | 4 | [Torus volume forecast](projects/04_torus_volume/) | Do cyclic (time-of-day, weekday, month) features forecast BTC 15-minute volume? | Daily shape + weekday + volume level beat the slot-average baseline by 12.5% (RMSE 0.703 vs 0.804); month cycle and interactions add nothing (ablation). | Feature engineering, OLS, ablation, crypto market data |
 | 5 | [Monte Carlo risk](projects/05_monte_carlo/) | How much can a multi-asset portfolio lose, and can the risk model be trusted? | One-year VaR99 ≈ €22.5k on €100k; block bootstrap gives the largest ES99 (€28.3k). Normal VaR breached 58 times vs 22 expected; filtered historical simulation is best (32, Kupiec p = 0.05). 2008 replay (−33%) exceeds simulated ES. | Monte Carlo, bootstrap, VaR/ES, EWMA, Kupiec backtest, stress tests |
+| 6 | [Earnings-call agent](projects/06_earnings_call_agent/) | Can an LLM turn an earnings call into tradeable NLP signals? | On Intel's Q2 2024 dividend-cut call the hedge-word count did not flag it (4.6 per 10k words vs 8.3 average); the LLM judgement fields did (sentiment 2.8/10, guidance lowered, Q&A defensiveness 5.0). | LLM structured output, regex counting, quote verification, real transcripts |
+| 7 | [Portfolio rebalancer](projects/07_portfolio_rebalancer/) | Can a client say what they want in plain English and get safe, exact trades? | LLM turns words into rules; a convex optimiser picks trades and tax lots. Demo: volatility 17.5% → 11.3%, every rule passes; an impossible request returns the smallest relaxations instead of bad trades. | Convex optimisation (cvxpy), risk metrics, tax lots, LLM guardrails, Excel |
 
 **Next:** mean-reversion pairs trading (cointegration, z-scores), options pricer, equity factor model, and a fundamental track (sector analysis, DCF, stock pitch).
 
@@ -28,6 +30,7 @@ src/qfp/        shared code reused across projects
   pac.py        causal band-pass filters, phase-amplitude coupling, surrogates
   emd.py        empirical mode decomposition helpers and noise benchmark
   montecarlo.py portfolio simulation, VaR/ES, Kupiec test
+  rebalance*.py optimiser, risk report, LLM layer, figures, Excel tracker (P7)
 projects/       one folder per project, each with its own README write-up
 tests/          pytest suite, including look-ahead bias checks
 ```
