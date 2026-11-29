@@ -51,7 +51,7 @@ def load_transcript(path: str) -> dict:
 def sentences(tr: dict, skip_safe_harbor: bool = False):
     """Yield (segment, tone_label, sentence) for every sentence in the call."""
     for seg in tr["segments"]:
-        if skip_safe_harbor and seg["role"] == SAFE_HARBOR_ROLE:
+        if skip_safe_harbor and (seg.get("boilerplate") or seg["role"] == SAFE_HARBOR_ROLE):
             continue
         for tone, text in seg["s"]:
             yield seg, tone, text
@@ -64,6 +64,55 @@ def to_text(tr: dict) -> str:
         body = " ".join(t for _, t in seg["s"])
         lines.append(f"[{seg['t']}] {seg['speaker']} ({seg['role']}): {body}")
     return "\n".join(lines)
+
+
+# ---------- real transcripts ----------
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
+SAFE_HARBOR_HINT = re.compile(r"forward[- ]looking statements", re.I)
+QA_START_HINT = re.compile(r"(question[- ]and[- ]answer|first question|open (?:up )?the (?:call|line) for questions)", re.I)
+
+
+def from_structured(rec: dict) -> dict:
+    """Convert one row of the Hugging Face `kurry/sp500_earnings_transcripts` dataset
+    (`structured_content` = list of {speaker, text}) into this module's transcript format.
+
+    Real transcripts have no tone or response labels, so every sentence gets "=" and
+    the LLM supplies the judgement fields. Sections are guessed: everything after the
+    operator first invites questions is Q&A. Paragraphs that read the safe-harbor
+    statement are flagged as boilerplate so hedge counts can skip them.
+    """
+    segs, section = [], "prepared"
+    for i, turn in enumerate(rec["structured_content"]):
+        speaker, text = (turn.get("speaker") or "Unknown").strip(), (turn.get("text") or "").strip()
+        if not text:
+            continue
+        if section == "prepared" and speaker.lower().startswith("operator") and QA_START_HINT.search(text):
+            section = "qa"
+        segs.append({
+            "t": f"turn {i}", "speaker": speaker, "role": "Operator" if speaker.lower().startswith("operator") else "",
+            "section": section, "boilerplate": bool(SAFE_HARBOR_HINT.search(text)) and section == "prepared",
+            "s": [["=", x] for x in SENT_SPLIT.split(text) if x],
+        })
+    return {"company": rec.get("company_name", ""), "ticker": rec.get("symbol", ""),
+            "call": f"Q{rec.get('quarter')} {rec.get('year')} earnings call", "date": str(rec.get("date", "")),
+            "segments": segs}
+
+
+def hedge_hits(tr: dict, skip_safe_harbor: bool = True) -> list[dict]:
+    """Every hedge-word hit with its speaker and the sentence it sits in."""
+    rows = []
+    for seg, _, text in sentences(tr, skip_safe_harbor):
+        for w, pat in HEDGE_PATTERNS.items():
+            for _ in re.findall(pat, text, flags=re.I):
+                rows.append({"word": w, "speaker": seg["speaker"], "section": seg["section"], "sentence": text})
+    return rows
+
+
+def verify_quotes(tr: dict, quotes: list[str]) -> list[bool]:
+    """True where a quote appears word for word in the transcript (whitespace and case ignored)."""
+    norm = lambda x: re.sub(r"\s+", " ", re.sub(r"[\"“”‘’'…]", "", x)).strip().lower()
+    body = norm(" ".join(t for _, _, t in sentences(tr)))
+    return [norm(q).strip(". ") in body for q in quotes]
 
 
 # ---------- deterministic features ----------
