@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive_pct": 58,
+  "neutral_pct": 36,
+  "cautious_pct": 6
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "We're still facing headwinds with program amortization.",
+   "context": "Prepaid, has now, Sampath mentioned, turned positive. So, that's been a headwind this year. We would expect that to start to turn next year. [QUOTE] So, those are the puts and takes as we head into next year, and we'll bring it back to you in January.",
+   "speaker": "Tony Skiadas (CFO)",
+   "timestamp": "Q&A, turn 16 (no clock timestamp available)"
+  },
+  {
+   "quote": "We'll have to see what happens on the legislative front.",
+   "context": "Interest, in terms of deleveraging, we'll have to see where rates go. And then cash taxes, as you mentioned, they're up this year. [QUOTE] They're going to be up -- we said $2.5 billion so far this year. And working capital, we're not seeing a big upgrade cycle right now.",
+   "speaker": "Tony Skiadas (CFO)",
+   "timestamp": "Q&A, turn 24 (no clock timestamp available)"
+  },
+  {
+   "quote": "It's a little bit too early to say.",
+   "context": "Walt Piecyk asked: do you think AI is something that is going to stimulate the upgrade rates within the wireless industry? [QUOTE] I mean many of the AI application, of course, are very helpful. But when it comes to consumer devices, we also need to think about the processing power.",
+   "speaker": "Hans Vestberg (CEO)",
+   "timestamp": "Q&A, turn 66 (no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Framing moved from defending near-term 2024 execution and 'on track' guidance to a multi-year TAM-expansion story (FWA target doubled to 8-9M by 2028, Frontier and Fios build to 35-40M passings, 2025 capex raised to $17.5-18.5B, long-term leverage target loosened to 2.0-2.25x), while management still declined to guide 2025 revenue or free cash flow."
+}

@@ -1,0 +1,31 @@
+{
+ "overall_sentiment_score": 7.3,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 38,
+  "cautious": 7
+ },
+ "hedge_word_count": 3,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "speaker": "[EXECUTIVE 5] (CFO), Q&A, turn 16 (no timestamp available)",
+   "quote": "We're still facing headwinds with program amortization.",
+   "context": "a headwind this year. We would expect that to start to turn next year. We're still facing headwinds with program amortization. So, those are the puts and takes as we head into next year, and we'll"
+  },
+  {
+   "speaker": "[EXECUTIVE 5] (CFO), Q&A, turn 24 (no timestamp available)",
+   "quote": "we're not seeing a big upgrade cycle right now",
+   "context": "We'll see where that goes. And working capital, we're not seeing a big upgrade cycle right now. The upgrades were down 10%. Right now, customers are choosing to hang on to their phones a lot longer"
+  },
+  {
+   "speaker": "[EXECUTIVE 2] (CEO), Q&A, turn 13 (no timestamp available)",
+   "quote": "So, we're going to see for a while that OFS, it's going to be a little bit less.",
+   "context": "And of course, the opportunity is equally big, but the density is way less. So, we're going to see for a while that OFS, it's going to be a little bit less. And the second one is, as we're ramping up the [PRODUCT]. You saw that we are doing some 450 to 500"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management pivoted from a delever-and-execute story with a 4-5 million fixed wireless target and $17-17.5 billion capex to an offensive growth-investment posture, doubling the fixed wireless target to 8-9 million, committing to 35-40 million fiber passings via the pending acquisition, guiding 2025 capex up to $17.5-18.5 billion, and loosening the long-term leverage target to 2.0-2.25x."
+}

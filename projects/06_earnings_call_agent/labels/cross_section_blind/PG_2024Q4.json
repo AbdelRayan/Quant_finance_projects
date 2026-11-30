@@ -1,0 +1,47 @@
+{
+ "overall_sentiment_score": 5.0,
+ "tone_breakdown": {
+  "positive_pct": 35,
+  "neutral_pct": 40,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "total": 27,
+  "headwinds_incl_singular_headwind": 17,
+  "challenging": 7,
+  "softness": 1,
+  "normalization": 2,
+  "uncertainty": 0,
+  "cautious": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "counting_note": "Counted across the full transcript, including analyst questions. 'headwind' and 'headwinds' are both counted; plural only would give 13 for headwinds and 23 in total."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the [MONTH] to [MONTH] period has the most difficult comp for the year, and many of the market-level challenges we\u2019ve noted will not fully annualize or improve materially in our estimate until the second half of the year",
+   "context": "A few items for you to consider as you build your quarter-to-quarter estimates. On the top line, please keep in mind that [quote] On the bottom line, the foreign exchange and commodity headwinds skew a bit toward the front half",
+   "speaker": "[EXECUTIVE 1] (CFO), prepared remarks on guidance",
+   "timestamp": "not available (turn 3)"
+  },
+  {
+   "quote": "we expect this year not to be linear and we have to accelerate sales growth throughout the quarters as some of these headwinds annualize and we return to growth",
+   "context": "those headwinds that we have experienced in [QUARTER] will still be with us in [QUARTER] of this fiscal year, so [quote] But overall, I think we\u2019re well set up to deliver against the guidance metrics we just communicated",
+   "speaker": "[EXECUTIVE 1] (CFO), Q&A response to [ANALYST 1]",
+   "timestamp": "not available (turn 7)"
+  },
+  {
+   "quote": "it will likely be another quarter or two until we return to growth",
+   "context": "We expect general market trends and the dynamics related to [PRODUCT] to improve over time, though [quote] Volume trends in some Europe enterprise and Asia Pacific, Middle East, Africa countries such as Egypt, Saudi Arabia, Turkey",
+   "speaker": "[EXECUTIVE 1] (CFO), prepared remarks on Greater China",
+   "timestamp": "not available (turn 1)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a raised-EPS, 'headwinds are temporary and easing' stance (4-5% organic growth held, one-time US destock, China recovery 'a quarter or two' away) to a 2% organic quarter with global share down 30bps, operating margin down, and a conservative FY25 guide (3-5% organic, 5-7% EPS) that is explicitly non-linear and relies on China, Middle East and brand-specific headwinds annualizing only in the second half."
+}

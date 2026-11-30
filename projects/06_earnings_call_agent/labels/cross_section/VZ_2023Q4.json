@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.3,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 33,
+  "cautious": 12
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "incremental pressure on Consumer postpaid phone churn in the period",
+   "context_before": "first quarter, we are taking additional targeted pricing actions that we expect will result in",
+   "context_after": "However, we expect to deliver positive Consumer postpaid phone net adds in full year 2024",
+   "speaker": "Tony Skiadas (CFO), prepared remarks",
+   "timestamp": "turn 3; call 2024-01-23 08:30:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "Our prepaid results remain challenged in the fourth quarter.",
+   "context_before": "and fixed wireless subscriber growth. We expect continued and healthy organic ARPA growth in 2024.",
+   "context_after": "This is in part to seasonally weaker national retail sales volumes, which is the primary",
+   "speaker": "Tony Skiadas (CFO), prepared remarks",
+   "timestamp": "turn 3; call 2024-01-23 08:30:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "were more than offset by higher marketing and bad debt expense and ongoing declines in Business wireline revenue",
+   "context_before": "compared to the prior year. Higher wireless service revenue and the benefits of lower upgrades",
+   "context_after": "Adjusted EBITDA margin of 33.2% was relatively flat year-over-year. In 2023, we implemented transformations within",
+   "speaker": "Tony Skiadas (CFO), prepared remarks",
+   "timestamp": "turn 3; call 2024-01-23 08:30:00 (no intra-call timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a cash-and-margin-discipline story (Q3: raised FCF guide, fewer promotions, EBITDA up) to a volume-led growth story that accepts higher marketing spend and Q1 churn from price increases, with Q4 EBITDA down 0.6%, 2024 EPS guidance of $4.50-$4.70 below 2023's $4.71, and no 2024 FCF guide."
+}

@@ -1,0 +1,51 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 32,
+  "cautious_pct": 18
+ },
+ "hedge_word_count": {
+  "total": 4,
+  "breakdown": {
+   "challenging": 1,
+   "headwinds": 3,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "However, discrete headwinds, including [PRODUCT], PSG and business exits, among others, are impacting overall revenue, leading to a lower [QUARTER] guide.",
+   "context_before": "products continues to perform well and is tracking to the lower end of seasonal.",
+   "context_after": "Importantly, we see this as temporary, and we expect sequential and year-on-year growth in both revenue and EPS",
+   "speaker": "[EXECUTIVE 2] (CEO)",
+   "timestamp": "Not available (prepared remarks, turn 2)"
+  },
+  {
+   "quote": "our manufacturing P&L is under significant pressure as we get back to process leadership and build the infrastructure to meet both internal and external demand",
+   "context_before": "manufacturing P&L, but a view of our products group more in line with external peers. While come as no surprise,",
+   "context_after": "we see abundant opportunity to drive improvement. Finally, standing up a separate legal entity for manufacturing, technology",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "Not available (prepared remarks, turn 3)"
+  },
+  {
+   "quote": "We'll probably hit our peak start-up cost in [YEAR]. So that's a huge headwind we'll have to deal with.",
+   "context_before": "associated with five nodes in four years. It's just a lot of startup costs back.",
+   "context_after": "So that's going to, kind of keep us in this 60% fall through range for the next couple of years.",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "Not available (Q&A, turn 15)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from the prior quarter's 'strongest quarter since transformation began' framing, with a guided sequential revenue increase and gross margin up, to guiding next quarter sharply lower (~$12.7B midpoint vs. $15.4B reported) and calling the drop 'temporary', while conceding manufacturing P&L pressure and peak start-up costs will cap margin flow-through at roughly 60% and shifting the proof points to foundry lifetime deal value (>$10B)."
+}

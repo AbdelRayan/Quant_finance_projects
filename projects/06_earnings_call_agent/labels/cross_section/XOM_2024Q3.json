@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 55,
+  "neutral_pct": 33,
+  "cautious_pct": 12
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "to potentially slipping over into the New Year",
+   "context": "We anticipate today that that venture will basically be delayed by about six months. So, we expect to see first LNG out of that train back-end of 2025, to potentially slipping over into the New Year, but it'll be in that timeframe that we see.",
+   "speaker": "Darren Woods (CEO)",
+   "timestamp": "2024-11-01 call, turn 11 (Q&A, Neil Mehta, Golden Pass)"
+  },
+  {
+   "quote": "that challenge will exist for some time",
+   "context": "So, my expectation is, it will be a valuable part of the portfolio even as the market remains challenged and that challenge will exist for some time. We continue to see good demand growth, but there's just a lot of supply that the industry has to work through",
+   "speaker": "Darren Woods (CEO)",
+   "timestamp": "2024-11-01 call, turn 37 (Q&A, Jean Ann Salisbury, China 1 and Asia chemicals)"
+  },
+  {
+   "quote": "Really hard to forecast exactly how successful they are going forward.",
+   "context": "My expectation is they'll continue to do that. Really hard to forecast exactly how successful they are going forward. But we focus on the capacity and then the targets that we're providing you.",
+   "speaker": "Darren Woods (CEO)",
+   "timestamp": "2024-11-01 call, turn 17 (Q&A, Doug Leggate, Guyana capacity vs. production)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Framing moved from Q2's Pioneer-close and integration optimism plus macro demand commentary to a Q3 'transformed earnings power' proof-point story, in which Pioneer synergies are 'considerably higher than expected' but unquantified until the December 11 plan update, Golden Pass slippage now 'potentially' extends into the New Year, and chemicals are described as challenged 'for some time'."
+}

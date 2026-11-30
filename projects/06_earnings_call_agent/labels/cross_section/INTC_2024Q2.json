@@ -1,0 +1,46 @@
+{
+ "overall_sentiment_score": 3.0,
+ "tone_breakdown": {
+  "positive_pct": 30,
+  "neutral_pct": 35,
+  "cautious_pct": 35
+ },
+ "hedge_word_count": {
+  "challenging": 0,
+  "headwinds": 1,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 1
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 6.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the pace of the recovery will be slower than expected",
+   "context": "term. While we expect to deliver sequential revenue growth through the rest of the year, the pace of the recovery will be slower than expected, which is reflected in our Q3 outlook. Specifically, Q3 will be impacted by a modest",
+   "speaker": "Patrick Gelsinger (CEO), prepared remarks",
+   "timestamp": "turn 2; call dated 2024-08-01 17:00:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "the market has not recovered as expected and we're obviously not satisfied with our results",
+   "context": "production at our SCIP fabs in Arizona and Ireland increases in subsequent years. In closing, the market has not recovered as expected and we're obviously not satisfied with our results. We're responding by aggressively adjusting 2025 spending to achieve profitability and positive adjusted free cash",
+   "speaker": "David Zinsner (CFO), prepared remarks",
+   "timestamp": "turn 3; call dated 2024-08-01 17:00:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "we now expect adjusted free cash flow to be modestly negative",
+   "context": "These adjustments ordinarily would bring us back to approximately breakeven adjusted free cash flow, but we now expect adjusted free cash flow to be modestly negative as we make payments related to the restructuring charges necessary to achieve our spending targets.",
+   "speaker": "David Zinsner (CFO), prepared remarks",
+   "timestamp": "turn 3; call dated 2024-08-01 17:00:00 (no intra-call timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from the Q1 framing of 'Q1 is the bottom' with accelerating sequential growth, a mid-20s server ramp and a 2H recovery, to admitting the recovery is slower than expected and pivoting to 'Phase 2' financial survival: a >15% headcount cut, a dividend suspension, 20%+ lower 2024 gross capex, a gross margin guide near 38%, a negative Q3 EPS guide, and modestly negative 2024 adjusted FCF."
+}

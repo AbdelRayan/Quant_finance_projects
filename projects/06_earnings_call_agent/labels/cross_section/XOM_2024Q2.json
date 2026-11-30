@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 55,
+  "neutral_pct": 33,
+  "cautious_pct": 12
+ },
+ "hedge_word_count": 5,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 3.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Right now, our estimate is we are going to see about a six month slippage.",
+   "context": "...as quickly as they can and as close to the original schedule as they can. [QUOTE] So we had anticipated kind of first LNG in the middle of next year. We...",
+   "speaker": "Darren Woods (Management)",
+   "timestamp": "Q&A, turn 43 (no clock timestamp available; call dated 2024-08-02 08:30:00)"
+  },
+  {
+   "quote": "given the challenging market conditions that we see in the margin environment",
+   "context": "...our chemical business with earnings that frankly are well above what would be expected [QUOTE]. China is growing despite maybe some of the \u2013 it is not growing at the rates...",
+   "speaker": "Darren Woods (Management)",
+   "timestamp": "Q&A, turn 51 (no clock timestamp available; call dated 2024-08-02 08:30:00)"
+  },
+  {
+   "quote": "Our overall market conditions were softer in the second quarter.",
+   "context": "...power of the company, as Kathy covers in her prepared remarks available on our website. [QUOTE] Oil prices remained firm. As a reminder, at Brent between $60 and $80 a barrel...",
+   "speaker": "Darren Woods (Management)",
+   "timestamp": "Prepared remarks, turn 2 (no clock timestamp available; call dated 2024-08-02 08:30:00)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from Q1's focus on structural cost savings and earnings-power growth to Pioneer integration, an explicit acknowledgment of softer market conditions and chemical/refining margin pressure, a roughly six-month Golden Pass delay, legacy capex guided to the top of its range, and a pitch for new businesses like Proxxima and carbon materials."
+}

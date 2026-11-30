@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 30,
+  "cautious": 20
+ },
+ "hedge_word_count": 9,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "This guidance implies slower bottom-line growth in the second half.",
+   "context_before": "core earnings per share from a range of 6% to 9% to a range of 8% to 9%",
+   "context_after": "As we highlighted last quarter, the second half of the fiscal year will see less",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "2024-01-23 08:30:00 call, turn 3 (prepared remarks, guidance)"
+  },
+  {
+   "quote": "No guarantee of immediate bounce back in any of these,",
+   "context_before": "the global cough cold season as a soft start to the season either reverses or",
+   "context_after": "but reason to believe they will improve over time. In addition to continued aggregate topline",
+   "speaker": "Jon Moeller (CEO)",
+   "timestamp": "2024-01-23 08:30:00 call, turn 2 (prepared remarks)"
+  },
+  {
+   "quote": "The market dynamics, we continue to see bumpy, even over the next quarters improving, but there will be volatility there.",
+   "context_before": "which we believe will help us improve run rates in the second half of the year.",
+   "context_after": "It's just an end of one, Jason. So it's kind of irrelevant. But I was",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "2024-01-23 08:30:00 call, turn 43 (Q&A, Jason English question on SK-II)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from presenting China weakness as an isolated drag on a broadly strong 7% organic growth quarter to acknowledging a visible slowdown (4% organic growth, Greater China -15%, SK-II -34%, plus Middle East/Turkey softness hitting about 25% of sales), while still leaning on the claim that these effects are temporary and that the second-half EPS growth outlook is lower."
+}

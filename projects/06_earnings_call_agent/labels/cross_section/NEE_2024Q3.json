@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive": 58,
+  "neutral": 32,
+  "cautious": 10
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we're also really reflecting on the YieldCo model itself and contemplating the strategic shift in how we allocate capital.",
+   "context_before": "been exploring a number of options as part of that. And as we said today,",
+   "context_after": "One of the things that we are evaluating is should we put -- deploying more of",
+   "speaker": "John Ketchum (CEO)",
+   "timestamp": "Q&A, turn 18 (call began 2024-10-23 09:00; exact timestamp not available)"
+  },
+  {
+   "quote": "driven by normalization of origination activity and margins",
+   "context_before": "trading business, which you'll recall had strong earnings last year, decreased by $0.10 per share",
+   "context_after": "which is consistent with our expectations. Contributions from both NextEra Energy transmission and gas infrastructure",
+   "speaker": "Brian Bolster (CFO)",
+   "timestamp": "Prepared remarks, turn 3 (exact timestamp not available)"
+  },
+  {
+   "quote": "I'd be hesitant to say that 3 gigawatts is the new normal for now and forever more.",
+   "context_before": "we shouldn't expect these to be perfectly linear. And there will be changes quarter-to-quarter. So",
+   "context_after": "But it is very clear and we made the comments for a reason that we",
+   "speaker": "Rebecca Kujawa (CEO, NextEra Energy Resources)",
+   "timestamp": "Q&A, turn 34 (exact timestamp not available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "NextEra Energy Partners went from 'the partnership's 6% distribution growth target remains for now' in Q2 to dropping the distribution growth target, openly questioning the YieldCo model, and committing to a strategic review conclusion by the Q4 call, while the core story moved from origination momentum to signed framework agreements (up to 15 GW) with non-tech Fortune 50 customers and Entergy."
+}

@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 45,
+  "neutral_pct": 35,
+  "cautious_pct": 20
+ },
+ "hedge_word_count": 9,
+ "guidance_direction": "lowered",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "fell below our expectations of growing in the upper range of our markets",
+   "context_before": "pipeline with significant clinical and regulatory milestones being attained. Our MedTech business delivered growth that",
+   "context_after": "which as you recall correlates to a weighted-average market growth rate of 5% to 7%",
+   "speaker": "Joe Wolk (CFO), prepared remarks",
+   "timestamp": "not available (turn 2)"
+  },
+  {
+   "quote": "we do anticipate a net unfavorable impact in 2025",
+   "context_before": "we're not externally quantifying the impact at this time, what we can say is that",
+   "context_after": "However, as outlined at our enterprise business review last November, we do anticipate, as a",
+   "speaker": "Jennifer Taubert (Innovative Medicine), Q&A response on Part D redesign",
+   "timestamp": "not available (turn 18)"
+  },
+  {
+   "quote": "which right now is a very volatile market",
+   "context_before": "that have performed below expectations. Number one is Vision and secondly, our performance in China,",
+   "context_after": "Now in Vision, we initially announced in the first quarter some challenges with distributor stocking",
+   "speaker": "Tim Schmid (MedTech), Q&A response to Larry Biegelsen",
+   "timestamp": "not available (turn 9)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Q1 framed MedTech softness as one-time noise (stocking, selling days, rev-rec) with 'strong high single-digit growth' still expected, but Q2 admitted MedTech fell below expectations, cut the 2024 outlook to about 6%, and widened the problems to China, surgery and Vision, while the headline EPS guide dropped on acquisition dilution."
+}

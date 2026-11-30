@@ -1,0 +1,12 @@
+{
+ "sentiment": 0.975,
+ "defensiveness": 0.841,
+ "guidance_same": 33,
+ "n": 36,
+ "mean_abs_sentiment_diff": 0.22,
+ "leaks": {
+  "calls_with_company_name_left": 1,
+  "calls_with_person_names_left": 0,
+  "calls_with_years_left": 0
+ }
+}

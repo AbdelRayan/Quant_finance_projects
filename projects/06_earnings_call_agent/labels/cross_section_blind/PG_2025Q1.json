@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 5.0,
+ "tone_breakdown": {
+  "positive": 38,
+  "neutral": 32,
+  "cautious": 30
+ },
+ "hedge_word_count": 13,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Predicting recovery pace in China is a futile task, I think. So we won't attempt that.",
+   "context": "Yeah. Thanks, [ANALYST 6]. Good morning. [QUOTE] That's why we have the range that we have communicated. I would expect sequential improvement simply because of the mass of annualization.",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "turn 22 (Q&A, answering [ANALYST 6]); no clock timestamp available"
+  },
+  {
+   "quote": "it will likely be a few more quarters until we return to growth in China.",
+   "context": "Underlying market conditions weakened further during the quarter and we continue to face brand-specific headwinds on [PRODUCT]. We will begin to annualize some of the steep market declines and [PRODUCT] headwinds late in [MONTH], though [QUOTE] Market conditions in the Asia-Pacific, Middle-East, Africa region have remained soft with organic sales down low singles.",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "turn 2 (prepared remarks); no clock timestamp available"
+  },
+  {
+   "quote": "The macro context is questionable and we will have to see where this goes.",
+   "context": "upgrading our presence... So we're pointing in the right direction. [QUOTE] The same is true for the Middle-East, but that's why we have the range within the guidance. So overall, I think we're confident.",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "turn 8 (Q&A, answering [ANALYST 2]); no clock timestamp available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The prior quarter framed China and Middle East weakness as headwinds that would annualize with China returning to growth in 'a quarter or two', but this quarter China deteriorated (-15% vs -8%), the China recovery slipped to 'a few more quarters', and management retained the 3-5% organic sales range while openly conceding scenarios that land at the low end and leaning on the '85% core business' as the offset."
+}

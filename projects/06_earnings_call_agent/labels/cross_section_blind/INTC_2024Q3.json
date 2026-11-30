@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 4.2,
+ "tone_breakdown": {
+  "positive": 36,
+  "neutral": 40,
+  "cautious": 24
+ },
+ "hedge_word_count": 6,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "The overall uptake of [PRODUCT] has been slower than we anticipated as adoption rates were impacted by the product transition from [PRODUCT] 2 to [PRODUCT] and software ease of use. As a result, we will not achieve our target of 500 million in revenue for [PRODUCT] in [YEAR].",
+   "context": "Preceded by: 'we are pleased by our recent collaboration with IBM to deploy [PRODUCT] as a service on IBM Cloud.' Followed by: 'That said, taking a longer term view, we remain encouraged by the market available to us.'",
+   "speaker": "[EXECUTIVE 2] (CEO)",
+   "timestamp": "turn 2 (prepared remarks; no clock timestamp available)"
+  },
+  {
+   "quote": "As our mix of outsourced products and CCG grows in calendar year [YEAR] and we ramp [COMPANY] [PRODUCT] to support [PRODUCT], gross margin expansion could be muted, particularly in the second half.",
+   "context": "Preceded by: 'First, we are positive on the growing market adoption of the AI PC and our strong product positioning.' Followed by: 'We expect gross margin fall-through to significantly improve in [YEAR] driven by the vastly improved cost structure of [COMPANY] [PRODUCT]'",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 3 (prepared remarks; no clock timestamp available)"
+  },
+  {
+   "quote": "Our expectation is for adjusted free cash flow to be negative in [YEAR] due to the restructuring charges disclosed today and the uncertainty around the timing of capital offsets as we approach year-end.",
+   "context": "Preceded by: 'We anticipate that our [YEAR] gross and net capital investments will be approximately $25 billion and $11 billion respectively.' Followed by: 'In [YEAR], with OpEx of approximately $17.5 billion and gross and net CapEx of $20 billion to $23 billion... we expect to achieve positive adjusted free cash flow.'",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 3 (prepared remarks; no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The story moved from announcing a cost-cut and capital-discipline plan to showing its cost: roughly $18.6B of impairment and restructuring charges (about $3B hitting non-GAAP gross margin, which fell to 18%), a missed AI accelerator revenue target, and a pivot to narrowing the portfolio around x86 and making Foundry a subsidiary, offset by a modestly above-consensus next-quarter outlook and new foundry customer wins."
+}

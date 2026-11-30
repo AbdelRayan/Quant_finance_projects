@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.4,
+ "tone_breakdown": {
+  "positive": 62,
+  "neutral": 30,
+  "cautious": 8
+ },
+ "hedge_word_count": 0,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "We don't have anything to say about them right now. We may not have anything to say about them at the Analyst Day.",
+   "context": "discussions continue to move forward. We don't have anything to say about them right now. We may not have anything to say about them at the Analyst Day. I wouldn't expect us to make a whole lot of comments at the Analyst Day",
+   "speaker": "[EXECUTIVE 2] (Management), Q&A response on the convertible equity portfolio financings, turn 14",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "We don't really have any idea or way of knowing that until we see what gets filed.",
+   "context": "if the price of solar modules in Southeast Asian countries, for example, were being subsidized. We don't really have any idea or way of knowing that until we see what gets filed. But, after we see those arguments, we'll be able to make a better assessment. But",
+   "speaker": "[EXECUTIVE 2] (Management), Q&A response on potential AD/CVD solar trade action, turn 6",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "increased load demand will not come all at once and will take some time to materialize",
+   "context": "to support the expected cloud capacity demands that come with artificial intelligence applications. Of course, increased load demand will not come all at once and will take some time to materialize, but it is clear that many new customers are concerned about power availability to meet",
+   "speaker": "[EXECUTIVE 2] (Management), prepared remarks, turn 2",
+   "timestamp": "not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Framing moved from defending against a disrupted, high-rate, supply-chain-constrained environment (the prior call spoke of challenges, headwinds and share price disappointment) to an offensive story built on AI, data-center and reshoring load growth, an improved solar supply chain, and higher long-term capex and regulatory capital growth, with the remaining caution confined to the timing of demand, the Energy Resources wind mix, and the unresolved convertible equity financings."
+}

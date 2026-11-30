@@ -40,19 +40,32 @@ def event_returns(prices: pd.DataFrame, ticker: str, bench: str, day0: pd.Timest
             f"drawdown_{n}d": float(min(0.0, car.min()))}
 
 
-def ols(y: pd.Series, X: pd.DataFrame, n_perm: int = 10_000, seed: int = 0) -> dict:
-    """OLS with an intercept, HC1 robust t-stats, and a permutation p-value for R²."""
-    d = pd.concat([y.rename("y"), X], axis=1).dropna()
+def ols(y: pd.Series, X: pd.DataFrame, n_perm: int = 10_000, seed: int = 0,
+        groups: pd.Series | None = None) -> dict:
+    """OLS with an intercept, HC1 robust t-stats, and a permutation p-value for R².
+
+    ``groups`` (e.g. ticker): cluster-robust (CR1) standard errors instead of HC1, because calls
+    of the same company are not independent. The permutation test still shuffles single calls.
+    """
+    d = pd.concat([y.rename("y"), X] + ([groups.rename("_g")] if groups is not None else []), axis=1).dropna()
     yv, Xv = d["y"].to_numpy(float), np.column_stack([np.ones(len(d)), d[X.columns].to_numpy(float)])
     n, k = Xv.shape
     xtx_inv = np.linalg.inv(Xv.T @ Xv)
     beta = xtx_inv @ Xv.T @ yv
     resid = yv - Xv @ beta
     r2 = 1 - resid @ resid / ((yv - yv.mean()) @ (yv - yv.mean()))
-    meat = Xv.T @ (Xv * (resid ** 2)[:, None])
-    se = np.sqrt(np.diag(xtx_inv @ meat @ xtx_inv) * n / (n - k))   # HC1
+    if groups is None:
+        meat = Xv.T @ (Xv * (resid ** 2)[:, None])
+        se = np.sqrt(np.diag(xtx_inv @ meat @ xtx_inv) * n / (n - k))   # HC1
+        dof = n - k
+    else:   # cluster-robust (CR1), t with G - 1 degrees of freedom
+        g = d["_g"].to_numpy()
+        G = len(set(g))
+        meat = sum(np.outer(s_, s_) for s_ in (Xv[g == c].T @ resid[g == c] for c in set(g)))
+        se = np.sqrt(np.diag(xtx_inv @ meat @ xtx_inv) * G / (G - 1) * (n - 1) / (n - k))
+        dof = G - 1
     t = beta / se
-    p = 2 * stats.t.sf(np.abs(t), df=n - k)
+    p = 2 * stats.t.sf(np.abs(t), df=dof)
     rng = np.random.default_rng(seed)
     proj = Xv @ xtx_inv @ Xv.T                                       # hat matrix: fitted = proj @ y
     tss = lambda v: (v - v.mean()) @ (v - v.mean())

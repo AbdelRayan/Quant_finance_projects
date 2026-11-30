@@ -1,0 +1,7 @@
+signal,target,r2,p_cluster,within_slope,within_r2,within_perm_p,loo_r2_min,loo_r2_max,loo_same_sign
+blind_sentiment,ret_1d,0.07,0.2812,0.012808,0.022,0.38786121387861217,0.009,0.166,10
+blind_sentiment,car_5d,0.137,0.0264,0.008132,0.005,0.6675332466753324,0.068,0.175,10
+blind_sentiment,drawdown_5d,0.238,0.048,0.015343,0.035,0.27377262273772623,0.174,0.337,10
+blind_defensiveness,ret_1d,0.051,0.2991,-0.015374,0.038,0.24997500249975002,0.021,0.118,10
+blind_defensiveness,car_5d,0.15,0.0932,-0.025511,0.061,0.1491850814918508,0.093,0.239,10
+blind_defensiveness,drawdown_5d,0.105,0.1452,-0.015843,0.046,0.21077892210778923,0.06,0.195,10

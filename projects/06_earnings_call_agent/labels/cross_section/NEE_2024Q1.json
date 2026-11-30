@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.3,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 38,
+  "cautious": 7
+ },
+ "hedge_word_count": 0,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Of course, increased load demand will not come all at once and will take some time to materialize",
+   "context": "...and the tech industry is going to need data centers to support the expected cloud capacity demands... Of course, increased load demand will not come all at once and will take some time to materialize, but it is clear that many new customers are concerned about power availability to meet their plans...",
+   "speaker": "John Ketchum (CEO)",
+   "timestamp": "Prepared remarks, turn 2 (call dated 2024-04-23 09:00; no intra-call timestamp available)"
+  },
+  {
+   "quote": "We don't have anything to say about them right now. We may not have anything to say about them at the Analyst Day.",
+   "context": "...just given NextEra Energy Partner stature in the market. And so those discussions continue to move forward. We don't have anything to say about them right now. We may not have anything to say about them at the Analyst Day. I wouldn't expect us to make a whole lot of comments at the Analyst Day about NEP...",
+   "speaker": "John Ketchum (CEO)",
+   "timestamp": "Q&A (Shahriar Pourreza, Guggenheim), turn 14 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "even if something were to move forward, we still have no way of knowing if it will.",
+   "context": "...tariffs in this situation would be prospective and not retroactive. And so for all of these reasons, even if something were to move forward, we still have no way of knowing if it will. We are very well positioned to manage through this, like we always do...",
+   "speaker": "John Ketchum (CEO)",
+   "timestamp": "Q&A (Steve Fleishman, Wolfe Research), turn 6 (no intra-call timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from the defensive, recovery-oriented Q4 framing (share-price disappointment, supply chain, rate and inflation headwinds, an unresolved FEC overhang) to an offensive framing built on a multi-year, AI/data-center and reshoring-driven power demand surge, a larger FPL capex plan with doubled storage, resolved trade and supply-chain worries, and a closed FEC matter."
+}

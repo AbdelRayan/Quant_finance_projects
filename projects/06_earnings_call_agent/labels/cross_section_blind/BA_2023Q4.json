@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 3.5,
+ "tone_breakdown": {
+  "positive_pct": 30,
+  "neutral_pct": 35,
+  "cautious_pct": 35
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "not_provided",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are not issuing financial outlook for [YEAR] today. Now is not the time for that. We won't predict timing.",
+   "context": "On that note, as you will see, we are not issuing financial outlook for [YEAR] today. Now is not the time for that. We won't predict timing. We won't get ahead of our regulator.",
+   "speaker": "[EXECUTIVE 2] (CEO), opening remarks",
+   "timestamp": "turn 2 (no time stamp available)"
+  },
+  {
+   "quote": "although it may take longer in that window than originally anticipated, and we won't rush the system",
+   "context": "We're still confident in the goals we laid out for [YEAR]-[YEAR] although it may take longer in that window than originally anticipated, and we won't rush the system. With that, I'll turn it back.",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "turn 3 (no time stamp available)"
+  },
+  {
+   "quote": "we will remain at that rate until the FAA and [COMPANY] is satisfied with our quality and manufacturing process",
+   "context": "Today, we're producing 737s at a rate of 38 per month and we will remain at that rate until the FAA and [COMPANY] is satisfied with our quality and manufacturing process. This increased scrutiny",
+   "speaker": "[EXECUTIVE 2] (CEO), opening remarks",
+   "timestamp": "turn 2 (no time stamp available)"
+  }
+ ],
+ "forward_looking_specificity": "refused_to_guide",
+ "biggest_narrative_shift_vs_prior_quarter": "Framing moved from 'on track' execution on supply-chain non-conformances and defense charges, with reaffirmed $3-5B free cash flow guidance and a firm $10B target, to a safety and quality crisis after the grounding of a 737 variant, with 737 output held at 38/month under FAA oversight, annual guidance withheld, and management conceding the stability goals 'may take longer in that window.'"
+}

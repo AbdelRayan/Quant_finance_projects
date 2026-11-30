@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.8,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 38,
+  "cautious": 12
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 6.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+   "context_before": "Apple has done already to try to insulate from some of these impacts, potential impacts?",
+   "context_after": "Okay. Thank you, Tim.",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "2024-10-31 call, turn 50 (Q&A, Wamsi Mohan on tariffs; no per-turn timestamp provided)"
+  },
+  {
+   "quote": "we're very excited about them, but it's early.",
+   "context_before": "cycle with a lot of new products and features that that we are launching. And",
+   "context_after": "And the Apple Intelligence rollout is going to happen over time, not across the world",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "2024-10-31 call, turn 38 (Q&A, David Vogt on December-quarter product revenue risk; no per-turn timestamp provided)"
+  },
+  {
+   "quote": "Ben, we are not providing that level of color today.",
+   "context_before": "keeps improving each quarter? Thanks very much. And then, I have just a follow-up. Thanks.",
+   "context_after": "Yes, we've said that we expect total company revenue to grow low- to mid-single digits",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "2024-10-31 call, turn 22 (Q&A, Ben Reitzes on iPhone and China growth; no per-turn timestamp provided)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Apple Intelligence moved from 'too early to tell' as an upgrade driver to a launched, 'compelling upgrade reason' backed by iOS 18.1 adoption at twice the pace of 17.1, yet the December-quarter revenue guide stepped down from roughly 5% growth to low- to mid-single digits, with management stressing the staggered rollout, 'early in the cycle' caveats, and refusing segment color or comment on tariffs."
+}

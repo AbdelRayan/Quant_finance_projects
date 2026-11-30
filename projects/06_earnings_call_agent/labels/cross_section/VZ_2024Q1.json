@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 38,
+  "cautious_pct": 12
+ },
+ "hedge_word_count": {
+  "total": 5,
+  "breakdown": {
+   "challenging": 0,
+   "headwinds": 4,
+   "softness": 0,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "counting_notes": "Management speech only. 'headwinds' includes 2 plural uses (turns 2, 3) and 2 singular 'headwind' uses (turns 15, 62). Safe-harbor 'uncertainties' and the analyst's 'headwinds' (turn 13) are excluded. Near-misses such as 'challenged' and 'challenges' do not match the list and are not counted."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "speaker": "Tony Skiadas (CFO), prepared remarks",
+   "timestamp": "turn 3 (no intra-call timestamp available; call dated 2024-04-22 10:00)",
+   "quote": "navigating the uncertainty around ACP",
+   "context": "...pleased to see the improvements, we still have work to do to address challenges in the prepaid business. That includes navigating the uncertainty around ACP, and we recently announced plans to provide accessible, affordable, and reliable connectivity options for those..."
+  },
+  {
+   "speaker": "Tony Skiadas (CFO), prepared remarks",
+   "timestamp": "turn 3 (no intra-call timestamp available)",
+   "quote": "Business volume results were challenged early in the quarter as the team implemented pricing increases in January.",
+   "context": "...in alignment with our strategy. On the business side, we delivered 90,000 postpaid phone net adds. Business volume results were challenged early in the quarter as the team implemented pricing increases in January. However, we saw positive net add momentum built throughout the quarter and we exited the..."
+  },
+  {
+   "speaker": "Tony Skiadas (CFO), Q&A response to John Hodulik",
+   "timestamp": "turn 15 (no intra-call timestamp available)",
+   "quote": "The impact or any impact would be seen on service revenue up to potential 50 basis points of headwind.",
+   "context": "...We've said previously that the guidance assumed that the ACP funding stays intact. The impact or any impact would be seen on service revenue up to potential 50 basis points of headwind. And the margin exposure from ACP is actually very small. It was insignificant in the first quarter..."
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from Q4's 'accelerating momentum' story of a 17% consumer gross-add surge and a 449K postpaid phone net-add quarter to a Q1 of consumer net losses (-158K) and gross-add growth slowing to about 5%, with management leaning on ARPA, perks, myPlan and AI, and with the ACP shutdown (up to 50 bps of service revenue headwind) replacing 'prepaid stabilization' as the key risk."
+}

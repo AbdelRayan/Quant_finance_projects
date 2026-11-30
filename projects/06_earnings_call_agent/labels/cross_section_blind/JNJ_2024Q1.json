@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 38,
+  "cautious": 12
+ },
+ "hedge_word_count": 3,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "While sequential growth was roughly flat due to phasing",
+   "context": "CARVYKTI achieved sales of $157 million... driven by continued capacity expansion, manufacturing efficiencies, and strong demand. While sequential growth was roughly flat due to phasing, we continued to anticipate quarter-over-quarter growth with acceleration in the back half of the year.",
+   "speaker": "[EXECUTIVE 1]",
+   "timestamp": "turn 1 (prepared remarks)"
+  },
+  {
+   "quote": "it does look odd and certainly isn't consistent with our expectations",
+   "context": "Of course, [ANALYST 7] and thank you for bringing this up because it does look odd and certainly isn't consistent with our expectations or the performance that we expect going forward from that business.",
+   "speaker": "[ANALYST 2] (MedTech/company leader per transcript label)",
+   "timestamp": "turn 16 (Q&A, Vision question)"
+  },
+  {
+   "quote": "Can we see that sort of growth every single quarter, not absolutely sure",
+   "context": "Now this was a strong quarter. Can we see that sort of growth every single quarter, not absolutely sure, but we do expect high single-digit growth out of both of those categories going forward.",
+   "speaker": "[EXECUTIVE 2]",
+   "timestamp": "turn 31 (Q&A, Orthopedics follow-up)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from confirming guidance and explaining MedTech margin pressure from Laminar IPR&D and inflation last quarter to tightening and raising the sales and EPS midpoints, while spending much of the call defending the quality of MedTech growth against one-time items (EP inventory build, orthopedics revenue recognition, Vision distributor destocking), flat sequential CARVYKTI sales, and a new cardiovascular acquisition excluded from guidance."
+}

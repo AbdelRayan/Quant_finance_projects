@@ -1,0 +1,48 @@
+{
+ "overall_sentiment_score": 6.3,
+ "tone_breakdown": {
+  "positive_pct": 35,
+  "neutral_pct": 40,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "challenging": 0,
+  "headwinds": 6,
+  "softness": 0,
+  "uncertainty": 2,
+  "cautious": 2,
+  "normalization": 9,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 19,
+  "total_including_variants_headwind_cautiously": 21,
+  "note": "Counted in management speech only; exact word forms unless noted."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "We remain cautiously optimistic about the pipeline, although many of the same headwinds are still in effect.",
+   "context": "...we're pleased with both the year-on-year and sequential improvement in the quarter. [QUOTE] It's also worth noting that pull-forward refinancing activity was a meaningful contributor...",
+   "speaker": "Jeremy Barnum (CFO)",
+   "timestamp": "Turn 1 (prepared remarks, CIB outlook); clock time not available"
+  },
+  {
+   "quote": "it is definitely too early to be sort of calling the end of the over earning narrative or the normalization narrative.",
+   "context": "...we still think that there are net headwinds to deposit balances... [QUOTE] Clearly, the main difference in our current guidance relative to what we had earlier in the year...",
+   "speaker": "Jeremy Barnum (CFO)",
+   "timestamp": "Turn 8 (Q&A, response to Steven Chubak); clock time not available"
+  },
+  {
+   "quote": "we still feel that this second quarter still reflects a bunch of pull forward, and therefore we are reasonably cautious about the second half of the year.",
+   "context": "...yes, we made pull-forward comments in the first quarter, but [QUOTE] Importantly, a lot of the activity is refinancing activity as opposed to for example, acquisition finance.",
+   "speaker": "Jeremy Barnum (CFO)",
+   "timestamp": "Turn 20 (Q&A, response to Ken Usdin); clock time not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from touting a turning IB/IPO narrative and strong capital generation in Q1 to stressing that IB strength is partly refinancing pull-forward, that 'over-earning' and normalization persist, and that deploying the excess CET1 (15.3%) is a 'when, not if' question deferred until Basel III endgame clarity."
+}

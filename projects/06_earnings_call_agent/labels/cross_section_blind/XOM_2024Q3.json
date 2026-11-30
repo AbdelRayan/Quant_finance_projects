@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 33,
+  "cautious": 12
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we anticipate today that that venture will basically be delayed by about six months",
+   "context": "the venture is managing the project, and we're contributing as best we can... We anticipate today that that venture will basically be delayed by about six months. So, we expect to see first LNG out of that train back-end of [YEAR], to potentially slipping over into the New Year",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "not available (turn 11, response to [ANALYST 3] on LNG startups)"
+  },
+  {
+   "quote": "even as the market remains challenged and that challenge will exist for some time",
+   "context": "feel really good about where we've ended up with the project. So, my expectation is, it will be a valuable part of the portfolio even as the market remains challenged and that challenge will exist for some time. We continue to see good demand growth",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "not available (turn 37, response to [ANALYST 8] on China 1 and Asia chemicals)"
+  },
+  {
+   "quote": "While we still have some hurdles to clear, we're encouraged by the growing market recognition",
+   "context": "Mitsubishi signed an agreement for the potential offtake... While we still have some hurdles to clear, we're encouraged by the growing market recognition of the significant value and advantages of this first in the world low carbon project. Of course, the highest hurdle as we've said is the translation of the IRAs technology agnostic legislation into enabling regulations",
+   "speaker": "[EXECUTIVE 2] (Management)",
+   "timestamp": "not available (turn 1, prepared remarks)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Framing moved from announcing the acquisition close and calling integration 'early days' to asserting synergies are larger and arriving faster than planned (now with a $2 billion average figure cited), while management defended earnings through diversification, structural cost savings and long-dated new-business optionality as liquids prices and refining margins fell and chemicals stayed at bottom-of-cycle, with capex guidance shifting to a cash capex basis."
+}

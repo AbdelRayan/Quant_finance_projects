@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive_pct": 55,
+  "neutral_pct": 32,
+  "cautious_pct": 13
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "our reserve amortization mechanism has been utilized faster than expected.",
+   "context_before": "these efforts have helped us to meet customer growth and deliver for our Florida customers,",
+   "context_after": "FPL fully expects to seek recovery of these increased expenditures in its rate case filing",
+   "speaker": "John Ketchum (CEO), prepared remarks",
+   "timestamp": "Call dated 2024-07-24 09:00:00; turn 2 (no turn-level timestamp available)"
+  },
+  {
+   "quote": "At the same time, the partnership's 6% distribution growth target remains for now.",
+   "context_before": "a competitive cost of capital and to address the remaining convertible equity portfolio financing buyouts.",
+   "context_after": "NextEra Energy Partners does not need an acquisition related financing in 2024 to meet its",
+   "speaker": "Brian Bolster (CFO), prepared remarks",
+   "timestamp": "Call dated 2024-07-24 09:00:00; turn 3 (no turn-level timestamp available)"
+  },
+  {
+   "quote": "It is a little bit challenging to see how much of that is potentially multiple requests for ultimately the same data center",
+   "context_before": "of interest, from various data center customers, whether the data center operators or the hyperscalers.",
+   "context_after": "but there is no escaping the fact that these are very large numbers and things",
+   "speaker": "Rebecca Kujawa (CEO, NextEra Energy Resources), Q&A response to David Arcaro",
+   "timestamp": "Call dated 2024-07-24 09:00:00; turn 36 (no turn-level timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "FPL's reserve amortization went from a routine, well-managed mechanism in Q1 (about $651M balance) to a disclosed constraint, being used faster than expected, with the balance down to $586M, regulatory ROE guided down to 11.4% for 2024 and 2025 (about $0.06 EPS per year versus 11.8% trailing), and recovery deferred to the 2025 rate case."
+}

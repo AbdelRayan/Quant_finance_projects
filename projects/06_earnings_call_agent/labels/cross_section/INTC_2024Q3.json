@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 4.5,
+ "tone_breakdown": {
+  "positive": 35,
+  "neutral": 40,
+  "cautious": 25
+ },
+ "hedge_word_count": 6,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "there's quite a bit of uncertainty, I think, in the marketplace",
+   "context": "up if necessary or we have the opportunity to do that as well. And overall, there's quite a bit of uncertainty, I think, in the marketplace, so our strategy positions us well to deal with those overall uncertainties that we don't",
+   "speaker": "Patrick Gelsinger (CEO)",
+   "timestamp": "2024-10-31 17:00:00 call, turn 27 (Q&A, on Q1 seasonality)"
+  },
+  {
+   "quote": "gross margin expansion could be muted, particularly in the second half",
+   "context": "grows in calendar year 2025 and we ramp Intel 18A to support Panther Lake, gross margin expansion could be muted, particularly in the second half. We expect gross margin fall-through to significantly improve in 2026 driven by the vastly improved",
+   "speaker": "David Zinsner (CFO)",
+   "timestamp": "2024-10-31 17:00:00 call, turn 3 (prepared remarks)"
+  },
+  {
+   "quote": "we will not achieve our target of 500 million in revenue for Gaudi in 2024",
+   "context": "transition from Gaudi 2 to Gaudi 3 and software ease of use. As a result, we will not achieve our target of 500 million in revenue for Gaudi in 2024. That said, taking a longer term view, we remain encouraged by the market available to",
+   "speaker": "Patrick Gelsinger (CEO)",
+   "timestamp": "2024-10-31 17:00:00 call, turn 2 (prepared remarks)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Intel moved from announcing the cost-cut plan and Q3 weakness in Q2 to booking about $3B of non-GAAP Intel 7 impairments and $15.6B of excluded charges in Q3, while pairing them with a Q4 outlook above consensus, a Gaudi revenue-target miss, portfolio simplification, a separate foundry subsidiary, and AWS/18A customer wins."
+}
