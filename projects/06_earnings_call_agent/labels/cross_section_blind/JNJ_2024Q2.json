@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 30,
+  "cautious": 20
+ },
+ "hedge_word_count": {
+  "total": 15,
+  "by_term": {
+   "challenging": 6,
+   "headwinds": 3,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 5,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "counting_notes": "Counts include word-stem variants: 'challenges' x6, 'headwind' x3, 'normalize/normalized' x5. Safe-harbor boilerplate ('uncertainties' x2, 'cautioned') is excluded."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Our MedTech business delivered growth that fell below our expectations of growing in the upper range of our markets",
+   "context": "...continue to advance our pipeline with significant clinical and regulatory milestones being attained. [QUOTE], which as you recall correlates to a weighted-average market growth rate of 5% to 7% from...",
+   "speaker": "[EXECUTIVE 2] (CFO), prepared remarks",
+   "timestamp": "not available (turn 2)"
+  },
+  {
+   "quote": "We continue to expect Innovative Medicine sales growth to be lower in the second half of the year compared to the first half",
+   "context": "...a net debt position of $16 billion... [QUOTE], given the anticipated entry of STELARA biosimilars in Europe beginning the last week of [MONTH]. This headwind will be partially offset by continued uptake...",
+   "speaker": "[EXECUTIVE 2] (CFO), prepared remarks",
+   "timestamp": "not available (turn 2)"
+  },
+  {
+   "quote": "So it's a short-term headwind, but long-term, really good for our industry and really good for [COMPANY]",
+   "context": "...aligns with our credo and our commitment to compliance across all of the markets in which we participate in. [QUOTE]. We remain absolutely committed to China. And we will continue, as we always have, to navigate some of the challenges we have on the ground...",
+   "speaker": "[ANALYST 4] (MedTech leader), Q&A on China",
+   "timestamp": "not available (turn 31)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a 'solid start, position of strength' framing with confident high-single-digit MedTech and Vision expectations to openly admitting MedTech fell below expectations (full-year growth now about 6%, dependent on a second-half acceleration), citing Vision destocking and China VBP/anti-corruption pressure, and headline EPS guidance cut by $0.68 of acquisition dilution even as organic EPS was raised $0.05."
+}

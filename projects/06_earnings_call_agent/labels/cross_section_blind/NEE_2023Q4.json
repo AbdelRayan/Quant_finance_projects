@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 35,
+  "cautious_pct": 15
+ },
+ "hedge_word_count": 3,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "These were unprecedented events for our sector and clear headwinds for renewables, but disruption often presents opportunity.",
+   "context": "...delivering compound annual adjusted EPS growth of roughly 11.5% since [YEAR]. These were unprecedented events for our sector and clear headwinds for renewables, but disruption often presents opportunity. At [COMPANY], we relied on our 25 years of renewables experience...",
+   "speaker": "[EXECUTIVE 2] (Chairman, President and CEO)",
+   "timestamp": "not available (turn 2, prepared remarks)"
+  },
+  {
+   "quote": "There's really not a timeframe in terms of the update now, but we are looking at all options and with the goal of really maximizing unit holder value.",
+   "context": "...alternatives for addressing the convertible equity portfolio financing that are coming due in [YEAR] and beyond. There's really not a timeframe in terms of the update now, but we are looking at all options and with the goal of really maximizing unit holder value.",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "not available (turn 6, Q&A)"
+  },
+  {
+   "quote": "one part is really related to higher interconnection costs for a particular project where we need to go back and do a little bit more work, very likely these project megawatts will come back into the backlog.",
+   "context": "...in terms of the removal that we had, it's really project specific items and one part is really related to higher interconnection costs for a particular project where we need to go back and do a little bit more work, very likely these project megawatts will come back into the backlog. They're good projects, but in near term we're removing them...",
+   "speaker": "[ANALYST 3] (President and CEO, Energy Resources)",
+   "timestamp": "not available (turn 32, Q&A)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from defending against rising rates and the NEP distribution cut and Texas pipeline sale process to saying the disruption has been navigated and falling rates, lower panel and battery prices and a completed pipeline sale are tailwinds, while wind origination softness and backlog removals are now described as normal development noise and NEP's financing path beyond the near-term buyouts is left open."
+}

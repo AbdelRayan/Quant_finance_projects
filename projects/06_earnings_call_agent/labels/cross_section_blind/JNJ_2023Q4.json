@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 38,
+  "cautious_pct": 12
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "some lingering inflation impact in MedTech inventory that will flow through [YEAR]'s P&L",
+   "context_before": "by anticipated STELARA biosimilar entrants in Europe in the second half of this year and",
+   "context_after": "This margin improvement encompasses dilution of additional investment associated with our planned acquisition of [PRODUCT],",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 4 (no clock timestamp available)"
+  },
+  {
+   "quote": "this 50 basis point improvement simply gets us back to what your models expected",
+   "context_before": "of [PRODUCT], which will be treated as a business combination. Now we do acknowledge that",
+   "context_after": "given the elevated [QUARTER] [YEAR] R&D investment for new pipeline assets. Regarding other income and expense, we anticipate",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 4 (no clock timestamp available)"
+  },
+  {
+   "quote": "slightly stronger in the first half of the year compared to the second half",
+   "context_before": "considerations on quarterly phasing for your models. We expect Innovative Medicine sales growth to be",
+   "context_after": "given the anticipated entry of STELARA biosimilars in Europe towards the middle of the year. This headwind will",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 4 (no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The prior quarter's beat-and-raise framing (full-year operational sales growth of 8.5-9.0%, a 'voracious' M&A appetite, and 'minimal' separation dis-synergies) gave way to a confirmed but visibly decelerating outlook of 5-6% operational sales growth, with management openly flagging second-half STELARA biosimilar erosion in Europe, MedTech inventory-inflation and Laminar-related margin drag, and a 50bp margin gain that only gets back to Street models."
+}

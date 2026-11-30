@@ -1,0 +1,47 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive_pct": 55,
+  "neutral_pct": 35,
+  "cautious_pct": 10
+ },
+ "hedge_word_count": {
+  "total": 8,
+  "challenging": 2,
+  "headwinds": 5,
+  "softness": 0,
+  "uncertainty": 1,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "note": "Counts include singular/plural variants and analyst turns. 'Uncertainty' is counted from 'uncertainties' in the safe-harbor boilerplate."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we will have a challenging compare from a year ago",
+   "context": "can do from what we've given you here. Keep in mind on the [PRODUCT] that [QUOTE] given the fact that we launched and we had the full quarter impact of the",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "not available (turn 50, answering Analyst 7 on implied product revenue)"
+  },
+  {
+   "quote": "it is one of those things that is outside of our control",
+   "context": "said, the foreign exchange continues to be -- this is incremental on a year-over-year basis. And [QUOTE]. We try to hedge our exposures. But it is what it is. We know that",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "not available (turn 36, answering Analyst 5 on gross margin)"
+  },
+  {
+   "quote": "the competitive environment there is the most competitive in the world",
+   "context": "Well, certainly, [QUOTE]. I've said that before and that remains to be the case. The macroeconomic factors have",
+   "speaker": "[EXECUTIVE 2] (CEO)",
+   "timestamp": "not available (turn 43, answering Analyst 6 on China)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The story moved from a declining, tough-compare quarter (revenue -4%, hardware down, 'bullish' on Generative AI with no specifics) to a record, growing quarter with AI turned into a concrete product and upgrade-cycle thesis, though management still declined to quantify AI's demand, services or margin impact."
+}

@@ -66,6 +66,69 @@ def to_text(tr: dict) -> str:
     return "\n".join(lines)
 
 
+# ---------- anonymised transcripts (hindsight check) ----------
+BLIND_NOTE = ("This earnings call transcript has been anonymised: the company, people, products, dates and "
+              "years are replaced by placeholders such as [COMPANY], [EXECUTIVE 1], [PRODUCT] and [YEAR]. "
+              "Do not try to identify the company or the date; judge only the language of the call.")
+ANALYST_FIRMS = ["Morgan Stanley", "Goldman Sachs", "Bank of America", "BofA Securities", "BofA", "Merrill Lynch",
+                 "Citigroup", "Citi", "Barclays", "UBS", "Bernstein", "Evercore ISI", "Evercore", "Wolfe Research",
+                 "Wolfe", "Jefferies", "Wells Fargo", "Deutsche Bank", "Credit Suisse", "RBC Capital Markets", "RBC",
+                 "Mizuho", "KeyBanc", "Cowen", "TD Securities", "TD Cowen", "Raymond James", "Piper Sandler", "BMO",
+                 "Guggenheim", "Melius", "Truist", "Oppenheimer", "Baird", "Redburn", "HSBC", "Seaport",
+                 "MoffettNathanson", "Vertical Research", "Rothschild", "Autonomous Research", "Scotiabank",
+                 "Susquehanna", "Needham", "Stifel", "Bernstein Research", "Atlantic Equities", "Loop Capital",
+                 "Wolfe Research", "Tigress", "Cleveland Research", "Telsey", "Exane", "Societe Generale", "Macquarie"]
+COMMON_WORDS = {"chase", "always", "dawn", "native", "visible", "spirit", "mobile", "frontier"}
+MONTHS = r"January|February|March|April|May|June|July|August|September|October|November|December|" \
+         r"Jan\.|Feb\.|Mar\.|Apr\.|Jun\.|Jul\.|Aug\.|Sept?\.|Oct\.|Nov\.|Dec\."
+
+
+def anonymise(text: str, speakers: dict[str, str], terms: dict[str, str]) -> str:
+    """Replace people, firms, products, months, quarters and years with placeholders.
+
+    ``speakers``: full name -> label (e.g. "[EXECUTIVE 1]"); first and last names are replaced too
+    (case-sensitive, so the word "mark" survives but the name "Mark" does not).
+    ``terms``: company names, short forms, tickers and give-away products -> placeholder
+    (case-sensitive, whole words, longest first: brand names are capitalised, and a case-blind
+    match would also hit ordinary words like "always" or "chase").
+    """
+    # Company names also in other cases ("NIKE's"), except ones that are ordinary words ("chase").
+    rules = [(re.escape(k), v, re.I if v == "[COMPANY]" and k.lower() not in COMMON_WORDS else 0)
+             for k, v in terms.items()]
+    rules += [(re.escape(f), "[FIRM]", 0) for f in ANALYST_FIRMS]
+    for name, lab in speakers.items():
+        rules.append((re.escape(name), lab, 0))
+        for part in re.split(r"[\s.]+", name):
+            if len(part) > 2 and part[0].isupper():
+                rules.append((re.escape(part), lab, 0))
+    rules.sort(key=lambda r: -len(r[0]))
+    for pat, rep, flags in rules:
+        text = re.sub(rf"(?<!\w){pat}(?:'s)?(?!\w)", rep, text, flags=flags)
+    text = re.sub(r"(?<![\w@])(?:[\w-]+\.)+(?:com|net|org)(?:/[^\s,;)]*)?", "[WEBSITE]", text, flags=re.I)
+    text = re.sub(r"\b(?:19|20)\d{2}\b", "[YEAR]", text)
+    text = re.sub(r"(?<![\w$])'\d{2}\b", "[YEAR]", text)                     # fiscal '25
+    text = re.sub(rf"\b(?:{MONTHS})(?:\s+\d{{1,2}}(?:st|nd|rd|th)?)?", "[MONTH]", text)
+    text = re.sub(r"\b(?:first|second|third|fourth|1st|2nd|3rd|4th)[- ]quarter\b", "[QUARTER] quarter", text, flags=re.I)
+    text = re.sub(r"\b(?:Q[1-4]|F?Y?Q[1-4]|[1-4]Q|H[12])\b", "[QUARTER]", text)
+    return text
+
+
+def to_blind_text(tr: dict, terms: dict[str, str]) -> str:
+    """``to_text`` with every speaker, the header and the body anonymised."""
+    labels, n = {}, {"Management": 0, "Analyst": 0}
+    for seg in tr["segments"]:
+        sp, role = seg["speaker"], seg["role"]
+        if sp not in labels and role in n:
+            n[role] += 1
+            labels[sp] = f"[{'EXECUTIVE' if role == 'Management' else 'ANALYST'} {n[role]}]"
+    lines = ["[COMPANY] - [QUARTER] [YEAR] earnings call", ""]
+    for seg in tr["segments"]:
+        body = " ".join(t for _, t in seg["s"])
+        who = labels.get(seg["speaker"], seg["speaker"])
+        lines.append(f"[{seg['t']}] {who} ({seg['role']}): {body}")
+    return BLIND_NOTE + "\n\n" + anonymise("\n".join(lines), labels, terms)
+
+
 # ---------- real transcripts ----------
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 SAFE_HARBOR_HINT = re.compile(r"forward[- ]looking statements", re.I)

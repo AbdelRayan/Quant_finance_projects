@@ -1,0 +1,46 @@
+{
+ "overall_sentiment_score": 4.0,
+ "tone_breakdown": {
+  "positive_pct": 35,
+  "neutral_pct": 30,
+  "cautious_pct": 35
+ },
+ "hedge_word_count": {
+  "challenging": 4,
+  "headwinds": 7,
+  "softness": 1,
+  "uncertainty": 2,
+  "cautious": 1,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 15
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Although the next few quarters will be challenging, we are confident that we are repositioning [COMPANY] to be more competitive",
+   "context": "That said, this quarter we have been navigating several headwinds, which we now expect to have a more pronounced impact on fiscal [YEAR]. Although the next few quarters will be challenging, we are confident that we are repositioning [COMPANY] to be more competitive, with a more balanced portfolio",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "not available (turn 3, prepared remarks)"
+  },
+  {
+   "quote": "we were surprised at what we saw on these larger franchises as we are navigating through the [QUARTER] quarter and that is what's caused us to revise our guidance",
+   "context": "Sure, Bob. Well, as it relates to the visibility with the shifts, I mean, we were surprised at what we saw on these larger franchises as we are navigating through the [QUARTER] quarter and that is what's caused us to revise our guidance. I would say in general, we've driven incredible growth in our digital business",
+   "speaker": "[EXECUTIVE 2] (CEO)",
+   "timestamp": "not available (turn 14, Q&A)"
+  },
+  {
+   "quote": "Excluding this timing benefit, we fell short of our plan, with traffic softness persisting across all marketplace channels.",
+   "context": "In greater China, [QUARTER] revenue grew 7%, including several points of contribution from Tmall's earlier start to the 6/18 shopping holiday. Excluding this timing benefit, we fell short of our plan, with traffic softness persisting across all marketplace channels. [COMPANY] Direct declined 2% with [COMPANY] stores down 6%",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "not available (turn 3, prepared remarks)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from reaffirming FY revenue growth with only a modest first-half decline (down low single digits) and an inflection in the second half, to cutting guidance to full-year revenue down mid-single digits, first half down high single digits and next quarter down about 10%, because digital and classic-franchise supply cuts are more aggressive and China and FX are weaker, with the CEO conceding the company was surprised by the franchise weakness."
+}

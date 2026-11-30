@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 5.8,
+ "tone_breakdown": {
+  "positive_pct": 30,
+  "neutral_pct": 45,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "total": 21,
+  "breakdown": {
+   "challenging": 0,
+   "headwinds": 7,
+   "softness": 0,
+   "uncertainty": 2,
+   "cautious": 3,
+   "normalization": 9,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "note": "Counts include variants: 'headwind' singular (1) and 'cautiously' (1). Strict exact-match total would be 19."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "We remain cautiously optimistic about the pipeline, although many of the same headwinds are still in effect.",
+   "context": "we're pleased with both the year-on-year and sequential improvement in the quarter. [QUOTE] It's also worth noting that pull-forward refinancing activity was a meaningful contributor to the strong performance",
+   "speaker": "[EXECUTIVE 1] (CFO), prepared remarks",
+   "timestamp": "turn 1 (no timestamp available)"
+  },
+  {
+   "quote": "it is definitely too early to be sort of calling the end of the over earning narrative or the normalization narrative.",
+   "context": "So in terms of normalizing higher, I guess it depends on relative to what. But I think [QUOTE] Clearly, the main difference in our current guidance relative to what we had earlier in the year",
+   "speaker": "[EXECUTIVE 1] (CFO), Q&A response to [ANALYST 1]",
+   "timestamp": "turn 8 (no timestamp available)"
+  },
+  {
+   "quote": "we still feel that this [QUARTER] quarter still reflects a bunch of pull forward, and therefore we are reasonably cautious about the second half of the year.",
+   "context": "there are some important caveats. So on the DCM side, yes, we made pull-forward comments in the [QUARTER] quarter, but [QUOTE] Importantly, a lot of the activity is refinancing activity as opposed to for example, acquisition finance.",
+   "speaker": "[EXECUTIVE 1] (CFO), Q&A response to [ANALYST 3]",
+   "timestamp": "turn 20 (no timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management's framing moved from the prior quarter's upbeat read on IPO and investment banking momentum and a visible, quantified buyback pace to a more guarded stance this quarter, with caution on pull-forward and refinancing-heavy IB activity, no guidance on buybacks (capital deployment is 'when, not if'), and repeated emphasis that deposit headwinds and NII normalization mean the over-earning narrative is not over."
+}

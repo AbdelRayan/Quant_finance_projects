@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.4,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 33,
+  "cautious": 12
+ },
+ "hedge_word_count": 5,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Right now, our estimate is we are going to see about a six month slippage.",
+   "context": "...bringing that project in as quickly as they can and as close to the original schedule as they can. [QUOTE] So we had anticipated kind of first LNG in the middle of next year. We now are looking at probably the back end of [YEAR] for first LNG.",
+   "speaker": "[EXECUTIVE 2] (Management, CEO)",
+   "timestamp": "turn 43 (no clock timestamp available)"
+  },
+  {
+   "quote": "The challenge in that business with the margins has been frankly, from the supply side of the equation.",
+   "context": "...growing at 1% to 2% above GDP. Certainly, that's what we are seeing in the first half of this year. [QUOTE] We've got a lot of capacity coming on and a queue of capacity yet to come on.",
+   "speaker": "[EXECUTIVE 2] (Management, CEO)",
+   "timestamp": "turn 51 (no clock timestamp available)"
+  },
+  {
+   "quote": "Europe, I think is probably the most challenged area of the globe.",
+   "context": "...we are seeing kind of reasonable economic conditions and growth in the US as well. [QUOTE] And frankly, with some of the policies we see Europe implementing, my expectation is becoming more challenging, quite frankly and unfortunately...",
+   "speaker": "[EXECUTIVE 2] (Management, CEO)",
+   "timestamp": "turn 51 (no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from a pure earnings-power and structural-cost-savings story (the $12 billion earnings growth and $15 billion cost-savings targets) to an acquisition-integration and new-growth-business story (Proxxima, carbon materials, low-carbon ventures), with management now openly acknowledging softer markets, margin normalization, chemical oversupply, a roughly six-month LNG project slippage, and legacy capex at the top of its range."
+}

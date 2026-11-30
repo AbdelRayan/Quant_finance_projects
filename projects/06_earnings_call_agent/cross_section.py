@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -39,6 +40,46 @@ SOURCE = os.environ.get("TRANSCRIPTS_PARQUET",
 CACHE = HERE / "data_cross_section_transcripts.parquet"     # gitignored (data_*.parquet)
 OUT, FIGS = HERE / "outputs" / "cross_section", HERE / "figures" / "cross_section"
 LABELS = HERE / "labels" / "cross_section"   # Claude's answer per call (cached)
+LABELS_BLIND = HERE / "labels" / "cross_section_blind"   # same, on anonymised transcripts (--blind)
+C, P, X = "[COMPANY]", "[PRODUCT]", "[EVENT]"
+# Company names, short forms, tickers, other group companies and give-away products / events (best effort).
+BLIND_TERMS = {
+    "AAPL": {**dict.fromkeys(["Apple Inc.", "Apple", "AAPL"], C),
+             **dict.fromkeys(["iPhone", "iPad", "MacBook", "Mac", "AirPods", "Apple Watch", "Vision Pro", "App Store",
+                              "iCloud", "Siri", "iOS", "macOS", "Apple Pay", "Apple TV", "Apple Music", "Apple Intelligence"], P),
+             **dict.fromkeys(["Worldwide Developers Conference", "WWDC"], X)},
+    "BA": {**dict.fromkeys(["The Boeing Company", "Boeing", "BA"], C),
+           **dict.fromkeys(["737 MAX", "737-9", "737-7", "737-10", "737", "787", "777X", "777", "767", "MAX", "Starliner",
+                            "KC-46", "T-7", "MQ-25", "Spirit AeroSystems", "BCA", "BDS", "BGS"], P),
+           **dict.fromkeys(["Alaska Airlines", "Alaska", "door plug", "1282"], X)},
+    "INTC": {**dict.fromkeys(["Intel Corporation", "Intel", "INTC"], C),
+             **dict.fromkeys(["Gaudi 3", "Gaudi", "Xeon", "Core Ultra", "Meteor Lake", "Lunar Lake", "Arrow Lake",
+                              "Panther Lake", "Clearwater Forest", "Sierra Forest", "Granite Rapids", "Falcon Shores",
+                              "18A", "20A", "Intel 3", "Intel 4", "Mobileye", "Altera", "IFS"], P)},
+    "JNJ": {**dict.fromkeys(["Johnson & Johnson", "Johnson and Johnson", "J&J", "JNJ"], C),
+            **dict.fromkeys(["Stelara", "Darzalex", "Carvykti", "Tremfya", "Rybrevant", "Lazcluze", "Spravato",
+                             "Erleada", "Xarelto", "Imbruvica", "Shockwave", "Abiomed", "Impella", "Kenvue",
+                             "Ambrx", "Proteologix", "Intra-Cellular", "Caplyta", "talc"], P)},
+    "JPM": {**dict.fromkeys(["JPMorgan Chase", "JPMorgan", "J.P. Morgan", "Chase", "JPM"], C),
+            **dict.fromkeys(["First Republic", "Visa B", "Visa"], X)},
+    "NEE": {**dict.fromkeys(["NextEra Energy Resources", "NextEra Energy Partners", "NextEra Energy", "NextEra",
+                             "Florida Power & Light", "Florida Power and Light", "FPL", "Gulf Power", "NEER", "NEP",
+                             "NEE"], C),
+            **dict.fromkeys(["Florida"], "[REGION]")},
+    "NKE": {**dict.fromkeys(["NIKE, Inc.", "Nike", "NKE"], C),
+            **dict.fromkeys(["Jordan Brand", "Jordan", "Converse", "Air Force 1", "Air Max", "Pegasus", "Dunk", "Swoosh",
+                             "Vomero", "Pegasus Premium", "Nike Direct", "SNKRS"], P)},
+    "PG": {**dict.fromkeys(["The Procter & Gamble Company", "Procter & Gamble", "Procter and Gamble", "P&G", "PG"], C),
+           **dict.fromkeys(["Tide", "Pampers", "Gillette", "Olay", "Charmin", "Bounty", "SK-II", "Pantene",
+                            "Head & Shoulders", "Crest", "Oral-B", "Febreze", "Downy", "Ariel", "Vicks", "Luvs",
+                            "Swiffer"], P)},
+    "VZ": {**dict.fromkeys(["Verizon Communications", "Verizon Business", "Verizon Consumer", "Verizon", "VZ"], C),
+           **dict.fromkeys(["Fios", "myPlan", "myHome", "Total Wireless", "Tracfone", "Frontier"], P)},
+    "XOM": {**dict.fromkeys(["Exxon Mobil Corporation", "ExxonMobil", "Exxon Mobil", "Exxon", "Mobil", "XOM",
+                             "Imperial Oil", "Esso"], C),
+            **dict.fromkeys(["Pioneer Natural Resources", "Pioneer", "Denbury", "Golden Pass", "Baytown"], X),
+            **dict.fromkeys(["Guyana", "Stabroek", "Yellowtail", "Payara"], "[REGION]")},
+}
 SIGNALS = ["hedge_rate", "hedge_rate_qa", "hedge_change", "qa_share"]
 TARGETS = ["ret_1d", "car_5d", "drawdown_5d"]
 
@@ -90,7 +131,7 @@ def features(df: pd.DataFrame) -> pd.DataFrame:
     return f
 
 
-def main(use_llm: bool):
+def main(use_llm: bool, blind: bool = False):
     OUT.mkdir(parents=True, exist_ok=True)
     f = features(load_transcripts())
     calls = f[f["call_time"].dt.year == YEAR].copy()
@@ -102,6 +143,8 @@ def main(use_llm: bool):
             calls.loc[i, k] = v
     if use_llm:
         calls = add_llm_fields(calls)
+    if blind:
+        calls = compare_blind(calls)
     calls.to_csv(OUT / "calls.csv", index=False)
     print(f"{len(calls)} calls in {YEAR}, {int(calls['usable'].sum())} pass the quality gate")
     use = calls[calls["usable"]]
@@ -148,10 +191,10 @@ def figure_llm(use: pd.DataFrame):
     fig.savefig(FIGS / "02_claude_sentiment_vs_drawdown.png", dpi=150)
 
 
-def robustness(use: pd.DataFrame):
+def robustness(use: pd.DataFrame, pre: str = "llm") -> pd.DataFrame:
     """Is the LLM result more than a few companies? Clusters, within-company, leave one out."""
     rows = []
-    for x in ["llm_sentiment", "llm_defensiveness"]:
+    for x in [f"{pre}_sentiment", f"{pre}_defensiveness"]:
         for y in TARGETS:
             cl = es.ols(use[y], use[[x]], groups=use["ticker"], n_perm=1)
             dm = lambda c: use[c] - use.groupby("ticker")[c].transform("mean")   # within-company
@@ -165,37 +208,144 @@ def robustness(use: pd.DataFrame):
                          "loo_r2_max": round(max(r["r2"] for r in loo), 3),
                          "loo_same_sign": sum(np.sign(r["coef"][x]) == np.sign(cl["coef"][x]) for r in loo)})
     rob = pd.DataFrame(rows)
-    rob.to_csv(OUT / "robustness_llm.csv", index=False)
-    g = use.groupby("llm_guidance")[TARGETS].agg(["mean", "count"]).round(3)
-    g.to_csv(OUT / "by_guidance.csv")
+    sfx = "" if pre == "llm" else f"_{pre}"
+    rob.to_csv(OUT / f"robustness_llm{sfx}.csv", index=False)
+    g = use.groupby(f"{pre}_guidance")[TARGETS].agg(["mean", "count"]).round(3)
+    g.to_csv(OUT / f"by_guidance{sfx}.csv")
     print(rob.to_string(index=False))
     print(g.to_string())
+    return rob
 
 
-def add_llm_fields(calls: pd.DataFrame) -> pd.DataFrame:
-    """Claude's judgement fields per call (ANALYST_PROMPT), validated against the schema."""
+def compare_blind(calls: pd.DataFrame) -> pd.DataFrame:
+    """Score the anonymised calls and compare them with the named run (hindsight check)."""
+    leaks = leak_check()
+    calls = add_llm_fields(calls, blind=True)
+    calls.to_csv(OUT / "calls.csv", index=False)
+    use = calls[calls["usable"]]
+    rows = []
+    for field in ["sentiment", "defensiveness"]:
+        for y in TARGETS:
+            for pre, name in [("llm", "named"), ("blind", "blinded")]:
+                r = es.ols(use[y], use[[f"{pre}_{field}"]])
+                rc = es.ols(use[y], use[[f"{pre}_{field}"]], groups=use["ticker"], n_perm=1)
+                rows.append({"field": field, "target": y, "run": name, "slope": r["coef"][f"{pre}_{field}"],
+                             "r2": round(r["r2"], 3), "p_robust": r["p"][f"{pre}_{field}"],
+                             "p_cluster": rc["p"][f"{pre}_{field}"], "perm_p_r2": r["perm_p_r2"]})
+    cmp_ = pd.DataFrame(rows)
+    cmp_.to_csv(OUT / "named_vs_blind.csv", index=False)
+    agree = {f: round(float(use[f"llm_{f}"].corr(use[f"blind_{f}"])), 3) for f in ["sentiment", "defensiveness"]}
+    agree["guidance_same"] = int((use["llm_guidance"] == use["blind_guidance"]).sum())
+    agree["n"] = len(use)
+    agree["mean_abs_sentiment_diff"] = round(float((use["llm_sentiment"] - use["blind_sentiment"]).abs().mean()), 2)
+    agree["leaks"] = {"calls_with_company_name_left": int((leaks["company_left"] != "").sum()),
+                      "calls_with_person_names_left": int((leaks["names_left"] != "").sum()),
+                      "calls_with_years_left": int((leaks["years_left"] > 0).sum())}
+    (OUT / "named_vs_blind_agreement.json").write_text(json.dumps(agree, indent=1))
+    print(cmp_.to_string(index=False))
+    print(agree)
+    robustness(use, "blind")
+    figure_named_vs_blind(use, cmp_)
+    return calls
+
+
+def figure_named_vs_blind(use: pd.DataFrame, cmp_: pd.DataFrame):
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+    a = axes[0]
+    a.scatter(use["llm_sentiment"], use["blind_sentiment"], s=40, color="#7a5bd6", edgecolor="white", lw=.8)
+    for _, c in use.iterrows():
+        a.annotate(c["ticker"], (c["llm_sentiment"], c["blind_sentiment"]), fontsize=6.5, color="#6b6b6b",
+                   xytext=(3, 2), textcoords="offset points")
+    lo, hi = 2, 8
+    a.plot([lo, hi], [lo, hi], color="#bbbbbb", lw=1, ls="--")
+    a.set_xlim(lo, hi), a.set_ylim(lo, hi)
+    a.set_xlabel("Sentiment, named transcript"), a.set_ylabel("Sentiment, anonymised transcript")
+    a.set_title(f"Same calls, two readings (correlation {use['llm_sentiment'].corr(use['blind_sentiment']):.2f})",
+                loc="left", fontsize=10)
+    for a, pre, lab, col in [(axes[1], "llm", "named", "#2a78d6"), (axes[2], "blind", "anonymised", "#7a5bd6")]:
+        x = f"{pre}_sentiment"
+        r = cmp_[(cmp_.field == "sentiment") & (cmp_.target == "drawdown_5d") & (cmp_.run == ("named" if pre == "llm" else "blinded"))].iloc[0]
+        a.scatter(use[x], 100 * use["drawdown_5d"], s=40, color=col, edgecolor="white", lw=.8)
+        b = es.ols(use["drawdown_5d"], use[[x]], n_perm=1)["coef"]
+        xs = pd.Series(sorted(use[x]))
+        a.plot(xs, 100 * (b["const"] + b[x] * xs), color="#e34d4d", lw=1.6)
+        a.set_xlabel(f"Claude sentiment, {lab} transcript (0-10)")
+        a.set_ylabel("Worst point in 5 days vs SPY (%)")
+        a.set_title(f"{lab}: R² {r['r2']:.2f}, permutation p {r['perm_p_r2']:.3f}", loc="left", fontsize=10)
+    for a in axes:
+        a.spines[["top", "right"]].set_visible(False)
+    fig.suptitle("Does Claude need to know the company? Named vs anonymised transcripts, 36 calls in 2024",
+                 x=0.01, ha="left", fontweight="bold")
+    fig.text(0.01, 0.015, "How to read: left, dots on the dashed line = the same score with and without names.\n"
+             "Middle and right: the same test (sentiment vs the 5-day drawdown) on each reading; if the right panel "
+             "keeps the slope, the result does not depend on knowing who the company is.",
+             fontsize=8.5, color="#555555")
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(FIGS / "03_named_vs_blind.png", dpi=150)
+
+
+def call_text(rec: dict, blind: bool) -> str:
+    tr = nlp.from_structured(rec)
+    return nlp.to_blind_text(tr, BLIND_TERMS[rec["symbol"]]) if blind else nlp.to_text(tr)
+
+
+def add_llm_fields(calls: pd.DataFrame, blind: bool = False) -> pd.DataFrame:
+    """Claude's judgement fields per call (ANALYST_PROMPT), validated against the schema.
+
+    ``blind``: send anonymised transcripts (``nlp.to_blind_text``) and keep the answers apart."""
+    labels = LABELS_BLIND if blind else LABELS
     df = load_transcripts()
     df["structured_content"] = df["structured_content"].apply(list)
     by_key = {(r["symbol"], pd.Timestamp(r["date"])): r for r in df.to_dict("records")}
     keys = sorted(by_key)
-    LABELS.mkdir(parents=True, exist_ok=True)
+    labels.mkdir(parents=True, exist_ok=True)
     for i, row in calls[calls["usable"]].iterrows():
-        f = LABELS / f"{row['ticker']}_{row['fiscal']}.json"
+        f = labels / f"{row['ticker']}_{row['fiscal']}.json"
         if f.exists():   # one paid call per transcript: answers are kept and reused
             out = json.loads(f.read_text())
         else:
             rec = by_key[(row["ticker"], row["call_time"])]
             prev = [k for k in keys if k[0] == row["ticker"] and k[1] < row["call_time"]]
-            prior_text = nlp.to_text(nlp.from_structured(by_key[prev[-1]])) if prev else ""
-            out = nlp.call_llm(nlp.to_text(nlp.from_structured(rec)), prior_text)
+            prior_text = call_text(by_key[prev[-1]], blind) if prev else ""
+            out = nlp.call_llm(call_text(rec, blind), prior_text)
             f.write_text(json.dumps(out, indent=1))
             print(f"{row['ticker']} {row['fiscal']}: sentiment {out.get('overall_sentiment_score')}")
         problems = nlp.validate_output(out)
-        calls.loc[i, "llm_sentiment"] = out.get("overall_sentiment_score")
-        calls.loc[i, "llm_defensiveness"] = out.get("q_and_a_defensiveness_score")
-        calls.loc[i, "llm_guidance"] = out.get("guidance_direction")
-        calls.loc[i, "llm_problems"] = "; ".join(problems)
+        pre = "blind" if blind else "llm"
+        calls.loc[i, f"{pre}_sentiment"] = out.get("overall_sentiment_score")
+        calls.loc[i, f"{pre}_defensiveness"] = out.get("q_and_a_defensiveness_score")
+        calls.loc[i, f"{pre}_guidance"] = out.get("guidance_direction")
+        calls.loc[i, f"{pre}_problems"] = "; ".join(problems)
     return calls
+
+
+def leak_check(sample: int = 3) -> pd.DataFrame:
+    """Count what survives anonymisation in each blinded call: company names and tickers, speaker
+    names, analyst firms and 4-digit years. Writes 3 excerpts to look at by eye."""
+    df = load_transcripts()
+    df["structured_content"] = df["structured_content"].apply(list)
+    rows, excerpts = [], []
+    for rec in df.to_dict("records"):
+        if pd.Timestamp(rec["date"]).year != YEAR:
+            continue
+        text = call_text(rec, blind=True)
+        names = {p for t in rec["structured_content"] for p in re.split(r"[\s.]+", t.get("speaker") or "")
+                 if len(p) > 2 and p[0].isupper() and p != "Operator"}
+        comp = [k for k, v in BLIND_TERMS[rec["symbol"]].items() if v == C]
+        hit = lambda words, flags=0: sorted({w for w in words if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", text, flags)})
+        rows.append({"ticker": rec["symbol"], "date": str(rec["date"])[:10],
+                     "company_left": "; ".join(hit(comp, re.I)), "names_left": "; ".join(hit(names)),
+                     "firms_left": "; ".join(hit(nlp.ANALYST_FIRMS)),
+                     "years_left": len(re.findall(r"\b(?:19|20)\d{2}\b", text))})
+        if len(excerpts) < sample and rec["symbol"] in ("AAPL", "BA", "NKE"):
+            body = text.split("\n", 3)[-1]
+            excerpts.append(f"--- {rec['symbol']} {str(rec['date'])[:10]}\n{body[2000:3500]}")
+    out = pd.DataFrame(rows)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out.to_csv(OUT / "blind_leak_check.csv", index=False)
+    (OUT / "blind_excerpts.txt").write_text("\n\n".join(excerpts))
+    return out
 
 
 def figures(use: pd.DataFrame, res: pd.DataFrame):
@@ -225,4 +375,7 @@ def figures(use: pd.DataFrame, res: pd.DataFrame):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true")
-    main(ap.parse_args().llm)
+    ap.add_argument("--blind", action="store_true",
+                    help="with --llm: also score anonymised transcripts and compare named vs blinded")
+    a = ap.parse_args()
+    main(a.llm or a.blind, a.blind)

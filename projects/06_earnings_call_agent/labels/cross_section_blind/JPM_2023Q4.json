@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 35,
+  "neutral_pct": 45,
+  "cautious_pct": 20
+ },
+ "hedge_word_count": 16,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the extent as well as the timing of capital markets normalization remains uncertain",
+   "context": "We are starting the year with a healthy pipeline and we are encouraged by capital markets activity, but announced M&A remains a headwind, and the extent as well as the timing of capital markets normalization remains uncertain. Payments revenue was $2.3 billion, up 10% year-on-year.",
+   "speaker": "[EXECUTIVE 1] (CFO, prepared remarks)",
+   "timestamp": "turn 1"
+  },
+  {
+   "quote": "it shouldn't be surprising that our outlook has us beginning to march down the path towards normalization of our returns",
+   "context": "ROTCE that is 4% above our through-the-cycle target. As we turn to [YEAR], it shouldn't be surprising that our outlook has us beginning to march down the path towards normalization of our returns. But despite the expected dissipation of the [YEAR] tailwinds and the presence of significant economic and geopolitical uncertainties, we remain optimistic.",
+   "speaker": "[EXECUTIVE 1] (CFO, prepared remarks)",
+   "timestamp": "turn 1"
+  },
+  {
+   "quote": "implies meaningful sequential quarterly declines throughout [YEAR], consistent with what we've been telling you for some time",
+   "context": "we just reported a quarterly NII ex-Markets run rate of $94 billion. Combining that with the full-year guidance of approximately $88 billion implies meaningful sequential quarterly declines throughout [YEAR], consistent with what we've been telling you for some time. And keep in mind that many of the sources of uncertainty remain.",
+   "speaker": "[EXECUTIVE 1] (CFO, prepared remarks)",
+   "timestamp": "turn 1"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a Basel III endgame advocacy and raised-NII framing to explicitly guiding toward earnings normalization, with NII ex-Markets guided to about $88B against a $94B exit run rate, adjusted expense up about $7B to roughly $90B, and returns expected to fall from over-earning levels, while buybacks stay modest and rule-finalization uncertainty is only briefly addressed."
+}

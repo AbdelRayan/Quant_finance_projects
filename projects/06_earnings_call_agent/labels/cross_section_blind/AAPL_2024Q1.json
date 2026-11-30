@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 35,
+  "cautious_pct": 15
+ },
+ "hedge_word_count": {
+  "total": 6,
+  "breakdown": {
+   "challenging": 3,
+   "headwinds": 3,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "basis": "Management speech only; singular 'headwind' counted toward 'headwinds'; analyst usage ('elongating', 'softer', 'headwind') excluded."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "The color we are providing today assumes that the macroeconomic outlook doesn't worsen from what we are projecting today for the current quarter.",
+   "context": "Preceded by 'I'd like to review our outlook, which includes the types of forward-looking information that [EXECUTIVE 1] referred to'; followed by 'And we expect foreign exchange to be a revenue headwind of about 2 percentage points on a year-over-year basis.'",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "Not available (turn 3)"
+  },
+  {
+   "quote": "we are going to fall short of providing the maximum amount that we could supply, because we need to comply with the regulation.",
+   "context": "Preceded by 'we've tried our best to get as close to the past in terms of the things that people love about our ecosystem as we can, but'; followed by 'And so, in terms of predicting the choices that developers and users will make, it's very difficult to do that with precision.'",
+   "speaker": "[EXECUTIVE 2] (CEO), Q&A on EU regulatory changes",
+   "timestamp": "Not available (turn 30)"
+  },
+  {
+   "quote": "we were down mid-single digits on [PRODUCT]. And so, it was the other things that drove the larger contraction year-over-year.",
+   "context": "Preceded by 'If you look at [PRODUCT] in China Mainland... and you look at it in constant currency, so more of an operational view,'; followed by 'On the good news side, we had solid growth on upgraders year-over-year in Mainland China'",
+   "speaker": "[EXECUTIVE 2] (CEO), Q&A on China",
+   "timestamp": "Not available (turn 28)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "China shifted from a constant-currency-growth and share-gain story to an acknowledged mid-single-digit iPhone contraction, with management leaning on upgraders and installed-base metrics, while EU DMA compliance emerged as a new, unquantified Services risk and Services growth was framed as an 'acceleration' on an extra-week-adjusted basis despite slowing from 16% to 11% reported."
+}

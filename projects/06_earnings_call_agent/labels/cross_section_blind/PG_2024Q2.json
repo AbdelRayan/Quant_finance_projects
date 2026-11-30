@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 30,
+  "cautious": 20
+ },
+ "hedge_word_count": 9,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "This guidance implies slower bottom-line growth in the second half.",
+   "context": "...raising our outlook for fiscal [YEAR] core earnings per share from a range of 6% to 9% to a range of 8% to 9% growth versus last fiscal year. This guidance implies slower bottom-line growth in the second half. As we highlighted last quarter, the second half of the fiscal year will see less pricing benefit...",
+   "speaker": "[EXECUTIVE 1] (CFO)",
+   "timestamp": "turn 3 (prepared remarks, guidance section; no clock timestamp available)"
+  },
+  {
+   "quote": "No guarantee of immediate bounce back in any of these, but reason to believe they will improve over time.",
+   "context": "...We'll see what happens with the global cough cold season as a soft start to the season either reverses or eventually annualizes. No guarantee of immediate bounce back in any of these, but reason to believe they will improve over time. In addition to continued aggregate topline progress, a very strong bottom line, mid-teens core earnings per share growth...",
+   "speaker": "[EXECUTIVE 2] (Chairman/President/CEO)",
+   "timestamp": "turn 2 (prepared remarks; no clock timestamp available)"
+  },
+  {
+   "quote": "The market dynamics, we continue to see bumpy, even over the next quarters improving, but there will be volatility there.",
+   "context": "...to help us make the case for [PRODUCT], which we believe will help us improve run rates in the second half. The market dynamics, we continue to see bumpy, even over the next quarters improving, but there will be volatility there. [end of turn]",
+   "speaker": "[EXECUTIVE 1] (CFO)",
+   "timestamp": "turn 43 (Q&A; no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from a broad-based 'very strong start' (7% organic growth, China down 6%, guidance held) to a split story of a healthy core 75% of sales versus a troubled 25% (Greater China down 15% on a Japanese-brand boycott, plus Middle East and Turkey weakness, and Argentina and Nigeria restructuring), with organic growth slowing to 4% and the EPS raise implying a slower second half."
+}

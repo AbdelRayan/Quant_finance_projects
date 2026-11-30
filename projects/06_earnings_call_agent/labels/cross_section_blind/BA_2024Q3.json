@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 2.5,
+ "tone_breakdown": {
+  "positive": 20,
+  "neutral": 35,
+  "cautious": 45
+ },
+ "hedge_word_count": 0,
+ "guidance_direction": "lowered",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we're clearly at a crossroads. The trust in our company has eroded or saddled with too much debt. We've had serious lapses in our performance",
+   "context": "But by the same token, we have great opportunities ahead. Our company backlog is roughly $0.5 trillion. [Quote follows: 'But we're clearly at a crossroads...'] which have disappointed many of our customers.",
+   "speaker": "[EXECUTIVE 2] (CEO), prepared remarks",
+   "timestamp": "turn 2"
+  },
+  {
+   "quote": "we have a plan to comprehensively address the balance sheet in the near term that could include an offering of equity and equity-linked securities",
+   "context": "The actions we've recently taken, including establishing the universal shelf registration, which is now effective, directly support these priorities, and [quote]. We're confident that over time, the business performance and capital structure will return.",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "turn 3"
+  },
+  {
+   "quote": "it's too early for me to answer that. I would just say all the financial forecast, the long-term outlook are under review.",
+   "context": "Asked whether the $10 billion free cash flow target is realistic over the next several years: 'Yes, [quote] And I need some time to assess that. And certainly, we need to see some stability in the business.'",
+   "speaker": "[EXECUTIVE 2] (CEO), Q&A",
+   "timestamp": "turn 14"
+  }
+ ],
+ "forward_looking_specificity": "qualitative_only",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a 'recovery on track' story (stabilizing production, 38/month by year-end, Spirit acquisition funded with stock, debt-financed liquidity) to a new CEO's 'crossroads' framing in which the IAM strike pushes out the ramp, shadow factory shutdowns and 777X delivery, billions in program charges are taken, an equity raise is openly contemplated, and long-term financial targets are put 'under review'."
+}

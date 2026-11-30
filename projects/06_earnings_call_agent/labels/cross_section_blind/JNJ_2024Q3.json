@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive_pct": 48,
+  "neutral_pct": 30,
+  "cautious_pct": 22
+ },
+ "hedge_word_count": 7,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are taking a responsibly conservative approach by assuming no material improvement in that part of the business for the remainder of this year",
+   "context": "Due to dynamics in the Asia Pacific region, specifically in China, [quote] . And as such, we expect MedTech adjusted operational sales growth for the full year to be closer to 5% versus the 6% we referenced last quarter.",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks, turn 4",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "We do believe that this will be a headwind through the remainder of [YEAR] and into [YEAR].",
+   "context": "We have five major categories impacted through tenders in electrophysiology, trauma, spine, endocutters and energy, and more recently, IOLs and sports. [quote] That said, we are absolutely confident that China continues and will continue to be an important part of our portfolio.",
+   "speaker": "[ANALYST 4] (MedTech leader), Q&A, turn 26",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "Unfortunately, we don't see any end in sight to that. And so that certainly has been a headwind.",
+   "context": "in Korea the government initiated or at least a strike was initiated among the healthcare professional community. [quote] We're seeing macroeconomic pressures in Japan. And then, more importantly, to your question, the ongoing impact of volume-based procurement.",
+   "speaker": "[ANALYST 4] (MedTech leader), Q&A, turn 26",
+   "timestamp": "not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "MedTech moved from a framing of temporary, timing-driven softness (Vision stocking, China comps, 'blip') with a promised second-half rebound to a formal guide-down to about 5% growth, with management assuming no China improvement and calling VBP and the anticorruption campaign a headwind through the rest of the year and into next year."
+}

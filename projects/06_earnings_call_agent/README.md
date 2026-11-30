@@ -118,16 +118,60 @@ an R² that high only 0.3% of the time. Lower sentiment and more defensive answe
   sounded worse than usual fell more".
 - **Multiple tests.** 6 Claude tests were run. The drawdown result passes a Bonferroni correction on
   its permutation p (0.003 < 0.05/6), but not on the robust t-test p (0.035).
-- **Hindsight.** Claude's training data covers 2024, so it may know how these stocks moved. A next
-  step is to repeat the run with company names, products and dates removed.
+- **Hindsight.** Claude's training data covers 2024, so it may know how these stocks moved. Tested
+  below with anonymised transcripts.
 - **Small sample.** 36 calls, 10 companies, one year.
+
+### Hindsight check: the same 36 calls, anonymised (`cross_section.py --llm --blind`)
+
+**What is removed** (`earnings_nlp.anonymise`, lists in `cross_section.BLIND_TERMS`):
+- company names, short forms and tickers;
+- every speaker's name, replaced by [EXECUTIVE n] or [ANALYST n];
+- about 50 analyst firms, websites, years, months and quarter labels;
+- give-away products and events (iPhone, 737 MAX, the Alaska Airlines door plug, Pioneer, Stelara ...).
+
+Claude is told the call is anonymised and not to guess the company or the date. The prior call it
+gets for comparison is anonymised the same way. Answers go to `labels/cross_section_blind/`; the
+named answers are kept.
+
+**Leak check** (`outputs/cross_section/blind_leak_check.csv`, excerpts in `blind_excerpts.txt`):
+- No speaker names or 4-digit years remain in any of the 40 calls.
+- One company word remains: a lowercase "chase" in one JPMorgan call.
+- Context cannot be removed. An aircraft maker talking to the FAA, or a chip maker's "client CPU", still
+  shows the industry, and a careful reader could often guess the company. The blind run removes
+  recall by name, not every clue.
+
+| Test | Named R² | Named perm. p | Anonymised R² | Anonymised perm. p | Anonymised p (clustered) |
+|---|---|---|---|---|---|
+| Sentiment vs 5-day drawdown | 0.25 | 0.003 | **0.24** | **0.003** | 0.048 |
+| Sentiment vs 5-day abnormal return | 0.17 | 0.012 | 0.14 | 0.026 | 0.026 |
+| Defensiveness vs 5-day abnormal return | 0.18 | 0.009 | 0.15 | 0.018 | 0.093 |
+| Defensiveness vs 5-day drawdown | 0.18 | 0.009 | 0.11 | 0.048 | 0.145 |
+| Sentiment vs 1-day return | 0.06 | 0.16 | 0.07 | 0.12 | 0.28 |
+
+**How the two readings compare:**
+- **Scores barely change.** Sentiment correlates 0.975 between the named and anonymised readings,
+  with a mean absolute difference of 0.22 points; defensiveness correlates 0.84. Guidance direction is
+  the same on 33 of 36 calls.
+- **Guidance, anonymised.** After the 6 calls labelled "lowered", the average 5-day drawdown was
+  -13.6%, vs -2.5% after "reaffirmed" and -0.4% after "raised".
+- **Robustness, anonymised.** Dropping any one company leaves R² between 0.17 and 0.34, with the same
+  sign each time. Within companies the effect is still weak (R² 0.04, p = 0.27).
+
+**Verdict.** The sentiment result survives anonymisation almost unchanged (R² 0.25 to 0.24,
+permutation p 0.003 in both), so it does not come from Claude recognising the company by name. The
+defensiveness result weakens. The two limits from before still hold: the effect is mostly between
+companies, and 36 calls is a small sample.
+
+Figure: `figures/cross_section/03_named_vs_blind.png`. Left: named vs anonymised score for each call.
+Middle and right: the same regression on each reading.
 
 ## Next steps
 
 1. ~~Transcript source~~ done: `from_structured()` converts rows of the Hugging Face dataset. Extend to many companies.
 2. Run the LLM several times per call; compare its fields with the code-computed ones and report the spread.
 3. Turn quarter-over-quarter changes into a cross-sectional long/short ranking and backtest it.
-4. Repeat the Claude run with company names and dates removed (hindsight check), then widen to more companies and years so within-company effects can be tested.
+4. Widen to more companies and years so the within-company effect can be tested (the anonymised re-run is done).
 
 ```bash
 pip install -e .

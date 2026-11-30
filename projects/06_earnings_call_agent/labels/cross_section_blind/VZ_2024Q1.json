@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 32,
+  "cautious_pct": 18
+ },
+ "hedge_word_count": 3,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "That includes navigating the uncertainty around ACP",
+   "context": "While we are pleased to see the improvements, we still have work to do to address challenges in the prepaid business. That includes navigating the uncertainty around ACP, and we recently announced plans to provide accessible, affordable, and reliable connectivity options.",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks, turn 3",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "Business volume results were challenged early in the quarter as the team implemented pricing increases",
+   "context": "On the business side, we delivered 90,000 postpaid phone net adds. Business volume results were challenged early in the quarter as the team implemented pricing increases in [MONTH]. However, we saw positive net add momentum built throughout the quarter.",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks, turn 3",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "The impact or any impact would be seen on service revenue up to potential 50 basis points of headwind.",
+   "context": "We've said previously that the guidance assumed that the ACP funding stays intact. The impact or any impact would be seen on service revenue up to potential 50 basis points of headwind. And the margin exposure from ACP is actually very small.",
+   "speaker": "[EXECUTIVE 3] (CFO), Q&A, turn 15",
+   "timestamp": "not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from touting a strong holiday-quarter consumer net add rebound (+318k) and flagging pricing-driven churn pressure to a seasonally weak consumer net loss (-158k) framed as a year-over-year improvement with churn better, while adding new caveats around ACP wind-down (up to 50 bps of service revenue headwind), prepaid weakness, elevated SG&A and a reaffirmed rather than raised outlook."
+}

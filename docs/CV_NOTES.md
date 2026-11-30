@@ -17,8 +17,8 @@ more than it helps. See "Before you use the draft bullets" below.
 - **Earnings calls (Project 6).** Built an NLP earnings-sentiment model on the Claude API that
   scores transcripts (sentiment, guidance, Q&A defensiveness) with code-verified quotes. Ran an event
   study on 36 calls across 10 tickers (2024) against post-earnings returns: Claude's sentiment
-  explained 25% of the 5-day drawdown (R² = 0.25, permutation p = 0.003), while hedge-word frequency
-  explained none (R² < 0.01).
+  explained 25% of the 5-day drawdown (R² = 0.25, permutation p = 0.003), unchanged on anonymised
+  transcripts (R² = 0.24), while hedge-word frequency explained none (R² < 0.01).
 - **Rebalancing (Project 7).** Designed a conversational portfolio rebalancing assistant: Claude converts a client's
   plain-English request into validated constraints, and a convex optimiser (cvxpy) builds the trade
   list across sector caps, beta, tax-lot gains and do-not-sell rules. On a 12-stock, $2.4M portfolio
@@ -67,7 +67,8 @@ the same three parts and only numbers from that project's README.
 
 "I tested two ways of reading earnings calls against the stock's 5-day reaction. Counting hedge words
 explained nothing: it measures a company's speaking style (P&G and JPMorgan always hedge). Claude's
-sentiment score explained 25% of the 5-day drawdown on 36 calls. I checked it three ways: it survives
-dropping any one company, but it is mostly a between-company effect. The model's training data also
-covers 2024, so the next step is a blinded run." This shows hypothesis testing, robustness checks and
+sentiment score explained 25% of the 5-day drawdown on 36 calls. Because the model's training data
+covers 2024, I re-ran it with names, products and dates removed: the scores correlate 0.97 and R² stays
+at 0.24, so it isn't hindsight by name. It survives dropping any one company, but it is mostly a
+between-company effect." This shows hypothesis testing, robustness checks and
 honest limits, which interviewers look for.

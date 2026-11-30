@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 5.8,
+ "tone_breakdown": {
+  "positive_pct": 40,
+  "neutral_pct": 35,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": 18,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Is it probable? I don't know. Probably more 50-50 than it was before.",
+   "context": "We did not reiterate the top end of the range, but we reiterated the range. And that means 5% is still possible. Is it probable? I don't know. Probably more 50-50 than it was before. So the range is valid. I wouldn't point today at the top end of the range.",
+   "speaker": "[EXECUTIVE 1] (CFO)",
+   "timestamp": "turn 19 (Q&A, response to [ANALYST 6])"
+  },
+  {
+   "quote": "I would caution, I don't expect this to be a fast recovery. This will take some time.",
+   "context": "retailers are sitting on a little bit of stock, and I think they will be hesitant to order until they see good signs of consumption increases. So I would caution, I don't expect this to be a fast recovery. This will take some time. Outside of China, the business is doing very well.",
+   "speaker": "[EXECUTIVE 1] (CFO)",
+   "timestamp": "turn 37 (Q&A, response to [ANALYST 12])"
+  },
+  {
+   "quote": "Will it be a straight line to recovery? No. It probably takes a few more quarters before we turn back to growth, but we see the trend line improving.",
+   "context": "we feel good about our ability to continue to drive market growth, be market constructive in China, and see the upside as we've articulated before on a longer term. Will it be a straight line to recovery? No. It probably takes a few more quarters before we turn back to growth, but we see the trend line improving.",
+   "speaker": "[EXECUTIVE 1] (CFO)",
+   "timestamp": "turn 4 (Q&A, response to [ANALYST 1])"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management dropped the prior quarter's 'upper end of the range is the likely outcome' language on organic sales (now 'more 50-50' for 5%), stretched the China/[PRODUCT]/Middle East recovery from 'sequential improvement in the back half' to 'a few more quarters', and added a one-time US retailer destocking drag, while raising the core EPS guide to 10-11% on commodity and FX help rather than top-line strength."
+}

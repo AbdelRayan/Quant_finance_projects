@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 5.0,
+ "tone_breakdown": {
+  "positive": 45,
+  "neutral": 30,
+  "cautious": 25
+ },
+ "hedge_word_count": 12,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are prudently planning for revenue in the first half of the fiscal year to be down low single digits.",
+   "context": "First, we expect revenue and earnings to grow versus the prior year, with operating margins expanding... However, we are prudently planning for revenue in the first half of the fiscal year to be down low single digits. As I mentioned earlier, this reflects near-term headwinds from lifecycle management",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "not available (turn 3)"
+  },
+  {
+   "quote": "we don't like the way our brand is showing up in wholesale. And we own that.",
+   "context": "what I would say is that I think the biggest thing to take away, is that we don't like the way our brand is showing up in wholesale. And we own that. And we need to focus, on elevating the experience",
+   "speaker": "[EXECUTIVE 3] (CFO), Q&A response to [ANALYST 5]",
+   "timestamp": "not available (turn 23)"
+  },
+  {
+   "quote": "we know [COMPANY] is not performing in our potential.",
+   "context": "Looking at our business, [QUARTER] performed in line with our expectations. That said, we know [COMPANY] is not performing in our potential. While our Consumer Direct Acceleration Strategy has driven growth and direct connections",
+   "speaker": "[EXECUTIVE 2] (CEO), prepared remarks",
+   "timestamp": "not available (turn 2)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from blaming a guidance cut mainly on external macro, promotions and FX, with a $2B savings plan, to admitting strategy missteps (the Consumer Direct push, digital and direct mix targets) and guiding next fiscal year's first-half revenue down low single digits because of self-imposed franchise lifecycle management, with the recovery pushed to the second half and a wholesale re-embrace."
+}

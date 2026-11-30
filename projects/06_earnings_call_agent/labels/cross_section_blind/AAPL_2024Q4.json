@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 30,
+  "cautious": 15
+ },
+ "hedge_word_count": 0,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching.",
+   "context": "...we're not providing that level of color. We're giving you some data on services. I would repeat what I said earlier. We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching. And we're very excited about them, but it's early.",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 38 (Q&A, response to [ANALYST 5]); exact time not available"
+  },
+  {
+   "quote": "[ANALYST 3], we are not providing that level of color today.",
+   "context": "Asked whether the product line would grow faster than the total: '[ANALYST 3], we are not providing that level of color today. Yes, we've said that we expect total company revenue to grow low- to mid-single digits.'",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 22 (Q&A, response to [ANALYST 3]); exact time not available"
+  },
+  {
+   "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+   "context": "Asked how the company is prepared for potential tariffs after the election cycle: 'I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.'",
+   "speaker": "[EXECUTIVE 2] (CEO)",
+   "timestamp": "turn 50 (Q&A, response to [ANALYST 6]); exact time not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from announcing the AI platform and a China/iPhone recovery narrative (iPhone -1%, guide of revenue growth 'similar' to +5%) to a first-feature-rollout narrative with iPhone up 6% and early adoption data, but tempered by a low-to-mid single-digit revenue guide, 'very early in the cycle' caveats, refusal to give product-level color, a CFO transition, and declined comment on tariffs and the DOJ case."
+}

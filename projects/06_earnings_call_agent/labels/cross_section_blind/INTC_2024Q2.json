@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 2.8,
+ "tone_breakdown": {
+  "positive": 25,
+  "neutral": 35,
+  "cautious": 40
+ },
+ "hedge_word_count": {
+  "total": 1,
+  "breakdown": {
+   "challenging": 0,
+   "headwinds": 1,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "note": "Strict exact-match count. Near-variants not counted: 'headwind' (singular, roughly 3 management uses plus analyst uses), 'challenged' (1), 'uncertainties' (1, in the safe-harbor boilerplate). The strict count understates the cautionary tone; management used 'disappointing', 'not satisfied', 'hard, but necessary decisions' and 'difficult' instead."
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the pace of the recovery will be slower than expected, which is reflected in our [QUARTER] outlook",
+   "context": "While we expect to deliver sequential revenue growth through the rest of the year, the pace of the recovery will be slower than expected, which is reflected in our [QUARTER] outlook. Specifically, [QUARTER] will be impacted by a modest inventory digestion in CCG",
+   "speaker": "[EXECUTIVE 2] (CEO), prepared remarks",
+   "timestamp": "turn 2 (no timestamp available)"
+  },
+  {
+   "quote": "the market has not recovered as expected and we're obviously not satisfied with our results",
+   "context": "In closing, the market has not recovered as expected and we're obviously not satisfied with our results. We're responding by aggressively adjusting [YEAR] spending to achieve profitability and positive adjusted free cash flow",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "turn 3 (no timestamp available)"
+  },
+  {
+   "quote": "suspending the dividend at the beginning of the [QUARTER] quarter, recognizing the importance of prioritizing liquidity",
+   "context": "We are taking the added step of suspending the dividend at the beginning of the [QUARTER] quarter, recognizing the importance of prioritizing liquidity to support the investments needed to execute our strategy.",
+   "speaker": "[EXECUTIVE 2] (CEO), prepared remarks",
+   "timestamp": "turn 2 (no timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from a confident second-half ramp (double-digit sequential growth, gross margin recovering toward ~48%, data center stabilizing) to a defensive restructuring story: the recovery is slower, TAM expectations are cut, gross margin is guided to ~38% and up only modestly next year, and management is cutting headcount by more than 15%, lowering OpEx and CapEx, and suspending the dividend to protect liquidity."
+}

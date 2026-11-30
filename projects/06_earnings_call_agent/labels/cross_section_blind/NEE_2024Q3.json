@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive": 62,
+  "neutral": 31,
+  "cautious": 7
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we're also really reflecting on the YieldCo model itself and contemplating the strategic shift in how we allocate capital",
+   "context": "been exploring a number of options as part of that. And as we said today, [QUOTE] One of the things that we are evaluating is should we put -- deploying more of",
+   "speaker": "[EXECUTIVE 2] (Management), Q&A, turn 18",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "normalization of origination activity and margins, which is consistent with our expectations",
+   "context": "which you'll recall had strong earnings last year, decreased by $0.10 per share driven by [QUOTE] Contributions from both [COMPANY] transmission and gas infrastructure businesses increased by $0.01 per share year-over-year.",
+   "speaker": "[EXECUTIVE 3] (Management), prepared remarks, turn 3",
+   "timestamp": "not available"
+  },
+  {
+   "quote": "I'd be hesitant to say that 3 gigawatts is the new normal for now and forever more",
+   "context": "we shouldn't expect these to be perfectly linear. And there will be changes quarter-to-quarter. So [QUOTE] But it is very clear and we made the comments for a reason that we have seen",
+   "speaker": "[ANALYST 2] (Management, [COMPANY] CEO), Q&A, turn 34",
+   "timestamp": "not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The partnership shifted from defending its 6% distribution growth target 'for now' and saying it needed no financing, to dropping that target language, openly questioning the YieldCo model itself, and committing to a distribution-policy decision by the year-end call, while the parent's emphasis moved to the new 10.5 GW of Fortune 50 framework agreements and post-hurricane storm-cost recovery."
+}

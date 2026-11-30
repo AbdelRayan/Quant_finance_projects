@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive_pct": 60,
+  "neutral_pct": 30,
+  "cautious_pct": 10
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "It was definitely a challenging year, well below, I think, the bottoms of previous cycles.",
+   "context": "Yeah, I think I would concur with your characterization of [YEAR] as being kind of at the bottom of the trough. It was definitely a challenging year, well below, I think, the bottoms of previous cycles. But I would say that, and we're quite proud of the fact that the investments",
+   "speaker": "[EXECUTIVE 2] (CEO), answering on the chemicals outlook",
+   "timestamp": "not available (turn 47)"
+  },
+  {
+   "quote": "My expectation is [YEAR] might be marginally better than [YEAR], but we're not expecting significant change in the vector, but more of a gradual one",
+   "context": "And then the question is when does the broader industry turn and you start to see margins improve? My expectation is [YEAR] might be marginally better than [YEAR], but we're not expecting significant change in the vector, but more of a gradual one as we work our way through all the supply that's come on",
+   "speaker": "[EXECUTIVE 2] (CEO), answering on the chemicals outlook",
+   "timestamp": "not available (turn 47)"
+  },
+  {
+   "quote": "we will be taking Liza 1 and Liza 2 offline for a period of time as we kind of hook them up to that pipeline. So that's just a reminder that we'll have a little bit of downtime at some point in the second half.",
+   "context": "at some point in the second half we're working on the gas to energy project, right, and laying the pipeline down to bring that gas from Liza 1 and Liza 2 onshore... And we will be taking Liza 1 and Liza 2 offline for a period of time as we kind of hook them up to that pipeline. So that's just a reminder that we'll have a little bit of downtime at some point in the second half.",
+   "speaker": "[ANALYST 2] (labelled as the CFO), answering on [REGION] production modeling",
+   "timestamp": "not available (turn 23)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from pitching the Permian acquisition synergies and shareholder distributions (dividend increase, buybacks) to an 'excellence in execution' story built on ahead-of-plan earnings, the $15B cost target and Guyana outperformance, while now acknowledging a chemicals trough with only gradual recovery, flagging a Guyana downtime window, and defending above-guidance capex against 'nickels and dimes' criticism."
+}

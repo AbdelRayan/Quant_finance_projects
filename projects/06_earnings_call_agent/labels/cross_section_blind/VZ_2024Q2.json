@@ -1,0 +1,47 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 33,
+  "cautious": 12
+ },
+ "hedge_word_count": {
+  "challenging": 1,
+  "headwinds": 3,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 4,
+  "note": "headwinds count includes the singular 'headwind' (2 uses) plus 1 plural use"
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the year-over-year comps are a little more challenging in the second half",
+   "context": "First we expect to see sequential growth in service revenue in the second half of the year. Also, I would say the year-over-year comps are a little more challenging in the second half as we lap the pricing changes from [YEAR]. The wildcard obviously, is the promotional environment and the level of upgrades",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 20 (no clock timestamp available)"
+  },
+  {
+   "quote": "Looking ahead, we expect less of a contribution from second number in the back half of the year.",
+   "context": "In terms of the market for this, we'll see how the TAM evolves. We shared the gross add impact you can assume some level of churn in the quarter. Looking ahead, we expect less of a contribution from second number in the back half of the year. It is high-margin business comparable to ARPU",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 26 (no clock timestamp available)"
+  },
+  {
+   "quote": "we see slightly more incremental pressure from cash taxes.",
+   "context": "And we still see the same puts and takes on free cash flow for the full year, as we described back in [MONTH]. And within that framework, we see slightly more incremental pressure from cash taxes. And offsetting that is the lower upgrades, and we'll have to see where that goes.",
+   "speaker": "[EXECUTIVE 3] (CFO)",
+   "timestamp": "turn 81 (no clock timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Consumer postpaid phone framing moved from a clean story of improving churn and better net adds after pricing to a more qualified one: churn rose slightly, the 12% gross-add growth leans on a second-number add-on that management says will contribute less in the back half, the positive full-year consumer net add target now explicitly excludes that offering, and prepaid ACP disconnects (about 410,000) have materialized."
+}

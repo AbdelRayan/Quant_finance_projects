@@ -103,3 +103,14 @@ def test_validator_accepts_both_readings_of_tone_and_hedge_fields():
     bad = {**base, "tone_breakdown": {"positive": 50, "neutral": 30, "cautious": 10}, "hedge_word_count": "many"}
     assert nlp.validate_output(ok1) == [] and nlp.validate_output(ok2) == []
     assert len(nlp.validate_output(bad)) == 2
+
+
+def test_anonymise_removes_names_firms_dates_and_keeps_ordinary_words():
+    text = ("Thanks, Tim. It's Erik from Morgan Stanley. NIKE's iPhone sales in the September quarter of "
+            "fiscal '24 and Q3 2024 rose; see investors.nike.com. We always chase growth. Mark said mark.")
+    out = nlp.anonymise(text, {"Tim Cook": "[EXECUTIVE 1]", "Erik Woodring": "[ANALYST 1]", "Mark Lee": "[ANALYST 2]"},
+                        {"Nike": "[COMPANY]", "Chase": "[COMPANY]", "iPhone": "[PRODUCT]"})
+    for gone in ["Tim", "Erik", "Morgan", "NIKE", "iPhone", "September", "2024", "'24", "Q3", "nike.com", "Mark said"]:
+        assert gone not in out, gone
+    assert "[EXECUTIVE 1]" in out and "[FIRM]" in out and "[YEAR]" in out and "investors.[COMPANY].com" in out
+    assert "always chase growth" in out and "said mark" in out     # ordinary words survive

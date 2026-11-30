@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.4,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 38,
+  "cautious": 12
+ },
+ "hedge_word_count": 4,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are taking additional targeted pricing actions that we expect will result in incremental pressure on Consumer postpaid phone churn in the period.",
+   "context": "While we do not provide specific guidance on volumes, we wanted to share a couple of items as we look into [YEAR]. In the [QUARTER] quarter, we are taking additional targeted pricing actions that we expect will result in incremental pressure on Consumer postpaid phone churn in the period. However, we expect to deliver positive Consumer postpaid phone net adds in full year [YEAR].",
+   "speaker": "[EXECUTIVE 3] (CFO), prepared remarks",
+   "timestamp": "turn 3 (no clock time available)"
+  },
+  {
+   "quote": "prepaid has been a drag on service revenue both in the [QUARTER] quarter and the full year.",
+   "context": "In terms of headwinds, prepaid has been a drag on service revenue both in the [QUARTER] quarter and the full year. It was about $142 million in the quarter, and we expect the prepaid headwinds continue into [YEAR] as we stabilize that business.",
+   "speaker": "[EXECUTIVE 3] (CFO), Q&A response to [ANALYST 1]",
+   "timestamp": "turn 9 (no clock time available)"
+  },
+  {
+   "quote": "if you think about the headwind, we'd see it at about $2 billion right now, and we'll have to see how things play out",
+   "context": "We did see a tax benefit in [YEAR] from the spectrum clearing payments. And if you think about the headwind, we'd see it at about $2 billion right now, and we'll have to see how things play out with what the proposed legislation is.",
+   "speaker": "[EXECUTIVE 3] (CFO), Q&A response to [ANALYST 6] on cash taxes",
+   "timestamp": "turn 45 (no clock time available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The story moved from cost discipline, free-cash-flow raises and 'stable' consumer churn to a volume-led consumer recovery (318K postpaid phone net adds, gross adds up about 17%) paired with the first full-year guidance, which carries a guided EPS decline, an admitted 1.3% underlying service revenue growth after the reallocation, and new price increases management expects to raise churn."
+}

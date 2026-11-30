@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 7.0,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 33,
+  "cautious": 12
+ },
+ "hedge_word_count": 1,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "our reserve amortization mechanism has been utilized faster than expected",
+   "context": "have helped us to meet customer growth and deliver for our [REGION] customers, our reserve amortization mechanism has been utilized faster than expected. [COMPANY] fully expects to seek recovery of these increased expenditures in its rate case filing next year.",
+   "speaker": "[EXECUTIVE 2]",
+   "timestamp": "not available (turn 2, prepared remarks)"
+  },
+  {
+   "quote": "the partnership's 6% distribution growth target remains for now",
+   "context": "address the remaining convertible equity portfolio financing buyouts. At the same time, the partnership's 6% distribution growth target remains for now. [COMPANY] does not need an acquisition related financing in [YEAR] to meet its 6% target",
+   "speaker": "[EXECUTIVE 3]",
+   "timestamp": "not available (turn 3, prepared remarks)"
+  },
+  {
+   "quote": "It is a little bit challenging to see how much of that is potentially multiple requests for ultimately the same data center",
+   "context": "from various data center customers, whether the data center operators or the hyperscalers. It is a little bit challenging to see how much of that is potentially multiple requests for ultimately the same data center, but there is no escaping the fact that these are very large numbers",
+   "speaker": "[ANALYST 4]",
+   "timestamp": "not available (turn 36, Q&A)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a clean, uniformly bullish story to openly flagging that the regulated utility's reserve amortization is being drawn down faster than expected (balance down to $586M from $651M, regulatory ROE guided to 11.4% from about 11.8%, a $0.06 EPS drag in each of two years), alongside softer language on the partnership's 6% distribution target ('remains for now') and flat gas infrastructure earnings, while the demand and origination narrative stayed strong."
+}
