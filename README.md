@@ -1,5 +1,7 @@
 # Quant Finance Projects
 
+One-page summary of every project: [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md). CV bullets: [docs/CV_NOTES.md](docs/CV_NOTES.md).
+
 A portfolio of quantitative finance projects, built step by step: each one
 starts from an idea, tests it honestly, and explains what the results do and
 don't show.
@@ -17,6 +19,7 @@ trading costs, and an honest verdict, including when the idea fails.
 | 5 | [Monte Carlo risk](projects/05_monte_carlo/) | How much can a multi-asset portfolio lose, and can the risk model be trusted? | One-year VaR99 ≈ €22.5k on €100k; block bootstrap gives the largest ES99 (€28.3k). Normal VaR breached 58 times vs 22 expected; filtered historical simulation is best (32, Kupiec p = 0.05). 2008 replay (−33%) exceeds simulated ES. | Monte Carlo, bootstrap, VaR/ES, EWMA, Kupiec backtest, stress tests |
 | 6 | [Earnings-call agent](projects/06_earnings_call_agent/) | Can an LLM turn an earnings call into tradeable NLP signals? | On Intel's Q2 2024 dividend-cut call the hedge-word count did not flag it (4.6 per 10k words vs 8.3 average); the LLM judgement fields did (sentiment 2.8/10, guidance lowered, Q&A defensiveness 5.0). | LLM structured output, regex counting, quote verification, real transcripts |
 | 7 | [Portfolio rebalancer](projects/07_portfolio_rebalancer/) | Can a client say what they want in plain English and get safe, exact trades? | LLM turns words into rules; a convex optimiser picks trades and tax lots. Demo: volatility 17.5% → 11.3%, every rule passes; an impossible request returns the smallest relaxations instead of bad trades. | Convex optimisation (cvxpy), risk metrics, tax lots, LLM guardrails, Excel |
+| 8 | [Forensic fraud detector](projects/08_forensic_fraud_detector/) | Would Beneish, Altman and accruals screens plus an LLM read of management's words have caught Wirecard and US accounting cases? | Scores missed Wirecard 2014-18 (M-Score never above -1.78, Altman safe); the narrative check found 5 code-verified receivables and cash gaps (composite 6.5 by 2018). On 18 US firms the M-Score flagged 28% of case-years vs 4% of peer-years, with clear misses (Kraft Heinz, Synchronoss). | Accounting ratios, SEC XBRL, PDF extraction, LLM verification |
 
 **Next:** mean-reversion pairs trading (cointegration, z-scores), options pricer, equity factor model, and a fundamental track (sector analysis, DCF, stock pitch).
 
@@ -31,6 +34,8 @@ src/qfp/        shared code reused across projects
   emd.py        empirical mode decomposition helpers and noise benchmark
   montecarlo.py portfolio simulation, VaR/ES, Kupiec test
   rebalance*.py optimiser, risk report, LLM layer, figures, Excel tracker (P7)
+  forensic*.py  ratios, red flags, LLM gap check and verifier, figures (P8)
+  sec_data.py   SEC EDGAR statements (as first reported) and 10-K MD&A text
 projects/       one folder per project, each with its own README write-up
 tests/          pytest suite, including look-ahead bias checks
 ```
