@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 30,
+  "cautious": 15
+ },
+ "hedge_word_count": 5,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 6.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "the year-over-year comps are a little more challenging in the second half as we lap the pricing changes from 2023",
+   "context": "First we expect to see sequential growth in service revenue in the second half of the year. Also, I would say [QUOTE]. The wildcard obviously, is the promotional environment and the level of upgrades we'll have to see where that goes.",
+   "speaker": "Tony Skiadas (CFO)",
+   "timestamp": "Not available (Q&A, turn 20, response to Jim Schneider)"
+  },
+  {
+   "quote": "Looking ahead, we expect less of a contribution from second number in the back half of the year.",
+   "context": "We shared the gross add impact you can assume some level of churn in the quarter. [QUOTE] It is high-margin business comparable to ARPU [add-a-line] offerings.",
+   "speaker": "Tony Skiadas (CFO)",
+   "timestamp": "Not available (Q&A, turn 26, response to Sebastiano Petti)"
+  },
+  {
+   "quote": "we see slightly more incremental pressure from cash taxes",
+   "context": "we still see the same puts and takes on free cash flow for the full year, as we described back in January. And within that framework, [QUOTE]. And offsetting that is the lower upgrades, and we'll have to see where that goes.",
+   "speaker": "Tony Skiadas (CFO)",
+   "timestamp": "Not available (Q&A, turn 81, response to Bryan Kraft)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from Q1's 'pricing absorbed with churn down and improving net adds' story to a volume-led, quality-of-growth defense, as churn rose YoY to 0.79%, ACP caused roughly 410k prepaid disconnects, second-number lines flattered gross adds, and new caveats appeared on tougher H2 comps, fading second-line contribution, and a voluntary separation program."
+}

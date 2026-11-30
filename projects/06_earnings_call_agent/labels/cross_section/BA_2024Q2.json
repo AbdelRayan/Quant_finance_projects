@@ -1,0 +1,47 @@
+{
+ "overall_sentiment_score": 3.8,
+ "tone_breakdown": {
+  "positive_pct": 28,
+  "neutral_pct": 42,
+  "cautious_pct": 30
+ },
+ "hedge_word_count": {
+  "challenging": 1,
+  "headwinds": 4,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 1,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 6,
+  "note": "headwinds counts singular and plural (1 plural, 3 singular); cautious counts 'cautiously optimistic'"
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "On the free cash flow outlook for the year, we are now expecting a larger use of cash than previously forecasted.",
+   "context": "Preceded by 'We expect these working capital timing impacts will be -- unwind as deliveries and production stabilize later this year.' Followed by 'As you know, operating leverage in our business is meaningful. And as we ramp up deliveries, free cash flow will grow.'",
+   "speaker": "Brian West (CFO), prepared remarks",
+   "timestamp": "turn 3, call dated 2024-07-31 10:30:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "I'm just not smart enough right at this moment to say whether it's 5 or 10.",
+   "context": "Preceded by 'Yes, David,' and followed by 'As you know, as we ramp deliveries, it's pretty meaningful movement in our cash balance. So I'm going to steer away from trying to get more specific. It will be a usage'",
+   "speaker": "Brian West (CFO), Q&A response to David Strauss",
+   "timestamp": "turn 30, call dated 2024-07-31 10:30:00 (no intra-call timestamp available)"
+  },
+  {
+   "quote": "we're seeing that customers are applying excess advances and lowering advanced payments as they want to see delivery performance improve.",
+   "context": "Preceded by 'the advanced timing will be an additional headwind, which, again, that will gradually improve over time with deliveries. And' and followed by 'So, we've just got to deal with that timing because once the factory moves and we start delivering'",
+   "speaker": "Brian West (CFO), Q&A response to Sheila Kahyaoglu",
+   "timestamp": "turn 17, call dated 2024-07-31 10:30:00 (no intra-call timestamp available)"
+  }
+ ],
+ "forward_looking_specificity": "qualitative_only",
+ "biggest_narrative_shift_vs_prior_quarter": "Q1 framed the cash burn as a first-half event ahead of a $10 billion free cash flow path, but Q2 extends the burn into Q3 and a larger full-year use of cash, with no figure given (the CFO declined to say whether it is $5 billion or $10 billion). Customers are also withholding advances, BDS booked about $1 billion of fixed-price development losses, and the Spirit all-stock deal and CEO handoff to Kelly Ortberg shift the story from 'stabilize and ramp' to 'reset under new leadership'."
+}

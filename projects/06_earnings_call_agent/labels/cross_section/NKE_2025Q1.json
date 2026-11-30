@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 3.0,
+ "tone_breakdown": {
+  "positive": 25,
+  "neutral": 35,
+  "cautious": 40
+ },
+ "hedge_word_count": 10,
+ "guidance_direction": "withdrawn",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 6.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are withdrawing our full year guidance",
+   "context": "next chapter. Given our CEO transition and with three quarters left in the fiscal year, we are withdrawing our full year guidance. We intend to provide quarterly guidance for the balance of the fiscal year. This provides",
+   "speaker": "Matthew Friend (CFO)",
+   "timestamp": "Call dated 2024-10-01 17:00:00; turn 2 (prepared remarks)"
+  },
+  {
+   "quote": "we have yet to turn the corner",
+   "context": "said, a comeback at this scale takes time. And while there are some early wins, we have yet to turn the corner. Today, I want to provide a deeper insight into the trends we saw in our first quarter.",
+   "speaker": "Matthew Friend (CFO)",
+   "timestamp": "Call dated 2024-10-01 17:00:00; turn 2 (prepared remarks)"
+  },
+  {
+   "quote": "our revenue expectations have moderated since the start of the year",
+   "context": "NIKE's business trajectory, as we see it today prior to our leadership transition. Looking forward, our revenue expectations have moderated since the start of the year, given traffic trends on NIKE Digital, retail sales trends across the marketplace, and final order books for spring.",
+   "speaker": "Matthew Friend (CFO)",
+   "timestamp": "Call dated 2024-10-01 17:00:00; turn 2 (prepared remarks)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from reaffirming a 'comeback on pace' narrative, with FY25 revenue guided down mid-single digits, a meaningful second-half rebound and a November Investor Day, to withdrawing full-year guidance during the CEO transition, admitting it has 'yet to turn the corner,' guiding Q2 revenue down 8-10% with gross margin down about 150bps, and promising only 'slight' second-half improvement after flat spring order books."
+}

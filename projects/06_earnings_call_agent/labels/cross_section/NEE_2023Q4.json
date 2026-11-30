@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 55,
+  "neutral_pct": 32,
+  "cautious_pct": 13
+ },
+ "hedge_word_count": 3,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "These were unprecedented events for our sector and clear headwinds for renewables",
+   "context": "EPS growth of roughly 11.5% since 2021. These were unprecedented events for our sector and clear headwinds for renewables, but disruption often presents opportunity. At NextEra Energy, we relied on our 25 years of",
+   "speaker": "John Ketchum (Management, prepared remarks)",
+   "timestamp": "Not available (turn 2, Q4 2023 call dated 2024-01-25)"
+  },
+  {
+   "quote": "There's really not a timeframe in terms of the update now",
+   "context": "for addressing the convertible equity portfolio financing that are coming due in 2027 and beyond. There's really not a timeframe in terms of the update now, but we are looking at all options and with the goal of really maximizing unit",
+   "speaker": "Kirk Crews (Management, Q&A response to Shahriar Pourreza)",
+   "timestamp": "Not available (turn 6, Q4 2023 call dated 2024-01-25)"
+  },
+  {
+   "quote": "this is still a development business and there are things that you have to work through",
+   "context": "about moving forward with the projects based on what we know at the time. But this is still a development business and there are things that you have to work through before you commit significant capital to a project and occasionally some of those things that we work",
+   "speaker": "Rebecca Kujawa (Management, Q&A response to Jeremy Tonet on backlog removals)",
+   "timestamp": "Not available (turn 32, Q4 2023 call dated 2024-01-25)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a Q3 defensive posture centered on NEP's cost-of-capital distress, equity needs and interest-rate sensitivity to a Q4 'disruption is behind us' framing (falling rates and panel prices, resolved circumvention rules, secured equipment, data-center/AI demand, transmission), while conceding share-price underperformance and leaving NEP's 2027+ convertible-equity financing without a timeline."
+}

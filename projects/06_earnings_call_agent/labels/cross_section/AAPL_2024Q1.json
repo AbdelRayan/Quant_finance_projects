@@ -1,0 +1,46 @@
+{
+ "overall_sentiment_score": 6.5,
+ "tone_breakdown": {
+  "positive_pct": 45,
+  "neutral_pct": 40,
+  "cautious_pct": 15
+ },
+ "hedge_word_count": {
+  "challenging": 3,
+  "headwinds": 4,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 2,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "total": 9
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 6.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are going to fall short of providing the maximum amount that we could supply, because we need to comply with the regulation",
+   "context": "...the things that are -- that people love about our ecosystem as we can, but [QUOTE]. And so, in terms of predicting the choices that developers and users will make, it's very difficult...",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "Q&A, turn 30 (2024-02-01 call; no intra-call time available)"
+  },
+  {
+   "quote": "it's very difficult to measure the replacement cycle at any given point",
+   "context": "...we grew in the December quarter from an iPhone business point of view and the install base hit an all-time high. If you look at the replacement cycle, [QUOTE]. And so, what we focus on internally a lot is the active install base...",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "Q&A, turn 50 (2024-02-01 call; no intra-call time available)"
+  },
+  {
+   "quote": "the compares for March are slightly more difficult than the compares for December",
+   "context": "...you've got a bit of a headwind there. And then, when you look at our other progression of our Services business over the last few quarters, [QUOTE].",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "Q&A, turn 13 (2024-02-01 call; no intra-call time available)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from touting China iPhone records and share gains last quarter to conceding a mid-single-digit constant-currency iPhone decline in Mainland China and recasting its optimism as 'long term', while newly flagging EU DMA App Store changes as an unquantifiable Services risk."
+}

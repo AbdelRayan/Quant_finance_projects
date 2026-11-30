@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive": 55,
+  "neutral": 30,
+  "cautious": 15
+ },
+ "hedge_word_count": 5,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "discrete headwinds, including Mobileye, PSG and business exits, among others, are impacting overall revenue, leading to a lower Q1 guide",
+   "context": "products continues to perform well and is tracking to the lower end of seasonal. However, [QUOTE] Importantly, we see this as temporary, and we expect sequential and year-on-year growth in both revenue",
+   "speaker": "Pat Gelsinger (CEO), prepared remarks",
+   "timestamp": "not available (turn 2; call dated 2024-01-25)"
+  },
+  {
+   "quote": "We'll probably hit our peak start-up cost in 2024. So that's a huge headwind we'll have to deal with.",
+   "context": "associated with five nodes in four years. It's just a lot of startup costs back. [QUOTE] So that's going to, kind of keep us in this 60% fall through range for the next couple of years.",
+   "speaker": "David Zinsner (CFO), Q&A response to Timothy Arcuri",
+   "timestamp": "not available (turn 15; call dated 2024-01-25)"
+  },
+  {
+   "quote": "the rapid pace of delivering five nodes in four years and capacity expansion in support of external foundry commitments remain headwinds on the pace of our margin expansion",
+   "context": "this year and maintain roughly breakeven adjusted free cash flow, though I'll remind you that [QUOTE]. We expect depreciation to grow by approximately $2 billion in 2024, in addition to a significant increase in variable factory start-up costs.",
+   "speaker": "David Zinsner (CFO), prepared remarks",
+   "timestamp": "not available (turn 3; call dated 2024-01-25)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The Q3 framing was an 'outstanding' quarter with sequential growth and margin upside, but Q4 pivots to a sharply lower Q1 guide (~$12.7B midpoint vs. $15.4B in Q4) that management attributes to 'temporary' discrete headwinds (Mobileye, PSG, IFS/IMS, business exits) while pushing the recovery to H2 and capping near-term margin expansion at a ~60% flow-through because of peak 5-nodes-in-4-years start-up costs."
+}

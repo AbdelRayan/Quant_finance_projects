@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive_pct": 40,
+  "neutral_pct": 35,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "total": 12,
+  "breakdown": {
+   "challenging": 0,
+   "headwinds": 7,
+   "softness": 1,
+   "uncertainty": 1,
+   "cautious": 0,
+   "normalization": 3,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "counting_note": "Singular 'headwind' counted with 'headwinds'. Inflected forms such as 'challenged', 'normalizing' and 'normalized' are excluded."
+ },
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 3.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we expect results will be somewhat challenged as normalization continues",
+   "context": "So to wrap up, we're pleased with another quarter of strong operating performance. As we look ahead to the next few quarters, we expect results will be somewhat challenged as normalization continues. But we remain upbeat and focused on executing in order to continue delivering excellent returns through the cycle.",
+   "speaker": "Jeremy Barnum (CFO)",
+   "timestamp": "Prepared remarks, turn 1; call time 08:30"
+  },
+  {
+   "quote": "we do see a pretty clear picture of sequential declines at NII ex-markets",
+   "context": "But from where we sit now, given the yield curve, assuming the yield curve materializes, obviously, we do see a pretty clear picture of sequential declines at NII ex-markets. But the trough may be happening sometime in the middle of next year, at which point the",
+   "speaker": "Jeremy Barnum (CFO)",
+   "timestamp": "Q&A, turn 4 (response to Jim Mitchell)"
+  },
+  {
+   "quote": "I think things -- the future could be quite turbulent and asset prices in my view and you -- in life, you've got to take a view sometimes, are inflated",
+   "context": "Our shareholders will be very well-served by just waiting. And I've been quite clear that I think things -- the future could be quite turbulent and asset prices in my view and you -- in life, you've got to take a view sometimes, are inflated. I don't know if they're extremely inflated or a little bit, but I prefer to wait.",
+   "speaker": "Jamie Dimon (CEO; transcript mislabels as Analyst)",
+   "timestamp": "Q&A, turn 24 (response to Erika Najarian)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from the Q2 'too early to call the end of over-earning' stance, with deposit balances still seen as a net headwind, to explicitly guiding a roughly 6% sequential Q4 decline in NII ex-markets, a NII trough around mid-2025 and consumer deposits 'in the trough', while describing coming results as 'somewhat challenged as normalization continues'."
+}

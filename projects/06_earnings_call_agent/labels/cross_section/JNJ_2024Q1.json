@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 6.3,
+ "tone_breakdown": {
+  "positive": 50,
+  "neutral": 35,
+  "cautious": 15
+ },
+ "hedge_word_count": 2,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we're still in the middle of that process. I can't really provide any more details on that.",
+   "context": "So there has been a round or two of going back and forth. And so [QUOTE] What I will say is that the products that we have that are going through the process",
+   "speaker": "Jennifer Taubert (Innovative Medicine leader; labeled 'Analyst' in transcript)",
+   "timestamp": "2024-04-16 08:30 call, turn 35 (Q&A, IRA price negotiation)"
+  },
+  {
+   "quote": "we incurred elevated payment levels made in furtherance of achieving a responsible, final, and comprehensive resolution of the talc litigation.",
+   "context": "which included the consumer health business cash flow. Also in the first quarter of 2024, [QUOTE] We continue to maintain a healthy balance sheet and strong credit rating, underscoring the strength",
+   "speaker": "Joseph J. Wolk (CFO)",
+   "timestamp": "2024-04-16 08:30 call, turn 2 (prepared remarks)"
+  },
+  {
+   "quote": "it does look odd and certainly isn't consistent with our expectations or the performance that we expect going forward from that business.",
+   "context": "Of course, Joanne and thank you for bringing this up because [QUOTE] As I mentioned earlier, this is a business that grew 6.6% in 2023 and actually",
+   "speaker": "Joaquin Duato (CEO; labeled 'Analyst' in transcript)",
+   "timestamp": "2024-04-16 08:30 call, turn 16 (Q&A, Vision)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from the clean 'position of strength' MedTech and margin story in Q4 to defending the quality of MedTech growth amid one-time items (Vision distributor destocking, an orthopedics revenue-recognition benefit, an Asia-Pacific EP inventory build) and a flat sequential CARVYKTI quarter, while shifting the capital-deployment story to the Shockwave cardiovascular acquisition and ongoing talc-related payments."
+}

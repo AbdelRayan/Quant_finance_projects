@@ -1,0 +1,34 @@
+{
+ "overall_sentiment_score": 2.8,
+ "tone_breakdown": {
+  "positive_pct": 15,
+  "neutral_pct": 45,
+  "cautious_pct": 40
+ },
+ "hedge_word_count": 0,
+ "guidance_direction": "lowered",
+ "capex_tone": "decelerating",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "While we expect 2025 to be another use of cash",
+   "context": "the pace of our production ramp and the unwind of inventory in the balance sheet. While we expect 2025 to be another use of cash, we anticipate a significant improvement over this year. Importantly, we expect to exit next year",
+   "speaker": "Brian West (CFO), prepared remarks",
+   "timestamp": "turn 3; call dated 2024-10-23 10:30:00"
+  },
+  {
+   "quote": "all the financial forecast, the long-term outlook are under review",
+   "context": "Yes, it's too early for me to answer that. I would just say all the financial forecast, the long-term outlook are under review. And I need some time to assess that. And certainly, we need to see some stability in the business to be able to put any kind of target out there. (only 13 words precede the quote within the turn)",
+   "speaker": "Kelly Ortberg (CEO), Q&A response to David Strauss",
+   "timestamp": "turn 14; call dated 2024-10-23 10:30:00"
+  },
+  {
+   "quote": "we just can't be overly aggressive in how we're forecasting that",
+   "context": "the first one's probably going to be the hardest going beyond rate 38. And so we just can't be overly aggressive in how we're forecasting that because anything in aerospace, the first time you do it, it's hard. And this will",
+   "speaker": "Kelly Ortberg (CEO), Q&A response to Noah Poponak",
+   "timestamp": "turn 47; call dated 2024-10-23 10:30:00"
+  }
+ ],
+ "forward_looking_specificity": "qualitative_only",
+ "biggest_narrative_shift_vs_prior_quarter": "Q2 framed a managed recovery, with working-capital drag described as timing, a ramp to 38 per month by year-end and first 777X delivery in 2025, whereas Q3 under new CEO Ortberg describes a company 'at a crossroads' with eroded trust and too much debt, a strike-delayed ramp, 777X delivery pushed to 2026, 2025 free cash flow still negative, long-term targets 'under review', and a planned equity raise to protect the investment-grade rating."
+}

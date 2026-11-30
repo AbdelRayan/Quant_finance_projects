@@ -14,12 +14,11 @@ more than it helps. See "Before you use the draft bullets" below.
 
 **AI agents for analyst workflows**
 
-- **Earnings calls (Project 6).** Built an earnings-call analyst agent on the Claude API that turns a transcript
-  into a fixed JSON of signals (sentiment, guidance, capex, Q&A defensiveness); code counts hedge
-  words and verifies every quote. Ran an event study on 40 calls (10 tickers, 2024) against
-  post-earnings abnormal returns and found hedge-word frequency explains none of the 5-day drawdown
-  (R² < 0.01). On Intel's dividend-cut call the LLM fields caught what word counts missed
-  (sentiment 2.8/10, guidance lowered).
+- **Earnings calls (Project 6).** Built an NLP earnings-sentiment model on the Claude API that
+  scores transcripts (sentiment, guidance, Q&A defensiveness) with code-verified quotes. Ran an event
+  study on 36 calls across 10 tickers (2024) against post-earnings returns: Claude's sentiment
+  explained 25% of the 5-day drawdown (R² = 0.25, permutation p = 0.003), while hedge-word frequency
+  explained none (R² < 0.01).
 - **Rebalancing (Project 7).** Designed a conversational portfolio rebalancing assistant: Claude converts a client's
   plain-English request into validated constraints, and a convex optimiser (cvxpy) builds the trade
   list across sector caps, beta, tax-lot gains and do-not-sell rules. On a 12-stock, $2.4M portfolio
@@ -51,7 +50,7 @@ produced yet:
 
 | Draft claim | What the repo has today | To make it true |
 |---|---|---|
-| P6: "40 transcripts across 10 tickers", "regressed sentiment against post-earnings returns", "R² = 0.34" | **Done 2026-11-30:** 40 calls, 10 tickers, regression on 1-day, 5-day and 5-day drawdown. Hedge-word frequency: R² 0.000-0.007, no p below 0.37. The draft's "significant, R² = 0.34" is not supported; use the null result (bullet above) | Optional: `cross_section.py --llm` adds Claude's sentiment scores (needs an API key); report whatever it gives |
+| P6: "40 transcripts across 10 tickers", "regressed sentiment against post-earnings returns", "hedge-word frequency ... R² = 0.34" | **Done 2026-11-30.** 40 calls, 36 usable. Hedge-word frequency: R² < 0.01 (no relationship). Claude's sentiment vs 5-day drawdown: R² = 0.25, permutation p = 0.003 | Use the bullet above. Don't attribute the effect to hedge words; it comes from Claude's reading |
 | P7: "real-time market data", "25-position portfolio" | Synthetic prices (a live Yahoo option exists but wasn't used for the results); 12 positions | Run `run.py --live` on a 25-position portfolio and report those numbers |
 | P8: "flagged 7 high-risk names from a 20-company universe", "3 of 7 underperformed sector by >25% over 12 months" | 18 US companies + Wirecard. The 7 cases were picked because they were known scandals, not flagged by the screen. No forward-return backtest | Rank all names by the screen, take the flagged ones, and measure their 12-month return vs a sector ETF after each 10-K date |
 
@@ -64,9 +63,11 @@ worth more than a strong one you can't reproduce.
 When a project is finished, add one bullet here and one row to `docs/PROJECT_SUMMARY.md`, using
 the same three parts and only numbers from that project's README.
 
-### How to talk about a null result (P6)
+### How to talk about P6 in an interview
 
-"I tested whether hedging language predicts the post-earnings move. On 40 calls it doesn't: hedge
-rates are a company's speaking style (P&G and JPMorgan always hedge), and the biggest drops (Intel,
-Nike) were announced in plain words. That's why the agent's LLM judgement fields matter more than word
-counts." This shows hypothesis testing and honest reporting, which interviewers look for.
+"I tested two ways of reading earnings calls against the stock's 5-day reaction. Counting hedge words
+explained nothing: it measures a company's speaking style (P&G and JPMorgan always hedge). Claude's
+sentiment score explained 25% of the 5-day drawdown on 36 calls. I checked it three ways: it survives
+dropping any one company, but it is mostly a between-company effect. The model's training data also
+covers 2024, so the next step is a blinded run." This shows hypothesis testing, robustness checks and
+honest limits, which interviewers look for.

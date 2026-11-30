@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 30,
+  "neutral_pct": 45,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "total": 16,
+  "breakdown": {
+   "uncertainty/uncertainties": 6,
+   "headwind/headwinds": 4,
+   "normalization": 4,
+   "cautious": 2,
+   "challenging": 0,
+   "softness": 0,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "method": "management speakers only; singular/plural forms of listed terms counted; 'uncertain', 'normal' and 'normalized' excluded"
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "keep in mind that many of the sources of uncertainty that we've highlighted previously surrounding the NII outlook remain",
+   "context": "sequential quarterly declines throughout 2024, consistent with what we've been telling you for some time. And keep in mind that many of the sources of uncertainty that we've highlighted previously surrounding the NII outlook remain. And on total NII, we expect it to be approximately $90 billion for the full-year, reflecting",
+   "speaker": "Jeremy Barnum (CFO), prepared remarks",
+   "timestamp": "not available (turn 1)"
+  },
+  {
+   "quote": "announced M&A remains a headwind, and the extent as well as the timing of capital markets normalization remains uncertain",
+   "context": "encouraged by the level of capital markets activity, but announced M&A remains a headwind, and the extent as well as the timing of capital markets normalization remains uncertain. Payments revenue was $2.3 billion, up 10% year-on-year. Excluding equity investments, it was flat as fee growth",
+   "speaker": "Jeremy Barnum (CFO), prepared remarks (CIB section)",
+   "timestamp": "not available (turn 1)"
+  },
+  {
+   "quote": "management teams are going to be incrementally more cautious about CapEx and so on",
+   "context": "The softer the landing is, the more supported the utilization should be I would think. If things turn out a little bit worse, I think management teams are going to be incrementally more cautious about CapEx and so on, and so you might see utilization even lower.",
+   "speaker": "Jeremy Barnum (CFO), Q&A response to Manan Gosalia",
+   "timestamp": "not available (turn 53)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The framing moved from Q3's raised 2023 NII guidance and a prepared-remarks focus on the Basel III endgame to Q4's explicit 2024 guide of NII ex-Markets falling to about $88B from a $94B exit run rate and expenses rising to about $90B, presented as a 'march down the path towards normalization of our returns' with Basel III largely absent from prepared remarks."
+}

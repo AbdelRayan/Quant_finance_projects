@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive": 40,
+  "neutral": 45,
+  "cautious": 15
+ },
+ "hedge_word_count": 5,
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 6.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "On the memory front, prices are starting to go up.",
+   "context_before": "the last quarter, commodity costs, and in general, component costs have behaved favorably to us.",
+   "context_after": "They've gone up slightly during the March quarter. But in general, I think it's been a period not only this quarter",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "not available (turn 22, Q&A response to Erik Woodring)"
+  },
+  {
+   "quote": "we continue to manage thoughtfully and deliberately through an uneven macroeconomic environment",
+   "context_before": "our unwavering focus on privacy, which underpins everything we create. As we push innovation forward,",
+   "context_after": "and remain focused on putting our users at the center of everything we do. Now let's turn",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "not available (turn 1, prepared remarks)"
+  },
+  {
+   "quote": "the comps for the services business become a bit more challenging as we go through the year",
+   "context_before": "a year ago, they improved during the course of the fiscal year last year. So",
+   "context_after": "But in general, as I mentioned, we still expect to grow double-digits in the June",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "not available (turn 55, Q&A response to Samik Chatterjee)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from celebrating record holiday-quarter results (iPhone +6%, EPS +16%) to explaining a 4% revenue decline and 10% iPhone drop through a $5B one-time adjustment, while shifting the growth story to GenAI/WWDC, a low-single-digit revenue growth guide with iPad up double digits, and new caveats on memory costs, FX, a lower gross margin guide and tougher Services comps."
+}

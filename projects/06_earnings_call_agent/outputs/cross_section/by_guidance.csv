@@ -1,0 +1,8 @@
+,ret_1d,ret_1d,car_5d,car_5d,drawdown_5d,drawdown_5d
+,mean,count,mean,count,mean,count
+llm_guidance,,,,,,
+lowered,-0.04,7,-0.095,7,-0.107,7
+not_provided,0.069,1,0.034,1,0.0,1
+raised,0.019,5,0.028,5,-0.004,5
+reaffirmed,-0.005,22,0.001,22,-0.029,22
+withdrawn,-0.068,1,-0.102,1,-0.102,1

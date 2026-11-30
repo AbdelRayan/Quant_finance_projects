@@ -1,0 +1,52 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 40,
+  "neutral_pct": 35,
+  "cautious_pct": 25
+ },
+ "hedge_word_count": {
+  "total": 19,
+  "breakdown": {
+   "challenging": 3,
+   "headwinds": 15,
+   "softness": 0,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 1,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  },
+  "note": "Exact listed forms only; the singular 'headwind' appeared 4 additional times and is excluded."
+ },
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 4.0,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "Is it probable? I don't know. Probably more 50-50 than it was before.",
+   "context_before": "of the range, but we reiterated the range. And that means 5% is still possible.",
+   "context_after": "So the range is valid. I wouldn't point today at the top end of the range.",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "Not available; Q&A response to Bonnie Herzog (turn 19)"
+  },
+  {
+   "quote": "Will it be a straight line to recovery? No. It probably takes a few more quarters before we turn back to growth",
+   "context_before": "upside as we've articulated before on a longer term on participating in the Chinese market.",
+   "context_after": "but we see the trend line improving.",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "Not available; Q&A response to Lauren Lieberman (turn 4)"
+  },
+  {
+   "quote": "So I would caution, I don't expect this to be a fast recovery. This will take some time.",
+   "context_before": "think they will be hesitant to order until they see good signs of consumption increases.",
+   "context_after": "Maybe last point on SK-II. Outside of China, the business is doing very well. We're growing double digits in Japan",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "Not available; Q&A response to Peter Grom (turn 37)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from expecting organic sales toward the upper end of 4-5% with accelerating volume and temporary headwinds, to flat volume, 3% organic growth, a walked-back upper-end call (now 'more 50-50'), a China/SK-II recovery pushed out 'another quarter or two' or more, and an EPS raise to 10-11% driven mainly by commodity and FX benefits rather than top-line strength."
+}

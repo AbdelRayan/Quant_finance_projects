@@ -91,3 +91,15 @@ def test_apply_labels_and_viz():
               viz.tone_ribbon(tr, "t"), viz.hedge_bars(nlp.hedge_word_counts(tr), "t"), viz.enum_badges(labels, "t"),
               viz.qa_chart(tr, labels, "t"), viz.quote_cards(tr, labels, "t"), viz.then_vs_now(labels, "t", "a", "b")]:
         f.canvas.draw()
+
+
+def test_validator_accepts_both_readings_of_tone_and_hedge_fields():
+    base = {"overall_sentiment_score": 6.0, "q_and_a_defensiveness_score": 4.0, "guidance_direction": "raised",
+            "capex_tone": "maintained", "forward_looking_specificity": "qualitative_only",
+            "top_three_cautious_phrases": [{}, {}, {}], "biggest_narrative_shift_vs_prior_quarter": "x"}
+    ok1 = {**base, "tone_breakdown": {"positive_pct": 50, "neutral_pct": 30, "cautious_pct": 20}, "hedge_word_count": 7}
+    ok2 = {**base, "tone_breakdown": {"positive": 50, "neutral": 30, "cautious": 20},
+           "hedge_word_count": {"headwinds": 3, "mixed": 1, "total": 4, "note": "plural counted"}}
+    bad = {**base, "tone_breakdown": {"positive": 50, "neutral": 30, "cautious": 10}, "hedge_word_count": "many"}
+    assert nlp.validate_output(ok1) == [] and nlp.validate_output(ok2) == []
+    assert len(nlp.validate_output(bad)) == 2

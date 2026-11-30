@@ -1,0 +1,37 @@
+{
+ "overall_sentiment_score": 6.0,
+ "tone_breakdown": {
+  "positive_pct": 46,
+  "neutral_pct": 36,
+  "cautious_pct": 18
+ },
+ "hedge_word_count": 8,
+ "guidance_direction": "raised",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.0,
+ "top_three_cautious_phrases": [
+  {
+   "phrase": "we are taking a responsibly conservative approach by assuming no material improvement in that part of the business for the remainder of this year",
+   "context_before": "the OTTAVA robotic surgery system to IDE, expanding VELYS use and launching new intraocular lenses. Due to dynamics in the Asia Pacific region, specifically in China,",
+   "context_after": "And as such, we expect MedTech adjusted operational sales growth for the full year 2024",
+   "speaker": "Joe Wolk (CFO)",
+   "timestamp": "not available (turn 4, prepared remarks)"
+  },
+  {
+   "phrase": "We do believe that this will be a headwind through the remainder of '24 and into '25.",
+   "context_before": "trauma, spine, endocutters and energy, and more recently, IOLs and sports in our Orthopaedics business.",
+   "context_after": "That said, we are absolutely confident that China continues and will continue to be an",
+   "speaker": "Tim Schmid (MedTech leader)",
+   "timestamp": "not available (turn 26, Q&A, Shagun Singh question)"
+  },
+  {
+   "phrase": "I do think the watch out that we all need to watch carefully is certainly the impact of the recently announced IV saline shortages, which if they do persist, could potentially impact surgical procedures across our portfolio.",
+   "context_before": "Milton over the last coming days especially in the areas most impacted by those storms.",
+   "context_after": "Thank you, Larry.",
+   "speaker": "Tim Schmid (MedTech leader)",
+   "timestamp": "not available (turn 11, Q&A, Larry Biegelsen question)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "The MedTech second-half recovery story was walked back, with full-year growth cut from about 6% to about 5% and China VBP, the anti-corruption campaign and wider APAC pressure now assumed to persist into 2025 rather than treated as a short-term, comp-driven blip, while enterprise sales and pre-M&A EPS guidance was still raised on Innovative Medicine strength."
+}

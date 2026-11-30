@@ -1,0 +1,47 @@
+{
+ "overall_sentiment_score": 5.0,
+ "tone_breakdown": {
+  "positive_pct": 40,
+  "neutral_pct": 40,
+  "cautious_pct": 20
+ },
+ "hedge_word_count": {
+  "total": 12,
+  "challenging": 1,
+  "headwinds": 9,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 2,
+  "note": "'headwinds' count includes one singular use ('channel mix headwind'). 'Softening', 'softer' and 'volatility' were not counted because they are not on the list."
+ },
+ "guidance_direction": "lowered",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we are prudently planning for revenue in the first half of the fiscal year to be down low single digits",
+   "context": "with operating margins expanding, excluding the impact of the restructuring charges in fiscal '24. However, we are prudently planning for revenue in the first half of the fiscal year to be down low single digits. As I mentioned earlier, this reflects near-term headwinds from lifecycle management of our key product franchises, more than",
+   "speaker": "Matthew Friend (CFO), prepared remarks",
+   "timestamp": "2024-03-21 call (17:00 call start; no intra-call timestamp available), turn 3"
+  },
+  {
+   "quote": "we expect lifecycle management of key product franchises to create some near-term headwinds, particularly on digital",
+   "context": "Ja, Sabrina, Kobe and Book and returned to strong double-digit growth this quarter in basketball. Looking ahead, we expect lifecycle management of key product franchises to create some near-term headwinds, particularly on digital. However, we are confident that we are taking the right actions to fuel brand momentum",
+   "speaker": "Matthew Friend (CFO), prepared remarks",
+   "timestamp": "2024-03-21 call (no intra-call timestamp available), turn 3"
+  },
+  {
+   "quote": "we're not assuming that economic conditions in the international markets in particular get better",
+   "context": "say at this point, is the way that we're thinking about the geography splits, is we're not assuming that economic conditions in the international markets in particular get better. It assumes a status quo, relative to where we are today. And next quarter, I'll",
+   "speaker": "Matthew Friend (CFO), Q&A response to Alex Straton",
+   "timestamp": "2024-03-21 call (no intra-call timestamp available), turn 23"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from a Q2 framing of 'turning the corner' with a $2B cost-savings plan and macro-driven (China/EMEA) guidance trims to an explicit admission that 'NIKE is not performing to our potential', a retreat from the Consumer Direct Acceleration mix targets in favor of wholesale reinvestment, accelerated pullbacks of core franchises (Air Force 1, Pegasus), and first-half FY25 revenue guided down low single digits with the recovery pushed to the second half."
+}

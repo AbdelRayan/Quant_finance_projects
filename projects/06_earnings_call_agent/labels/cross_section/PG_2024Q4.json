@@ -1,0 +1,49 @@
+{
+ "overall_sentiment_score": 5.5,
+ "tone_breakdown": {
+  "positive_pct": 40,
+  "neutral_pct": 30,
+  "cautious_pct": 30
+ },
+ "hedge_word_count": {
+  "total": 23,
+  "basis": "management speakers only; exact listed terms, case-insensitive; singular 'headwind' (4 uses in FY25 guidance remarks) not counted",
+  "breakdown": {
+   "challenging": 6,
+   "headwinds": 14,
+   "softness": 1,
+   "uncertainty": 0,
+   "cautious": 0,
+   "normalization": 2,
+   "elongated": 0,
+   "mixed": 0,
+   "choppy": 0,
+   "transitory": 0
+  }
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "accelerating",
+ "q_and_a_defensiveness_score": 4.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "those headwinds that we have experienced in H2 will still be with us in H1 of this fiscal year",
+   "context": "Now, what is important to understand, and we mentioned it in the prepared remarks, those headwinds that we have experienced in H2 will still be with us in H1 of this fiscal year, so we expect this year not to be linear and we have to accelerate sales growth throughout the quarters",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "2024-07-30 call; turn 7 (Q&A, response to Bryan Spillane); per-turn timestamp not available"
+  },
+  {
+   "quote": "many of the market-level challenges we've noted will not fully annualize or improve materially in our estimate until the second half of the year",
+   "context": "that the July to September period has the most difficult comp for the year, and many of the market-level challenges we've noted will not fully annualize or improve materially in our estimate until the second half of the year. On the bottom line, the foreign exchange and commodity headwinds skew a bit toward the front half",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "2024-07-30 call; turn 3 (prepared remarks, FY25 guidance); per-turn timestamp not available"
+  },
+  {
+   "quote": "unless we see a further decline in the market, which is entirely possible",
+   "context": "But I think the most mechanical driver is run rates are stable and stabilizing, therefore unless we see a further decline in the market, which is entirely possible, but if those run rates hold, that will drive annualization towards the back half of",
+   "speaker": "Andre Schulten (CFO)",
+   "timestamp": "2024-07-30 call; turn 42 (Q&A, response to Chris Carey on China); per-turn timestamp not available"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from presenting Q4 as a mathematically implied 4-5% organic-growth quarter with temporary headwinds easing sequentially to reporting 2% organic growth with global share down 30 bps, and now frames FY25 (3-5% organic sales, 5-7% core EPS vs. 12% in FY24) as an H1-trough, H2-recovery year that relies on China, SK-II and Middle East headwinds merely annualizing rather than improving."
+}

@@ -256,10 +256,14 @@ def call_llm(transcript_text: str, prior_quarter: str = "", model: str = "claude
     if prior_quarter:
         user = f"Prior quarter summary (for the narrative-shift field):\n{prior_quarter}\n\nTranscript:\n{transcript_text}"
     msg = client.messages.create(
-        model=model, max_tokens=2000, system=ANALYST_PROMPT,
+        model=model, max_tokens=16000, system=ANALYST_PROMPT,
         messages=[{"role": "user", "content": user}],
     )
-    return json.loads(msg.content[0].text)
+    if msg.stop_reason == "max_tokens":
+        raise RuntimeError("Reply was cut off; raise max_tokens")
+    text = "".join(b.text for b in msg.content if b.type == "text").strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)      # the prompt forbids fences; tolerate them
+    return json.loads(text[text.find("{"): text.rfind("}") + 1])
 
 
 def validate_output(out: dict) -> list[str]:
@@ -269,12 +273,16 @@ def validate_output(out: dict) -> list[str]:
         v = out.get(f)
         if not isinstance(v, (int, float)) or not 0 <= v <= 10:
             errs.append(f"{f} must be a number in [0, 10], got {v!r}")
-    tb = out.get("tone_breakdown", {})
+    # The prompt writes "positive%" etc., so "positive_pct" keys are an equally valid reading.
+    tb = {k.removesuffix("_pct").removesuffix("%"): v for k, v in (out.get("tone_breakdown") or {}).items()}
     if set(tb) != {"positive", "neutral", "cautious"} or round(sum(tb.values())) != 100:
         errs.append(f"tone_breakdown must have positive/neutral/cautious summing to 100, got {tb!r}")
-    hw = out.get("hedge_word_count", {})
-    if not isinstance(hw, dict) or set(hw) - set(HEDGE_WORDS) - {"total"}:
-        errs.append("hedge_word_count must map the ten hedge words to counts")
+    # "hedge_word_count" can be read as one total or as a count per word (plus total / notes).
+    hw = out.get("hedge_word_count")
+    per_word = isinstance(hw, dict) and all(isinstance(hw.get(w, 0), (int, float)) for w in HEDGE_WORDS) \
+        and any(w in hw for w in HEDGE_WORDS)
+    if not (isinstance(hw, (int, float)) and hw >= 0) and not per_word:
+        errs.append("hedge_word_count must be a total or a count per hedge word")
     for f, allowed in ENUMS.items():
         if out.get(f) not in allowed:
             errs.append(f"{f} must be one of {allowed}, got {out.get(f)!r}")

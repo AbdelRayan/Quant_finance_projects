@@ -1,0 +1,50 @@
+{
+ "overall_sentiment_score": 6.8,
+ "tone_breakdown": {
+  "positive_pct": 50,
+  "neutral_pct": 35,
+  "cautious_pct": 15
+ },
+ "hedge_word_count": {
+  "total": 5,
+  "challenging": 2,
+  "headwinds": 3,
+  "softness": 0,
+  "uncertainty": 0,
+  "cautious": 0,
+  "normalization": 0,
+  "elongated": 0,
+  "mixed": 0,
+  "choppy": 0,
+  "transitory": 0,
+  "counting_note": "'headwinds' count includes the singular 'headwind' (2 uses) plus 1 plural use. 'difficult compare' was used several times but is not on the tracked list, so it is not counted."
+ },
+ "guidance_direction": "reaffirmed",
+ "capex_tone": "maintained",
+ "q_and_a_defensiveness_score": 5.5,
+ "top_three_cautious_phrases": [
+  {
+   "quote": "we will have a challenging compare from a year ago",
+   "context_before": "can do from what we've given you here. Keep in mind on the Mac that",
+   "context_after": "given the fact that we launched and we had the full quarter impact of the",
+   "speaker": "Luca Maestri (CFO)",
+   "timestamp": "not available (turn 50, response to David Vogt, UBS)"
+  },
+  {
+   "quote": "it's very difficult mid-cycle to call upgrade rates",
+   "context_before": "that's kind of a state of where we currently are. In terms of upgrade rates,",
+   "context_after": "I would just say that with Apple Intelligence, we are very excited about the level",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "not available (turn 6, response to Erik Woodring, Morgan Stanley)"
+  },
+  {
+   "quote": "We have to understand the regulatory requirements before we can commit to doing that and commit a schedule to doing that.",
+   "context_before": "we can, obviously because our objective is always to get features out there for everyone.",
+   "context_after": "But we're very constructively engaged with both.",
+   "speaker": "Tim Cook (CEO)",
+   "timestamp": "not available (turn 62, response to Samik Chatterjee, JPMorgan; regulators referenced are the EU and China)"
+  }
+ ],
+ "forward_looking_specificity": "quantitative_guidance",
+ "biggest_narrative_shift_vs_prior_quarter": "Management moved from teasing an unannounced Generative AI opportunity and a 'low-single-digit' growth outlook with weak iPhone and China, to a delivered +5% quarter, a narrowed China decline, and Apple Intelligence positioned as the next iPhone upgrade catalyst, while still declining to quantify AI-driven demand, monetization or upgrade rates ('too early to tell')."
+}
