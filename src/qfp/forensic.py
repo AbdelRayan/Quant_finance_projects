@@ -85,10 +85,10 @@ def ratios(fin: pd.DataFrame, model: str = "Z") -> pd.DataFrame:
     for c in LINE_ITEMS:
         if c not in f:
             f[c] = np.nan
-    for c in ("inventory", "securities"):
+    for c in ("inventory", "securities", "long_term_debt"):   # not tagged / not printed -> none
         f[c] = f[c].fillna(0.0)
-    if f["total_liabilities"].isna().all() and f["equity_book"].notna().any():
-        f["total_liabilities"] = f["total_assets"] - f["equity_book"]
+    # total liabilities not tagged (Honeywell, HP, Nike): total assets - equity, year by year
+    f["total_liabilities"] = f["total_liabilities"].fillna(f["total_assets"] - f["equity_book"])
     p = f.shift(1)  # prior year
     r = pd.DataFrame(index=f.index)
 
@@ -114,6 +114,8 @@ def ratios(fin: pd.DataFrame, model: str = "Z") -> pd.DataFrame:
     gm = lambda x: _div(x["revenue"] - x["cogs"], x["revenue"])
     r["DSRI"] = _div(_div(f["receivables"], f["revenue"]), _div(p["receivables"], p["revenue"]))
     r["GMI"] = _div(gm(p), gm(f))
+    if f["cogs"].isna().all():   # no cost of sales at all (Visa, Mastercard, PayPal): GMI neutral (1.0)
+        r["GMI"] = np.where(f["revenue"].notna() & p["revenue"].notna(), 1.0, np.nan)
     r["AQI"] = _div(soft(f), soft(p))
     r["SGI"] = _div(f["revenue"], p["revenue"])
     r["DEPI"] = _div(dep_rate(p), dep_rate(f))
@@ -178,7 +180,10 @@ RULES = [  # (id, plain description, test on one year row + prior row)
     ("dso_jump", "DSO up more than 20% in a year", lambda r, p: r["dso"] > 1.2 * p["dso"]),
     ("receivables_outgrow_sales", "Receivables grew 10+ points faster than revenue",
      lambda r, p: r["receivables_growth"] - r["revenue_growth"] > 0.10),
-    ("weak_cash_conversion", "Operating cash flow below 80% of net income", lambda r, p: r["cash_conversion"] < 0.8),
+    # accruals > 0 = profit above cash flow; without it a loss year with positive cash flow
+    # (negative ratio) would fire although cash beat profit
+    ("weak_cash_conversion", "Operating cash flow below 80% of net income",
+     lambda r, p: r["cash_conversion"] < 0.8 and r["accruals_ratio"] > 0),
     ("high_accruals", "Accruals above 5% of assets", lambda r, p: r["accruals_ratio"] > 0.05),
     ("dio_jump", "Inventory days up more than 20%", lambda r, p: r["dio"] > 1.2 * p["dio"]),
     ("margin_squeeze", "Gross margin down more than 3 points", lambda r, p: r["gross_margin"] < p["gross_margin"] - 0.03),

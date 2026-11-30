@@ -1,5 +1,5 @@
 {
- "note": "Each company is tested on the 5 fiscal years BEFORE its problems became public (years = [first, last]); one extra earlier year is loaded as the Beneish base. 'case' = later charged, restated or exposed; 'peer' = same industry and period, no known problem. Tickers are resolved to SEC CIK numbers at run time; add \"cik\" for any that fail. Altman model: Z for manufacturers/retail, Z'' for payments/services.",
+ "note": "Each company is tested on the 5 fiscal years BEFORE its problems became public (years = [first, last]); one extra earlier year is loaded as the Beneish base. 'case' = later charged, restated or exposed; 'peer' = same industry and period, no known problem. Tickers are resolved to SEC CIK numbers at run time; add \"cik\" for any that fail (a list for a company that changed registrant; the first wins). Altman model: Z for manufacturers/retail, Z'' for payments/services.",
  "companies": [
   {"ticker": "UAA",  "name": "Under Armour",        "role": "case", "years": [2012, 2016], "altman_model": "Z",   "event": "SEC settlement 2021: pulled forward sales in 2015-2016 to hit growth targets (probe reported Nov 2017)", "pattern": "channel_stuffing"},
   {"ticker": "MDXG", "name": "MiMedx",              "role": "case", "years": [2012, 2016], "altman_model": "Z",   "event": "Restated 2012-2016 revenue; executives convicted of channel-stuffing scheme", "pattern": "channel_stuffing"},
@@ -7,17 +7,17 @@
   {"ticker": "GE",   "name": "General Electric",    "role": "case", "years": [2014, 2018], "altman_model": "Z",   "event": "SEC 2020: misled investors on power profits and insurance reserves 2015-2017", "pattern": "cookie_jar_reserves"},
   {"ticker": "SMCI", "name": "Super Micro Computer","role": "case", "years": [2013, 2017], "altman_model": "Z",   "event": "2018 delayed filings; restated FY2015-2017 revenue recognition (SEC settlement 2020)", "pattern": "premature_revenue_recognition"},
   {"ticker": "BHC",  "name": "Valeant (Bausch Health)", "role": "case", "years": [2011, 2015], "altman_model": "Z", "event": "Oct 2015: Philidor specialty pharmacy, undisclosed related party; restated 2014 revenue", "pattern": "related_party_transactions"},
-  {"ticker": "SNCR", "name": "Synchronoss",         "role": "case", "years": [2012, 2016], "altman_model": "Z''", "event": "2018 restatement of 2015-2016 revenue; SEC settlement 2022", "pattern": "round_tripping"},
+  {"ticker": "SNCR", "cik": 1131554, "name": "Synchronoss",         "role": "case", "years": [2012, 2016], "altman_model": "Z''", "event": "2018 restatement of 2015-2016 revenue; SEC settlement 2022", "pattern": "round_tripping"},
   {"ticker": "V",    "name": "Visa",                "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer"},
   {"ticker": "MA",   "name": "Mastercard",          "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer"},
   {"ticker": "PYPL", "name": "PayPal",              "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer"},
-  {"ticker": "FI",   "name": "Fiserv",              "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer"},
+  {"ticker": "FI",   "cik": 798354, "name": "Fiserv",              "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer"},
   {"ticker": "GPN",  "name": "Global Payments",     "role": "peer", "years": [2014, 2018], "altman_model": "Z''", "event": "Wirecard payments peer (merchant acquiring)"},
   {"ticker": "NKE",  "name": "Nike",                "role": "peer", "years": [2012, 2016], "altman_model": "Z",   "event": "Under Armour peer"},
   {"ticker": "LULU", "name": "Lululemon",           "role": "peer", "years": [2012, 2016], "altman_model": "Z",   "event": "Under Armour peer"},
   {"ticker": "GIS",  "name": "General Mills",       "role": "peer", "years": [2015, 2018], "altman_model": "Z",   "event": "Kraft Heinz peer"},
   {"ticker": "HON",  "name": "Honeywell",           "role": "peer", "years": [2014, 2018], "altman_model": "Z",   "event": "GE peer"},
   {"ticker": "HPQ",  "name": "HP Inc",              "role": "peer", "years": [2013, 2017], "altman_model": "Z",   "event": "Super Micro peer"},
-  {"ticker": "MDT",  "name": "Medtronic",           "role": "peer", "years": [2012, 2016], "altman_model": "Z",   "event": "MiMedx peer"}
+  {"ticker": "MDT",  "cik": [1613103, 64670], "name": "Medtronic",           "role": "peer", "years": [2012, 2016], "altman_model": "Z",   "event": "MiMedx peer"}
  ]
 }
