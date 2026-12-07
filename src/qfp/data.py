@@ -79,3 +79,28 @@ def clean_prices(
         "large_jumps": jumps.to_dict(),
     }
     return cleaned, report
+
+
+def fred_series(series_id: str = "DGS10", cache_dir: Path = CACHE_DIR, refresh: bool = False) -> pd.Series:
+    """A FRED series (e.g. DGS10, the 10-year Treasury yield in %), from the free CSV endpoint.
+
+    Cached as CSV like the prices; missing days (FRED writes ".") are dropped.
+    """
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_dir / f"fred_{series_id}.csv"
+    if not path.exists() or refresh:
+        import requests   # FRED drops urllib connections; requests with a curl-style agent works
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+        r = requests.get(url, timeout=60, headers={"User-Agent": "curl/8.7.1"})
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    return parse_fred_csv(path.read_text(), series_id)
+
+
+def parse_fred_csv(text: str, series_id: str) -> pd.Series:
+    from io import StringIO
+    df = pd.read_csv(StringIO(text))
+    s = pd.to_numeric(df[series_id], errors="coerce")
+    s.index = pd.to_datetime(df.iloc[:, 0])
+    s.index.name = "date"
+    return s.dropna().rename(series_id)
