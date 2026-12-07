@@ -29,16 +29,14 @@ def test_check_quotes():
 
 def test_ask_raises_on_cutoff(monkeypatch):
     fake = SimpleNamespace(stop_reason="max_tokens", content=[])
-    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **k: fake)))
-    monkeypatch.setattr(llm, "_client", lambda: client)
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(messages=SimpleNamespace(create=lambda **k: fake)))
     with pytest.raises(RuntimeError):
         llm.ask("sys", {"x": 1})
 
 
 def test_ask_returns_json(monkeypatch):
     fake = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text='{"ok": true}')])
-    client = SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=lambda **k: fake)))
-    monkeypatch.setattr(llm, "_client", lambda: client)
+    monkeypatch.setattr(llm, "_client", SimpleNamespace(messages=SimpleNamespace(create=lambda **k: fake)))
     assert llm.ask("sys", "hi", as_json=True) == {"ok": True}
 
 

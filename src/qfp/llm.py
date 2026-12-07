@@ -14,11 +14,15 @@ import unicodedata
 from difflib import SequenceMatcher
 
 MODEL = "claude-opus-5-5"   # same model as Projects 6-8
+_client = None
 
 
-def _client():
-    import anthropic  # optional dependency
-    return anthropic.Anthropic()   # reads ANTHROPIC_API_KEY
+def client():
+    global _client
+    if _client is None:
+        import anthropic  # optional dependency
+        _client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY
+    return _client
 
 
 def to_text(payload) -> str:
@@ -26,29 +30,29 @@ def to_text(payload) -> str:
 
 
 def parse_json(text: str):
-    """Strip ``` fences and any words around the JSON object or list."""
-    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    """The JSON object or list inside ``text`` (code fences and surrounding words ignored)."""
+    text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     starts = [i for i in (text.find("{"), text.find("[")) if i >= 0]
     if not starts:
-        raise ValueError("no JSON in reply")
+        raise ValueError(f"no JSON in reply: {text[:200]!r}")
     i = min(starts)
     j = text.rfind("}" if text[i] == "{" else "]")
     return json.loads(text[i: j + 1])
 
 
-def ask(system: str, payload, max_tokens: int = 16000, as_json: bool = False, effort: str = "high"):
-    """One Claude call. Raises instead of silently returning a cut-off or declined answer."""
-    msg = _client().beta.messages.create(
-        model=MODEL, max_tokens=max_tokens, system=system,
-        messages=[{"role": "user", "content": to_text(payload)}],
-        output_config={"effort": effort},
-        betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-    )
-    if msg.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined: {getattr(msg, 'stop_details', '')}")
-    if msg.stop_reason == "max_tokens":
-        raise RuntimeError("Reply was cut off; raise max_tokens")
-    text = "".join(b.text for b in msg.content if b.type == "text").strip()
+def ask(system: str, payload, max_tokens: int = 16_000, as_json: bool = False, model: str = MODEL):
+    """One call: ``system`` prompt + ``payload`` (str, or anything JSON-serialisable).
+
+    Joins only the *text* blocks (the model may think first), and raises instead of returning a
+    reply that was cut off at ``max_tokens`` or declined.
+    """
+    resp = client().messages.create(model=model, max_tokens=max_tokens, system=system,
+                                    messages=[{"role": "user", "content": to_text(payload)}])
+    if resp.stop_reason == "max_tokens":
+        raise RuntimeError(f"reply cut off at max_tokens={max_tokens}; raise it")
+    if resp.stop_reason == "refusal":
+        raise RuntimeError("Claude declined to answer")
+    text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text").strip()
     return parse_json(text) if as_json else text
 
 
