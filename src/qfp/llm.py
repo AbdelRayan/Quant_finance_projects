@@ -57,7 +57,8 @@ def ask(system: str, payload, max_tokens: int = 16_000, as_json: bool = False, m
 
 
 # ------------------------------------------------------------------ checks
-_NUM = re.compile(r"(?<![\w.])[-−]?\$?\d[\d,]*(?:\.\d+)?\s*(?:%|bn|billion|m|million|x)?", re.I)
+# unit words must end there: "9 months" is not 9 million
+_NUM = re.compile(r"(?<![\w.])[-−]?\$?\d[\d,]*(?:\.\d+)?\s*(?:%|bn\b|billion\b|million\b|m\b|x\b)?", re.I)
 
 
 def _norm(s: str) -> str:

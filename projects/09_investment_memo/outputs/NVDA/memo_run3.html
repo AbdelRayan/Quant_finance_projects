@@ -1,0 +1,339 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>NVIDIA (NVDA) first-draft memo</title>
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:860px;margin:28px auto;color:#1d1d1f;font-size:14px;line-height:1.45}
+h1{font-size:22px;margin-bottom:2px} h2{font-size:16px;border-bottom:1px solid #c9d3e0;padding-bottom:3px;margin-top:22px;color:#1f3a5f}
+.meta{color:#555;font-size:12px} .disc{background:#fff4e5;padding:6px 10px;border-radius:4px;font-size:12px}
+table{border-collapse:collapse;font-size:12px;margin:8px 0} td,th{border:1px solid #ddd;padding:3px 7px;text-align:right} th{background:#f2f5f9}
+img{max-width:100%} code{font-size:11px} .src{color:#8a8f98;font-size:9px;word-break:break-all}
+td .src{display:block}</style></head><body>
+<h1>NVIDIA (NVDA): first-draft investment memo</h1>
+<div class="meta">Date: 2026-12-07 · Financials: SEC EDGAR XBRL (CIK 1045810); 10-K: <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm">10-K filed 2026-02-25 for period ending 2026-01-25</a> ·
+Market data: Yahoo Finance (2026-12-07) · Risk-free rate: FRED DGS10 5.08% (2026-12-03 (FRED DGS10))</div>
+<p class="disc"><b>Educational project. Not investment advice.</b> Draft written by a language model from the inputs below; every number is checked by code against those inputs.</p>
+<h1>NVIDIA (NVDA): First-Draft Investment Memo</h1>
+<h2>Company snapshot</h2>
+<p>NVIDIA designs accelerated computing platforms: GPUs, CPUs, networking and the CUDA software stack. Its Data Center offerings are "typically delivered to customers as rack-scale systems" <span class="src">[FILING_TEXT.business]</span>. It makes money by selling hardware through two segments, Compute &amp; Networking ($193,479m <span class="src">[FILING_TEXT.mdna]</span>) and Graphics ($22,459m <span class="src">[FILING_TEXT.mdna]</span>), plus some paid software licences. Scale: FY2026 revenue was $215,938m <span class="src">[COMPANY_DATA.revenue FY2026]</span>, and market cap is $3,080,674.3m <span class="src">[COMPANY_DATA.market.market_cap_musd]</span>.</p>
+<h2>Thesis</h2>
+<ul>
+<li><strong>Growth has compounded at very high rates.</strong> Revenue CAGR was 68.3% <span class="src">[COMPANY_DATA.revenue_cagr_pct.FY2022-FY2026]</span> and FCF CAGR was 85.7% <span class="src">[COMPANY_DATA.fcf_cagr_pct.FY2022-FY2026]</span>. The next platform, Rubin, promises "up to a 10x reduction" in cost per token versus Blackwell <span class="src">[FILING_TEXT.business]</span>.</li>
+<li><strong>The earnings multiple is low against peers.</strong> NVIDIA trades at 25.7x P/E <span class="src">[COMPANY_DATA.current_pe]</span> versus a peer median of 55.35x <span class="src">[VALUATION.peer_stats.pe.median]</span>. View: that is a discount despite structurally higher margins.</li>
+<li><strong>The market implies growth well below recent results.</strong> The reverse DCF implies 39.1% <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> five-year FCF growth, against FY2026 revenue growth of 65.5% <span class="src">[COMPANY_DATA.revenue_growth_pct FY2026]</span>. View: the bar is below recent delivery, but it is not low in absolute terms.</li>
+</ul>
+<h2>Financial trend</h2>
+<table>
+<thead>
+<tr>
+<th>FY</th>
+<th>Revenue $m</th>
+<th>Op margin %</th>
+<th>FCF margin %</th>
+<th>FCF/NI %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>26,914 <span class="src">[COMPANY_DATA.revenue FY2022]</span></td>
+<td>37.3 <span class="src">[COMPANY_DATA.operating_margin_pct FY2022]</span></td>
+<td>30.2 <span class="src">[COMPANY_DATA.fcf_margin_pct FY2022]</span></td>
+<td>83.4 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2022]</span></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>26,974 <span class="src">[COMPANY_DATA.revenue FY2023]</span></td>
+<td>15.7 <span class="src">[COMPANY_DATA.operating_margin_pct FY2023]</span></td>
+<td>14.1 <span class="src">[COMPANY_DATA.fcf_margin_pct FY2023]</span></td>
+<td>87.2 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2023]</span></td>
+</tr>
+<tr>
+<td>2024</td>
+<td>60,922 <span class="src">[COMPANY_DATA.revenue FY2024]</span></td>
+<td>54.1 <span class="src">[COMPANY_DATA.operating_margin_pct FY2024]</span></td>
+<td>44.4 <span class="src">[COMPANY_DATA.fcf_margin_pct FY2024]</span></td>
+<td>90.8 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2024]</span></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>130,497 <span class="src">[COMPANY_DATA.revenue FY2025]</span></td>
+<td>62.4 <span class="src">[COMPANY_DATA.operating_margin_pct FY2025]</span></td>
+<td>46.6 <span class="src">[COMPANY_DATA.fcf_margin_pct FY2025]</span></td>
+<td>83.5 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2025]</span></td>
+</tr>
+<tr>
+<td>2026</td>
+<td>215,938 <span class="src">[COMPANY_DATA.revenue FY2026]</span></td>
+<td>60.4 <span class="src">[COMPANY_DATA.operating_margin_pct FY2026]</span></td>
+<td>44.8 <span class="src">[COMPANY_DATA.fcf_margin_pct FY2026]</span></td>
+<td>80.5 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2026]</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Growth is decelerating.</strong> It peaked at 125.9% <span class="src">[COMPANY_DATA.revenue_growth_pct FY2024]</span> and slowed to 65.5% <span class="src">[COMPANY_DATA.revenue_growth_pct FY2026]</span>. FY2023 shows the business can stall: growth was 0.2% <span class="src">[COMPANY_DATA.revenue_growth_pct FY2023]</span>.</p>
+<p><strong>Margins have plateaued.</strong>
+- Gross margin fell to 71.1% from 75.0% <span class="src">[FILING_TEXT.mdna]</span>.
+- That figure includes a $4.5 billion H20 charge <span class="src">[FILING_TEXT.mdna]</span>.</p>
+<p><strong>Cash conversion is drifting lower.</strong> View: part of the decline is a denominator effect. FY2026 net income includes $9,022m of "other income, net" <span class="src">[FILING_TEXT.mdna]</span>, mostly unrealised investment gains.</p>
+<p><strong>FCF may be flattered.</strong> Equity investments and the Groq licence sit in investing cash flow <span class="src">[FILING_TEXT.mdna]</span>, so they are not deducted from FCF.</p>
+<h2>Risks (ranked by severity)</h2>
+<ol>
+<li><strong>AI capex digestion combined with customer concentration (challenges the thesis).</strong> Two direct customers accounted for 22% and 14% of revenue <span class="src">[FILING_TEXT.mdna]</span>. The company's own filing says it has had supply/demand mismatches "significantly harmed our financial results" <span class="src">[FILING_TEXT.risk_factors]</span>. A capex pause would hit a cost base built on prepaid supply commitments.
+   <em>Monitor:</em> hyperscaler capex commentary, NVIDIA purchase obligations, and inventory provisions.</li>
+<li><strong>Circularity in revenue quality.</strong> NVIDIA invested $17.5 billion in private companies, including AI model makers that buy its products <span class="src">[FILING_TEXT.mdna]</span>. It also provided $3.5 billion in guarantees to early-stage companies <span class="src">[FILING_TEXT.mdna]</span>. View: some demand may be vendor-financed.
+   <em>Monitor:</em> the investment ledger versus customer lists, and guarantee draws.</li>
+<li><strong>Export controls and China.</strong> The company states it is "effectively foreclosed" from China data center <span class="src">[FILING_TEXT.business]</span>. It has generated no H200 revenue to date <span class="src">[FILING_TEXT.mdna]</span>, and any H200 sales face a 25% tariff <span class="src">[FILING_TEXT.mdna]</span>.
+   <em>Monitor:</em> USG replacement rule and GAIN AI Act status.</li>
+<li><strong>Competition from custom ASICs and other GPU vendors.</strong> Hyperscalers design in-house chips <span class="src">[FILING_TEXT.business]</span>, and gross margin has already slipped 3.9 points <span class="src">[FILING_TEXT.mdna]</span>.
+   <em>Monitor:</em> gross-margin trajectory through the Rubin ramp.</li>
+<li><strong>Supply-chain concentration in Asia.</strong> NVIDIA depends on TSMC, CoWoS packaging and Taiwan-concentrated manufacturing <span class="src">[FILING_TEXT.business]</span>. Lead times have exceeded 12 months <span class="src">[FILING_TEXT.risk_factors]</span>.
+   <em>Monitor:</em> geopolitical events and progress of US-based capacity.</li>
+</ol>
+<h2>Catalysts</h2>
+<ul>
+<li><strong>Rubin production shipments</strong>, expected in the "second half of fiscal year 2027" <span class="src">[FILING_TEXT.business]</span>. Timeframe: now through roughly early 2027.</li>
+<li><strong>FY2027 annual results.</strong> View: likely around February 2027, based on the prior filing date of 2026-02-25 <span class="src">[FILING_TEXT.source]</span>. This would test whether the 39.1% implied growth <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> is conservative.</li>
+<li><strong>Buyback support.</strong> $58.5 billion of authorization remains <span class="src">[FILING_TEXT.mdna]</span>. Timeframe: ongoing.</li>
+<li><strong>OpenAI investment and partnership agreement.</strong> Not yet finalized <span class="src">[FILING_TEXT.mdna]</span>. Timing not provided.</li>
+</ul>
+<h2>Valuation view</h2>
+<p>The DCF yields three scenarios:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Value/share</th>
+<th>Growth</th>
+<th>WACC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>$47.48 <span class="src">[VALUATION.dcf.bear.value_per_share]</span></td>
+<td>14% <span class="src">[VALUATION.dcf.bear.growth]</span></td>
+<td>15.45% <span class="src">[VALUATION.dcf.bear.wacc]</span></td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$66.19 <span class="src">[VALUATION.dcf.base.value_per_share]</span></td>
+<td>20% <span class="src">[VALUATION.dcf.base.growth]</span></td>
+<td>14.45% <span class="src">[VALUATION.dcf.base.wacc]</span></td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$88.95 <span class="src">[VALUATION.dcf.bull.value_per_share]</span></td>
+<td>26% <span class="src">[VALUATION.dcf.bull.growth]</span></td>
+<td>13.95% <span class="src">[VALUATION.dcf.bull.wacc]</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the price sits.</strong> The current price is $127.6 <span class="src">[COMPANY_DATA.market.price]</span>, which is -48.1% <span class="src">[VALUATION.upside_to_base_pct]</span> versus base. It is above even the most optimistic sensitivity cell of $93.67 <span class="src">[VALUATION.sensitivity_value_per_share.12.4%.24.0%]</span>.</p>
+<p><strong>What is priced in.</strong> The market implies 39.1% <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> five-year FCF growth.</p>
+<p><strong>Caveats on the DCF:</strong>
+- The base growth rate is mechanically capped at 20% <span class="src">[VALUATION.base_growth_rule]</span>.
+- The WACC of 14.45% <span class="src">[VALUATION.wacc_base_pct]</span> is high because it rests on an adjusted beta of 1.879 <span class="src">[VALUATION.beta_adjusted]</span>.
+- Net debt of -2,137 <span class="src">[VALUATION.net_debt_musd]</span> omits FY2026 marketable securities of 51,951 <span class="src">[FILING_TEXT.mdna]</span>, a known data gap <span class="src">[COMPANY_DATA.data_gaps]</span>. View: correcting this raises value only modestly relative to the gap to price.</p>
+<p><strong>Peers point the other way.</strong>
+- Median EV/sales implies $141.2 <span class="src">[VALUATION.implied_price_from_peers.ev_sales.median]</span>.
+- Median P/E implies $275.22 <span class="src">[VALUATION.implied_price_from_peers.pe.median]</span>.
+- View: the peer set is noisy, since AMD trades at 161.2x <span class="src">[VALUATION.peer_table.AMD.pe]</span>. NVIDIA's EV/sales of 14.26 <span class="src">[COMPANY_DATA.current_ev_sales]</span> sits near the peer median of 15.78 <span class="src">[VALUATION.peer_stats.ev_sales.median]</span>.</p>
+<p><strong>Price context.</strong> The stock is near its 52-week low of $124.5 <span class="src">[COMPANY_DATA.market.week52_low]</span>, versus a high of $243.37 <span class="src">[COMPANY_DATA.market.week52_high]</span>. The cause is not provided.</p>
+<h2>Draft view</h2>
+<p><strong>Hold.</strong></p>
+<p>View: the stock is cheap on earnings versus peers, and the implied growth is below recent delivery. However, the DCF cannot justify the price even at bull inputs. The drawdown toward the 52-week low is unexplained by the inputs, and revenue-quality concerns (concentration and vendor financing) are unresolved.</p>
+<p><strong>What would change my mind:</strong>
+- Toward Accumulate: FY2027 data showing growth sustainably above 39.1% <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> with stable margins, plus a clean explanation for the price decline.
+- Toward Avoid: evidence of customer capex cuts or investee-driven revenue.</p>
+<h2>Open questions for diligence</h2>
+<ol>
+<li><strong>Why has the stock fallen?</strong> What drove the decline from $243.37 <span class="src">[COMPANY_DATA.market.week52_high]</span>? Interim FY2027 results, guidance and news are not provided.</li>
+<li><strong>Rerun the DCF on corrected inputs.</strong></li>
+<li>Use full cash plus marketable securities of $62.6 billion <span class="src">[FILING_TEXT.mdna]</span>.</li>
+<li>Test FCF after strategic investments and the Groq payment.</li>
+<li>Test a WACC that is less beta-driven.</li>
+<li><strong>Quantify vendor-financed revenue.</strong> How much revenue traces to the $17.5 billion <span class="src">[FILING_TEXT.mdna]</span> of investees, to the guaranteed partners, and to the unnamed "AI research and deployment company" <span class="src">[FILING_TEXT.mdna]</span>?</li>
+</ol>
+<h2>Appendix A: 5-year financials (USD m, from SEC filings)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Revenue (USD m)</th>
+      <th>Growth %</th>
+      <th>Op. margin %</th>
+      <th>Net margin %</th>
+      <th>FCF (USD m)</th>
+      <th>FCF / net income %</th>
+      <th>Net debt (USD m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>FY2022</th>
+      <td>26,914.0</td>
+      <td>61.4</td>
+      <td>37.3</td>
+      <td>36.2</td>
+      <td>8,132.0</td>
+      <td>83.4</td>
+      <td>-10,262.0</td>
+    </tr>
+    <tr>
+      <th>FY2023</th>
+      <td>26,974.0</td>
+      <td>0.2</td>
+      <td>15.7</td>
+      <td>16.2</td>
+      <td>3,808.0</td>
+      <td>87.2</td>
+      <td>-2,343.0</td>
+    </tr>
+    <tr>
+      <th>FY2024</th>
+      <td>60,922.0</td>
+      <td>125.9</td>
+      <td>54.1</td>
+      <td>48.8</td>
+      <td>27,021.0</td>
+      <td>90.8</td>
+      <td>-16,275.0</td>
+    </tr>
+    <tr>
+      <th>FY2025</th>
+      <td>130,497.0</td>
+      <td>114.2</td>
+      <td>62.4</td>
+      <td>55.8</td>
+      <td>60,853.0</td>
+      <td>83.5</td>
+      <td>-34,747.0</td>
+    </tr>
+    <tr>
+      <th>FY2026</th>
+      <td>215,938.0</td>
+      <td>65.5</td>
+      <td>60.4</td>
+      <td>55.6</td>
+      <td>96,676.0</td>
+      <td>80.5</td>
+      <td>-2,137.0</td>
+    </tr>
+  </tbody>
+</table>
+<img src="revenue_margins.png">
+<h2>Appendix B: valuation (computed in Python)</h2>
+<img src="football_field.png">
+<p>DCF value per share by WACC (rows) and 5-year growth (columns), terminal growth 2.5%, from normalised FCF:</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>16.0%</th>
+      <th>18.0%</th>
+      <th>20.0%</th>
+      <th>22.0%</th>
+      <th>24.0%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>12.4%</th>
+      <td>69.69</td>
+      <td>75.14</td>
+      <td>80.94</td>
+      <td>87.11</td>
+      <td>93.67</td>
+    </tr>
+    <tr>
+      <th>13.4%</th>
+      <td>62.87</td>
+      <td>67.71</td>
+      <td>72.88</td>
+      <td>78.37</td>
+      <td>84.20</td>
+    </tr>
+    <tr>
+      <th>14.4%</th>
+      <td>57.20</td>
+      <td>61.55</td>
+      <td>66.19</td>
+      <td>71.12</td>
+      <td>76.35</td>
+    </tr>
+    <tr>
+      <th>15.4%</th>
+      <td>52.42</td>
+      <td>56.36</td>
+      <td>60.55</td>
+      <td>65.01</td>
+      <td>69.74</td>
+    </tr>
+    <tr>
+      <th>16.4%</th>
+      <td>48.33</td>
+      <td>51.92</td>
+      <td>55.74</td>
+      <td>59.80</td>
+      <td>64.10</td>
+    </tr>
+  </tbody>
+</table>
+<p>Peers on their own latest fiscal year (USD m):</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ticker</th>
+      <th>fiscal_year_end</th>
+      <th>revenue</th>
+      <th>net_income</th>
+      <th>market_cap</th>
+      <th>ev_sales</th>
+      <th>pe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AMD</td>
+      <td>2025-12-27</td>
+      <td>34,639.00</td>
+      <td>4,335.00</td>
+      <td>698,818.40</td>
+      <td>20.08</td>
+      <td>161.20</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>2025-11-02</td>
+      <td>63,887.00</td>
+      <td>23,126.00</td>
+      <td>1,457,699.40</td>
+      <td>23.53</td>
+      <td>63.00</td>
+    </tr>
+    <tr>
+      <td>QCOM</td>
+      <td>2026-09-27</td>
+      <td>43,120.00</td>
+      <td>13,628.00</td>
+      <td>170,087.20</td>
+      <td>4.13</td>
+      <td>12.50</td>
+    </tr>
+    <tr>
+      <td>INTC</td>
+      <td>2025-12-27</td>
+      <td>52,853.00</td>
+      <td>-267.00</td>
+      <td>292,165.60</td>
+      <td>6.14</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>MRVL</td>
+      <td>2026-01-31</td>
+      <td>8,194.60</td>
+      <td>2,670.10</td>
+      <td>127,477.40</td>
+      <td>15.78</td>
+      <td>47.70</td>
+    </tr>
+  </tbody>
+</table>
+<p class="meta">Assumptions: equity risk premium 5.0%, beta 1.879 (Blume-adjusted from 2.318), pre-tax cost of debt = risk-free + 1 pt, tax 21%,
+base growth = revenue CAGR FY2022-FY2026 clipped to 2%-20%; starting FCF = median free-cash-flow margin of the 5 years x latest revenue (smooths one-off years); the bear case starts from the lower of latest and normalised FCF; bear = base -6 pts, WACC +1 pt, terminal 2.0%; bull = base +6 pts (max 30%), WACC -0.5 pt, terminal 3.0%.</p>
+</body></html>

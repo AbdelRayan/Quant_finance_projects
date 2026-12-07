@@ -79,24 +79,26 @@ def company_facts(cik: int) -> dict:
     return json.loads(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json"))
 
 
-def _facts_frame(facts: dict, item: str) -> pd.DataFrame:
+def _facts_frame(facts: dict, item: str, tags: list[str] | None = None, flow: bool | None = None) -> pd.DataFrame:
     """All annual (10-K, full-year) values of one line item, one row per (period end, filing, tag).
 
     Every tag in ``TAGS[item]`` is read, not only the first one that has data: companies switch
     tags over time (e.g. ``SalesRevenueNet`` until 2017, ``RevenueFromContractWithCustomer...``
     after), so a first-match rule leaves whole years empty. ``prio`` = position in ``TAGS[item]``
-    (for ``TAKE_LARGEST`` items: larger values first).
+    (for ``TAKE_LARGEST`` items: larger values first). ``tags`` / ``flow`` override the built-in
+    tag list and the flow-vs-balance rule for items not in ``TAGS`` (Project 9 uses this).
     """
     gaap = facts.get("facts", {}).get("us-gaap", {})
     parts = []
-    for prio, tag in enumerate({**TAGS, **FALLBACK}[item]):
+    flow = (item in FLOWS) if flow is None else flow
+    for prio, tag in enumerate(tags or {**TAGS, **FALLBACK}[item]):
         vals = gaap.get(tag, {}).get("units", {}).get("USD")
         if not vals:
             continue
         df = pd.DataFrame(vals)
         df = df[df["form"].str.startswith("10-K")].copy()
         df["end"] = pd.to_datetime(df["end"])
-        if item in FLOWS:
+        if flow:
             if "start" not in df:
                 continue
             days = (df["end"] - pd.to_datetime(df["start"])).dt.days
@@ -207,6 +209,52 @@ def extract_item7(text: str) -> str:
         if len(seg) > len(best):
             best = seg
     return best
+
+
+def extract_item(text: str, start: str, end: str) -> str:
+    """Longest stretch from a heading matching ``start`` to the next heading matching ``end``
+    (the longest skips the table of contents, where headings sit a few lines apart)."""
+    best = ""
+    for m0 in re.finditer(start, text):
+        s = m0.start()
+        m = re.search(end, text[m0.end():])   # table-of-contents hits give tiny segments
+        seg = text[s: m0.end() + m.start()] if m else ""
+        if len(seg) > len(best):
+            best = seg
+    return best
+
+
+TENK_ITEMS = {  # Item -> (start heading, next heading); both must start a line of the text.
+    # Titles are not required: filings split them ("ITEM 1A. RIS K FACTORS", "Item 1A.\n\nRisk Factors"),
+    # and cross-references ("see Item 1A. Risk Factors") sit mid-line, so line starts are what count.
+    "business": (r"(?im)^[ \t]*item\s*1(?![0-9abc])", r"(?im)^[ \t]*item\s*1a(?![a-z0-9])"),
+    "risk_factors": (r"(?im)^[ \t]*item\s*1a(?![a-z0-9])", r"(?im)^[ \t]*item\s*(?:1b|1c|2)(?![a-z0-9])"),
+    "mdna": (r"(?im)^[ \t]*item\s*7(?![0-9a])", r"(?im)^[ \t]*item\s*(?:7a|8)(?![a-z0-9])"),
+}
+
+
+def latest_10k(cik: int, before: str | None = None) -> dict:
+    """The latest 10-K (filed on or before ``before``, YYYY-MM-DD): url, filing date, period end, text."""
+    f = _filings(cik)
+    f = f[f["form"] == "10-K"]
+    if before:
+        f = f[f["filingDate"] <= before]
+    row = f.sort_values("filingDate").iloc[-1]
+    url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{row['accessionNumber'].replace('-', '')}/{row['primaryDocument']}"
+    return {"url": url, "filed": row["filingDate"], "period_end": row["reportDate"],
+            "text": html_to_text(_get(url).decode("utf-8", "ignore"))}
+
+
+def tenk_for_period(cik: int, period_end: str) -> dict:
+    """The 10-K whose report date is ``period_end`` (YYYY-MM-DD), same fields as ``latest_10k``."""
+    f = _filings(cik)
+    f = f[(f["form"] == "10-K") & (f["reportDate"] == period_end)].sort_values("filingDate")
+    if f.empty:
+        raise LookupError(f"no 10-K for period {period_end}")
+    row = f.iloc[0]
+    url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{row['accessionNumber'].replace('-', '')}/{row['primaryDocument']}"
+    return {"url": url, "filed": row["filingDate"], "period_end": row["reportDate"],
+            "text": html_to_text(_get(url).decode("utf-8", "ignore"))}
 
 
 def mdna_text(cik: int, fiscal_year: int) -> dict:

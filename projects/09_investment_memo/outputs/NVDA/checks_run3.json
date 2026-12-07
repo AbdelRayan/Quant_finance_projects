@@ -1,0 +1,661 @@
+{
+ "structure": {
+  "sections_ok": true,
+  "headings": [
+   "Company snapshot",
+   "Thesis",
+   "Financial trend",
+   "Risks (ranked by severity)",
+   "Catalysts",
+   "Valuation view",
+   "Draft view",
+   "Open questions for diligence"
+  ],
+  "words": 1028,
+  "draft_view": "Hold",
+  "not_provided": 3
+ },
+ "unsupported_numbers": [
+  3.9
+ ],
+ "quotes": [
+  {
+   "quote": "typically delivered to customers as rack-scale systems",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "up to a 10x reduction",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "other income, net",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "significantly harmed our financial results",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "effectively foreclosed",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "second half of fiscal year 2027",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "AI research and deployment company",
+   "found": true,
+   "ratio": 1.0
+  }
+ ],
+ "quotes_found": "7/7",
+ "citations": [
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    193479000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    22459000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2026",
+   "status": "ok",
+   "numbers_before": [
+    215938000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.market_cap_musd",
+   "status": "ok",
+   "numbers_before": [
+    3080674300000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_cagr_pct.FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    68.3
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_cagr_pct.FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    85.7
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    10.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_pe",
+   "status": "ok",
+   "numbers_before": [
+    25.7
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.pe.median",
+   "status": "ok",
+   "numbers_before": [
+    55.35
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    65.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2022",
+   "status": "ok",
+   "numbers_before": [
+    26914.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    37.3
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    30.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    83.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2023",
+   "status": "ok",
+   "numbers_before": [
+    26974.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    15.7
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    14.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    87.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2024",
+   "status": "ok",
+   "numbers_before": [
+    60922.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    54.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    44.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    90.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2025",
+   "status": "ok",
+   "numbers_before": [
+    130497.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    62.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    46.6
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    83.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2026",
+   "status": "ok",
+   "numbers_before": [
+    215938.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    60.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    44.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    80.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    125.9
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    65.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    0.2
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    71.1,
+    75.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    4500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    9022000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    1.0,
+    22.0,
+    14.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    2.0,
+    17500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    3500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    3.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    25.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    4.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    3.9
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    5.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": [
+    12.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.source",
+   "status": "text",
+   "numbers_before": [
+    2.0,
+    25.0
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    58500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "VALUATION.dcf.bear.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    47.48
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.growth",
+   "status": "ok",
+   "numbers_before": [
+    14.0
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.wacc",
+   "status": "ok",
+   "numbers_before": [
+    15.45
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    66.19
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.growth",
+   "status": "ok",
+   "numbers_before": [
+    20.0
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.wacc",
+   "status": "ok",
+   "numbers_before": [
+    14.45
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    88.95
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.growth",
+   "status": "ok",
+   "numbers_before": [
+    26.0
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.wacc",
+   "status": "ok",
+   "numbers_before": [
+    13.95
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.price",
+   "status": "ok",
+   "numbers_before": [
+    127.6
+   ]
+  },
+  {
+   "citation": "VALUATION.upside_to_base_pct",
+   "status": "ok",
+   "numbers_before": [
+    -48.1
+   ]
+  },
+  {
+   "citation": "VALUATION.sensitivity_value_per_share.12.4%.24.0%",
+   "status": "ok",
+   "numbers_before": [
+    93.67
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "VALUATION.base_growth_rule",
+   "status": "mismatch",
+   "numbers_before": [
+    20.0
+   ]
+  },
+  {
+   "citation": "VALUATION.wacc_base_pct",
+   "status": "ok",
+   "numbers_before": [
+    14.45
+   ]
+  },
+  {
+   "citation": "VALUATION.beta_adjusted",
+   "status": "ok",
+   "numbers_before": [
+    1.879
+   ]
+  },
+  {
+   "citation": "VALUATION.net_debt_musd",
+   "status": "ok",
+   "numbers_before": [
+    -2137.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    51951.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.data_gaps",
+   "status": "no_number",
+   "numbers_before": []
+  },
+  {
+   "citation": "VALUATION.implied_price_from_peers.ev_sales.median",
+   "status": "ok",
+   "numbers_before": [
+    141.2
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_price_from_peers.pe.median",
+   "status": "ok",
+   "numbers_before": [
+    275.22
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_table.AMD.pe",
+   "status": "ok",
+   "numbers_before": [
+    161.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_ev_sales",
+   "status": "ok",
+   "numbers_before": [
+    14.26
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.ev_sales.median",
+   "status": "ok",
+   "numbers_before": [
+    15.78
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.week52_low",
+   "status": "ok",
+   "numbers_before": [
+    52.0,
+    124.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.week52_high",
+   "status": "ok",
+   "numbers_before": [
+    243.37
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.week52_high",
+   "status": "ok",
+   "numbers_before": [
+    1.0,
+    243.37
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    62600000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    3.0,
+    17500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  }
+ ],
+ "citation_summary": {
+  "ok": 57,
+  "text": 27,
+  "mismatch": 1,
+  "no_number": 1
+ }
+}
