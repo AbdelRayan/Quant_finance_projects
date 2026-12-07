@@ -35,6 +35,7 @@ fails. Where an LLM is used, code does the maths and checks the model's quotes a
 
 ## Next (to be added here as they are done)
 
+- In progress, Track 2: Project 9 investment memo, Project 10 statement analyzer, Project 11 portfolio risk (rows go in the Track 2 table when finished).
 - Pairs trading (cointegration), options pricer, equity factor model.
 - Fundamental track: sector analysis, DCF, stock pitch.
 - Project 6: more companies and years, to test the within-company effect.

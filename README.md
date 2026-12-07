@@ -21,9 +21,9 @@ trading costs, and an honest verdict, including when the idea fails.
 | 7 | [Portfolio rebalancer](projects/07_portfolio_rebalancer/) | Can a client say what they want in plain English and get safe, exact trades? | LLM turns words into rules; a convex optimiser picks trades and tax lots. Demo: volatility 17.5% → 11.3%, every rule passes; an impossible request returns the smallest relaxations instead of bad trades. | Convex optimisation (cvxpy), risk metrics, tax lots, LLM guardrails, Excel |
 | 8 | [Forensic fraud detector](projects/08_forensic_fraud_detector/) | Would Beneish, Altman and accruals screens plus an LLM read of management's words have caught Wirecard and US accounting cases? | Scores missed Wirecard 2014-18 (M-Score never above -1.78, Altman safe); the narrative check found 5 code-verified receivables and cash gaps (composite 6.5 by 2018). On 18 US firms the M-Score flagged 28% of case-years vs 4% of peer-years, with clear misses (Kraft Heinz, Synchronoss). | Accounting ratios, SEC XBRL, PDF extraction, LLM verification |
 
-**Next (AI track):** 9 investment memo, 10 financial statement analyser, 11 portfolio risk report, all built on `llm.py` (Claude call plus number and quote checks) and real SEC, Yahoo and FRED data.
+**In progress (Track 2, after projects 6-8):** [9 Investment memo](projects/09_investment_memo/), [10 Statement analyzer](projects/10_statement_analyzer/), [11 Portfolio risk](projects/11_portfolio_risk/), all built on `llm.py` (Claude call plus number and quote checks) and real SEC, Yahoo and FRED data.
 
-**Later:** mean-reversion pairs trading (cointegration, z-scores), options pricer, equity factor model, and a fundamental track (sector analysis, DCF, stock pitch).
+**Next:** mean-reversion pairs trading (cointegration, z-scores), options pricer, equity factor model, and a fundamental track (sector analysis, DCF, stock pitch).
 
 ## Layout
 
