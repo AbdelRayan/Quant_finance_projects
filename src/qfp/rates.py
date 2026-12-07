@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from .data import fred_series
 
-FALLBACK = {"DGS10": (0.0415, "2026-12-04 (hardcoded fallback; update before use)")}
+FALLBACK = {"DGS10": (0.0508, "2026-12-03 (hardcoded fallback from FRED; update before use)")}
 
 
 def risk_free_rate(series: str = "DGS10", fallback: bool = True) -> tuple[float, str]:
