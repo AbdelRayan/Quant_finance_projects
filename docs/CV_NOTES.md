@@ -29,6 +29,16 @@ more than it helps. See "Before you use the draft bullets" below.
   the M-Score flagged 28% of pre-scandal case-years vs 4% of peer-years. On Wirecard's 2014-18
   reports, the scores missed the fraud while the narrative check raised 5 verified receivables and cash gaps.
 
+- **Investment memos (Project 9).** Built an equity research tool that pulls 5-year financials from
+  SEC EDGAR XBRL filings, runs bear/base/bull DCF, reverse DCF and peer-multiple valuation in Python,
+  and generates structured investment memos through the Claude API with a source tag on every number.
+  Fact-checked memos for 3 companies (NVIDIA, Microsoft, Coca-Cola): 30 of 30 audited figures (100%)
+  matched the 10-K filings and 925 of 932 number citations (99.2%) matched their source data.
+  - Variant without AI words (for applications like BlockTech): "Built an equity research pipeline that
+    turns SEC filings into structured investment memos: 5-year financials from XBRL, scenario DCF,
+    reverse DCF and peer multiples in Python, with every figure traced to its source and checked
+    automatically; 30 of 30 audited figures matched the 10-K filings."
+
 **Systematic strategies and risk**
 
 - **Monte Carlo risk (Project 5).** Built a Monte Carlo risk engine (bootstrap, block bootstrap, EWMA and filtered historical VaR)

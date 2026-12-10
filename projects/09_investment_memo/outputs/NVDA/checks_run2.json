@@ -1,0 +1,497 @@
+{
+ "structure": {
+  "sections_ok": true,
+  "headings": [
+   "Company snapshot",
+   "Thesis",
+   "Financial trend",
+   "Risks (ranked by severity)",
+   "Catalysts",
+   "Valuation view",
+   "Draft view: **Hold**",
+   "Open questions for diligence"
+  ],
+  "words": 882,
+  "draft_view": "Hold",
+  "not_provided": 1
+ },
+ "unsupported_numbers": [],
+ "quotes": [
+  {
+   "quote": "a data center scale AI infrastructure company.",
+   "found": true,
+   "ratio": 0.957
+  },
+  {
+   "quote": "up to a 10x reduction",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "effectively foreclosed",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "second half of fiscal year 2027",
+   "found": true,
+   "ratio": 1.0
+  }
+ ],
+ "quotes_found": "4/4",
+ "citations": [
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    193479.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    215938.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.net_income FY2026",
+   "status": "ok",
+   "numbers_before": [
+    120067000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.market_cap_musd",
+   "status": "ok",
+   "numbers_before": [
+    3080674300000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_pe",
+   "status": "ok",
+   "numbers_before": [
+    25.7
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.pe.median",
+   "status": "ok",
+   "numbers_before": [
+    55.35
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.price",
+   "status": "ok",
+   "numbers_before": [
+    127.6
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.week52_low",
+   "status": "ok",
+   "numbers_before": [
+    52.0,
+    124.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.week52_high",
+   "status": "ok",
+   "numbers_before": [
+    243.37
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    60.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.free_cash_flow FY2026",
+   "status": "ok",
+   "numbers_before": [
+    96676000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_cagr_pct FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    85.7
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    10.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    142.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    0.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    125.9
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    114.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    65.5
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2023",
+   "status": "ok",
+   "numbers_before": [
+    15.7
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    62.4
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    75.0,
+    71.1
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    4500000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    44.4
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2025",
+   "status": "ok",
+   "numbers_before": [
+    46.6
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    44.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    90.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    80.5
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    9022.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_and_liquid_investments FY2026",
+   "status": "ok",
+   "numbers_before": [
+    10605.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    51951.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    10.0,
+    62600000000.0
+   ]
+  },
+  {
+   "citation": "VALUATION.net_debt_musd",
+   "status": "ok",
+   "numbers_before": [
+    -2137.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    1.0,
+    22.0,
+    14.0
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    2.0,
+    17500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    3500000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": [
+    3.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    4.0,
+    7200000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": [
+    5.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.source",
+   "status": "text",
+   "numbers_before": [
+    10.0,
+    2.0,
+    25.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    58500000000.0
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    47.48
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    66.19
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    88.95
+   ]
+  },
+  {
+   "citation": "VALUATION.current_price",
+   "status": "ok",
+   "numbers_before": [
+    127.6
+   ]
+  },
+  {
+   "citation": "VALUATION.upside_to_base_pct",
+   "status": "ok",
+   "numbers_before": [
+    -48.1
+   ]
+  },
+  {
+   "citation": "VALUATION.sensitivity_value_per_share.12.4%.24.0%",
+   "status": "ok",
+   "numbers_before": [
+    93.67
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_cagr_pct FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    68.3
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.growth",
+   "status": "ok",
+   "numbers_before": [
+    20.0
+   ]
+  },
+  {
+   "citation": "VALUATION.wacc_base_pct",
+   "status": "ok",
+   "numbers_before": [
+    14.45
+   ]
+  },
+  {
+   "citation": "VALUATION.beta_adjusted",
+   "status": "ok",
+   "numbers_before": [
+    1.879
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_price_from_peers.ev_sales.median",
+   "status": "ok",
+   "numbers_before": [
+    141.2
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_price_from_peers.pe.median",
+   "status": "ok",
+   "numbers_before": [
+    275.22
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_table.pe",
+   "status": "unresolved",
+   "numbers_before": [
+    161.2
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    39.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_ev_sales",
+   "status": "ok",
+   "numbers_before": [
+    14.26
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.ev_sales.median",
+   "status": "ok",
+   "numbers_before": [
+    15.78
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.as_of",
+   "status": "ok",
+   "numbers_before": [
+    1.0,
+    12.0,
+    7.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    2.0,
+    17500000000.0
+   ]
+  },
+  {
+   "citation": "VALUATION.beta_raw_yahoo_5y_monthly",
+   "status": "ok",
+   "numbers_before": [
+    3.0,
+    2.318
+   ]
+  }
+ ],
+ "citation_summary": {
+  "ok": 41,
+  "text": 21,
+  "unresolved": 1
+ }
+}

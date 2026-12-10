@@ -1,0 +1,290 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Microsoft (MSFT) first-draft memo</title>
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:860px;margin:28px auto;color:#1d1d1f;font-size:14px;line-height:1.45}
+h1{font-size:22px;margin-bottom:2px} h2{font-size:16px;border-bottom:1px solid #c9d3e0;padding-bottom:3px;margin-top:22px;color:#1f3a5f}
+.meta{color:#555;font-size:12px} .disc{background:#fff4e5;padding:6px 10px;border-radius:4px;font-size:12px}
+table{border-collapse:collapse;font-size:12px;margin:8px 0} td,th{border:1px solid #ddd;padding:3px 7px;text-align:right} th{background:#f2f5f9}
+img{max-width:100%} code{font-size:11px} .src{color:#8a8f98;font-size:9px;word-break:break-all}
+td .src{display:block}</style></head><body>
+<h1>Microsoft (MSFT): first-draft investment memo</h1>
+<div class="meta">Date: 2026-12-07 · Financials: SEC EDGAR XBRL (CIK 789019); 10-K: <a href="https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm">10-K filed 2026-07-29 for period ending 2026-06-30</a> ·
+Market data: Yahoo Finance (2026-12-07) · Risk-free rate: FRED DGS10 5.08% (2026-12-03 (FRED DGS10))</div>
+<p class="disc"><b>Educational project. Not investment advice.</b> Draft written by a language model from the inputs below; every number is checked by code against those inputs.</p>
+<h1>Microsoft (MSFT): First-Draft Investment Memo</h1>
+<h2>Company snapshot</h2>
+<p>Microsoft develops and sells software, cloud and AI services, devices and gaming content, reported across three segments: Productivity and Business Processes, Intelligent Cloud and More Personal Computing <span class="src">[FILING_TEXT.business]</span>. It earns money from cloud subscriptions and consumption (Azure, Microsoft 365, Dynamics, LinkedIn), software licensing, search advertising and device and gaming sales. Microsoft Cloud revenue alone was $214.4 billion <span class="src">[FILING_TEXT.mdna]</span>. Total revenue was $331,839m <span class="src">[COMPANY_DATA.revenue FY2026]</span>, operating income was $155,237m <span class="src">[COMPANY_DATA.operating_income FY2026]</span>, and market capitalisation is $3,407,657.8m <span class="src">[COMPANY_DATA.market.market_cap_musd]</span>.</p>
+<h2>Thesis</h2>
+<ul>
+<li><strong>Demand is accelerating at scale.</strong> Revenue grew 17.8% <span class="src">[COMPANY_DATA.revenue_growth_pct FY2026]</span>, against a revenue CAGR of 13.7% <span class="src">[COMPANY_DATA.revenue_cagr_pct FY2022-FY2026]</span>. Azure and other cloud services grew 41% <span class="src">[FILING_TEXT.mdna]</span>. Commercial remaining performance obligation (contracted future revenue) rose 84% to $678 billion <span class="src">[FILING_TEXT.mdna]</span>. View: the backlog gives unusually high visibility for a company this large.</li>
+<li><strong>Operating leverage is intact despite the AI build-out.</strong> Operating margin expanded from 42.1% <span class="src">[COMPANY_DATA.operating_margin_pct FY2022]</span> to 46.8% <span class="src">[COMPANY_DATA.operating_margin_pct FY2026]</span>.</li>
+<li><strong>The balance sheet can fund the build-out.</strong> Net debt is -$36,549m, meaning net cash <span class="src">[COMPANY_DATA.net_debt FY2026]</span>. Operating cash flow was $182,935m <span class="src">[COMPANY_DATA.op_cash_flow FY2026]</span>. View: the company can self-fund the capex cycle while continuing dividends and buybacks.</li>
+</ul>
+<h2>Financial trend</h2>
+<ul>
+<li><strong>Growth:</strong> Revenue rose from $198,270m <span class="src">[COMPANY_DATA.revenue FY2022]</span> to $331,839m <span class="src">[COMPANY_DATA.revenue FY2026]</span>. The FY2023 dip to 6.9% growth <span class="src">[COMPANY_DATA.revenue_growth_pct FY2023]</span> was followed by re-acceleration.</li>
+<li><strong>Margins:</strong></li>
+<li>Net margin reached 40.3% <span class="src">[COMPANY_DATA.net_margin_pct FY2026]</span>. That figure is flattered by OpenAI gains that lifted net income by $5.0 billion <span class="src">[FILING_TEXT.mdna]</span>. Adjusted net income was 128,786 <span class="src">[FILING_TEXT.mdna]</span> versus GAAP net income of $133,749m <span class="src">[COMPANY_DATA.net_income FY2026]</span>.</li>
+<li>Microsoft Cloud gross margin decreased to 66% <span class="src">[FILING_TEXT.mdna]</span>.</li>
+<li>Intelligent Cloud cost of revenue increased 44% <span class="src">[FILING_TEXT.mdna]</span>.</li>
+<li><strong>Cash conversion is the weak spot:</strong></li>
+<li>Capex rose from $23,886m <span class="src">[COMPANY_DATA.capex FY2022]</span> to $115,948m <span class="src">[COMPANY_DATA.capex FY2026]</span>.</li>
+<li>Free cash flow was roughly flat, from $65,149m <span class="src">[COMPANY_DATA.free_cash_flow FY2022]</span> to $66,987m <span class="src">[COMPANY_DATA.free_cash_flow FY2026]</span>, a CAGR of 0.7% <span class="src">[COMPANY_DATA.fcf_cagr_pct FY2022-FY2026]</span>.</li>
+<li>FCF margin fell from 32.9% <span class="src">[COMPANY_DATA.fcf_margin_pct FY2022]</span> to 20.2% <span class="src">[COMPANY_DATA.fcf_margin_pct FY2026]</span>.</li>
+<li>Cash conversion fell from 89.6% <span class="src">[COMPANY_DATA.cash_conversion_pct FY2022]</span> to 50.1% <span class="src">[COMPANY_DATA.cash_conversion_pct FY2026]</span>.</li>
+</ul>
+<p>View: earnings growth has not yet turned into owner cash flow.</p>
+<h2>Risks</h2>
+<p>Ranked from most to least severe:</p>
+<ul>
+<li><strong>AI capex fails to earn its cost of capital.</strong> The filing warns that overestimating demand "may lead to impairment of assets" <span class="src">[FILING_TEXT.risk_factors]</span>. Lease obligations total 443,506 <span class="src">[FILING_TEXT.mdna]</span> and purchase commitments total 194,060 <span class="src">[FILING_TEXT.mdna]</span>, so spending is largely locked in. This directly challenges the thesis. <em>Monitor:</em> Microsoft Cloud gross margin and capex as a share of operating cash flow each quarter.</li>
+<li><strong>The valuation leaves no cushion.</strong> The price of $458.87 <span class="src">[COMPANY_DATA.market.price]</span> sits above every DCF scenario, and the 52-week low was $349.2 <span class="src">[COMPANY_DATA.market.week52_low]</span>. <em>Monitor:</em> reverse-DCF implied growth versus reported FCF growth.</li>
+<li><strong>OpenAI dependence.</strong> OpenAI is a partner, an Azure customer and a source of earnings volatility: OpenAI-related items in other income were net gains of $6.5 billion this year versus net losses of $4.8 billion the prior year <span class="src">[FILING_TEXT.mdna]</span>. <em>Monitor:</em> partnership amendments and the gap between GAAP and non-GAAP earnings.</li>
+<li><strong>Power, land and component constraints.</strong> These could cap Azure growth even if demand holds <span class="src">[FILING_TEXT.risk_factors]</span>. <em>Monitor:</em> management commentary on capacity constraints and Azure growth versus backlog.</li>
+<li><strong>Tax and regulatory exposure.</strong> The IRS is seeking an additional $28.9 billion plus penalties and interest <span class="src">[FILING_TEXT.mdna]</span>. The EU Digital Markets Act also applies <span class="src">[FILING_TEXT.business]</span>. <em>Monitor:</em> IRS appeals progress and EU enforcement actions.</li>
+</ul>
+<h2>Catalysts</h2>
+<ul>
+<li><strong>Next one to two quarterly reports:</strong> Azure growth versus the 41% <span class="src">[FILING_TEXT.mdna]</span> pace, and whether Microsoft Cloud gross margin stabilises around 66% <span class="src">[FILING_TEXT.mdna]</span>.</li>
+<li><strong>Coming fiscal year:</strong> purchase commitments of 169,008 come due within the year <span class="src">[FILING_TEXT.mdna]</span>. Any signal that capex intensity is peaking would re-rate FCF.</li>
+<li><strong>Rolling over the next year:</strong> conversion of unearned revenue of $75,712 <span class="src">[FILING_TEXT.mdna]</span> and of the remaining performance obligation backlog into revenue.</li>
+<li><strong>Next six to twelve months:</strong> Copilot monetisation. Microsoft 365 Commercial cloud revenue grew 17% <span class="src">[FILING_TEXT.mdna]</span>, with revenue per user growth attributed to Microsoft 365 Copilot and E5.</li>
+</ul>
+<h2>Valuation view</h2>
+<p><strong>DCF scenarios.</strong> Base WACC is 10.21% <span class="src">[VALUATION.wacc_base_pct]</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Starting FCF</th>
+<th>FCF growth</th>
+<th>WACC</th>
+<th>Value per share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>$66,987m <span class="src">[VALUATION.dcf.bear.fcf0_musd]</span></td>
+<td>0.0774 <span class="src">[VALUATION.dcf.bear.growth]</span></td>
+<td>0.1121 <span class="src">[VALUATION.dcf.bear.wacc]</span></td>
+<td>$131.29 <span class="src">[VALUATION.dcf.bear.value_per_share]</span></td>
+</tr>
+<tr>
+<td>Base</td>
+<td>$93,246.8m normalised <span class="src">[VALUATION.dcf.base.fcf0_musd]</span></td>
+<td>0.1374 <span class="src">[VALUATION.dcf.base.growth]</span></td>
+<td>0.1021 <span class="src">[VALUATION.dcf.base.wacc]</span></td>
+<td>$269.59 <span class="src">[VALUATION.dcf.base.value_per_share]</span></td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>$93,246.8m normalised <span class="src">[VALUATION.dcf.bull.fcf0_musd]</span></td>
+<td>0.1974 <span class="src">[VALUATION.dcf.bull.growth]</span></td>
+<td>0.0971 <span class="src">[VALUATION.dcf.bull.wacc]</span></td>
+<td>$385.93 <span class="src">[VALUATION.dcf.bull.value_per_share]</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Where the price sits.</strong> The current price is $458.87 <span class="src">[VALUATION.current_price]</span>, which is -41.2% versus base <span class="src">[VALUATION.upside_to_base_pct]</span>. It is also above the most generous sensitivity cell of $430.44 <span class="src">[VALUATION.sensitivity_value_per_share.8.2%.17.7%]</span>.</p>
+<p><strong>What is priced in.</strong> The reverse DCF implies 28.0% annual FCF growth <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span>. That is roughly double the historical revenue CAGR of 13.7% <span class="src">[COMPANY_DATA.revenue_cagr_pct FY2022-FY2026]</span>.</p>
+<p><strong>Peer multiples.</strong>
+- MSFT trades at a P/E of 25.5 <span class="src">[COMPANY_DATA.current_pe]</span> versus a peer median of 19.8 <span class="src">[VALUATION.peer_stats.pe.median]</span>.
+- It trades at EV/sales of 10.16 <span class="src">[COMPANY_DATA.current_ev_sales]</span> versus a peer median of 3.9 <span class="src">[VALUATION.peer_stats.ev_sales.median]</span>.
+- Only the top of the peer P/E range, which implies $484.48 <span class="src">[VALUATION.implied_price_from_peers.pe.high]</span>, supports today's price.</p>
+<p>View: the market is pricing in a successful capex cycle followed by sharp FCF recovery. The DCF mechanically penalises an investment phase, but the backlog alone does not justify a 28.0% <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> FCF growth assumption.</p>
+<h2>Draft view</h2>
+<p><strong>Hold.</strong></p>
+<p>View: the franchise quality is exceptional, with 46.8% <span class="src">[COMPANY_DATA.operating_margin_pct FY2026]</span> operating margins and 84% <span class="src">[FILING_TEXT.mdna]</span> backlog growth. However, FCF has been flat while the price already discounts more than our bull case. I would move to Accumulate on two conditions: evidence that capex intensity is peaking with FCF margin recovering toward the normalised level, or a price near $385.93 <span class="src">[VALUATION.dcf.bull.value_per_share]</span>. I would move to Avoid if Microsoft Cloud gross margin keeps falling while capex commitments grow.</p>
+<h2>Open questions for diligence</h2>
+<ul>
+<li><strong>Backlog concentration.</strong> What share of the $678 billion <span class="src">[FILING_TEXT.mdna]</span> remaining performance obligation comes from OpenAI or a few AI customers? Not provided.</li>
+<li><strong>Leases and net cash.</strong> Are finance leases in the lease obligations of 443,506 <span class="src">[FILING_TEXT.mdna]</span> excluded from capex and from the debt of $40,294m <span class="src">[COMPANY_DATA.debt FY2026]</span>? If so, both FCF and net cash may be overstated.</li>
+<li><strong>Normalisation assumptions.</strong></li>
+<li>The normalised FCF of $93,246.8m <span class="src">[VALUATION.fcf_normalised_musd]</span> assumes historical capex intensity returns. Management capex guidance to verify this: Not provided.</li>
+<li>The adequacy of reserves against the $28.9 billion <span class="src">[FILING_TEXT.mdna]</span> IRS claim should also be confirmed.</li>
+</ul>
+<h2>Appendix A: 5-year financials (USD m, from SEC filings)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Revenue (USD m)</th>
+      <th>Growth %</th>
+      <th>Op. margin %</th>
+      <th>Net margin %</th>
+      <th>FCF (USD m)</th>
+      <th>FCF / net income %</th>
+      <th>Net debt (USD m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>FY2022</th>
+      <td>198,270.0</td>
+      <td>18.0</td>
+      <td>42.1</td>
+      <td>36.7</td>
+      <td>65,149.0</td>
+      <td>89.6</td>
+      <td>-54,976.0</td>
+    </tr>
+    <tr>
+      <th>FY2023</th>
+      <td>211,915.0</td>
+      <td>6.9</td>
+      <td>41.8</td>
+      <td>34.1</td>
+      <td>59,475.0</td>
+      <td>82.2</td>
+      <td>-64,025.0</td>
+    </tr>
+    <tr>
+      <th>FY2024</th>
+      <td>245,122.0</td>
+      <td>15.7</td>
+      <td>44.6</td>
+      <td>36.0</td>
+      <td>74,071.0</td>
+      <td>84.0</td>
+      <td>-30,606.0</td>
+    </tr>
+    <tr>
+      <th>FY2025</th>
+      <td>281,724.0</td>
+      <td>14.9</td>
+      <td>45.6</td>
+      <td>36.1</td>
+      <td>71,611.0</td>
+      <td>70.3</td>
+      <td>-51,414.0</td>
+    </tr>
+    <tr>
+      <th>FY2026</th>
+      <td>331,839.0</td>
+      <td>17.8</td>
+      <td>46.8</td>
+      <td>40.3</td>
+      <td>66,987.0</td>
+      <td>50.1</td>
+      <td>-36,549.0</td>
+    </tr>
+  </tbody>
+</table>
+<img src="revenue_margins.png">
+<h2>Appendix B: valuation (computed in Python)</h2>
+<img src="football_field.png">
+<p>DCF value per share by WACC (rows) and 5-year growth (columns), terminal growth 2.5%, from normalised FCF:</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>9.7%</th>
+      <th>11.7%</th>
+      <th>13.7%</th>
+      <th>15.7%</th>
+      <th>17.7%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>8.2%</th>
+      <td>312.44</td>
+      <td>339.02</td>
+      <td>367.48</td>
+      <td>397.92</td>
+      <td>430.44</td>
+    </tr>
+    <tr>
+      <th>9.2%</th>
+      <td>265.30</td>
+      <td>287.47</td>
+      <td>311.19</td>
+      <td>336.56</td>
+      <td>363.64</td>
+    </tr>
+    <tr>
+      <th>10.2%</th>
+      <td>230.44</td>
+      <td>249.35</td>
+      <td>269.59</td>
+      <td>291.21</td>
+      <td>314.29</td>
+    </tr>
+    <tr>
+      <th>11.2%</th>
+      <td>203.61</td>
+      <td>220.04</td>
+      <td>237.60</td>
+      <td>256.35</td>
+      <td>276.36</td>
+    </tr>
+    <tr>
+      <th>12.2%</th>
+      <td>182.35</td>
+      <td>196.80</td>
+      <td>212.25</td>
+      <td>228.74</td>
+      <td>246.32</td>
+    </tr>
+  </tbody>
+</table>
+<p>Peers on their own latest fiscal year (USD m):</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ticker</th>
+      <th>fiscal_year_end</th>
+      <th>revenue</th>
+      <th>net_income</th>
+      <th>market_cap</th>
+      <th>ev_sales</th>
+      <th>pe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GOOGL</td>
+      <td>2025-12-31</td>
+      <td>402,836.00</td>
+      <td>132,170.00</td>
+      <td>3,549,646.60</td>
+      <td>8.86</td>
+      <td>26.90</td>
+    </tr>
+    <tr>
+      <td>ORCL</td>
+      <td>2026-05-31</td>
+      <td>67,357.00</td>
+      <td>17,087.00</td>
+      <td>293,906.30</td>
+      <td>3.90</td>
+      <td>17.20</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>2026-01-31</td>
+      <td>41,525.00</td>
+      <td>7,457.00</td>
+      <td>147,614.20</td>
+      <td>3.73</td>
+      <td>19.80</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>2025-11-28</td>
+      <td>23,769.00</td>
+      <td>7,130.00</td>
+      <td>87,690.60</td>
+      <td>3.72</td>
+      <td>12.30</td>
+    </tr>
+    <tr>
+      <td>IBM</td>
+      <td>2025-12-31</td>
+      <td>67,535.00</td>
+      <td>10,593.00</td>
+      <td>261,170.00</td>
+      <td>4.48</td>
+      <td>24.70</td>
+    </tr>
+  </tbody>
+</table>
+<p class="meta">Assumptions: equity risk premium 5.0%, beta 1.038 (Blume-adjusted from 1.057), pre-tax cost of debt = risk-free + 1 pt, tax 21%,
+base growth = revenue CAGR FY2022-FY2026 clipped to 2%-20%; starting FCF = median free-cash-flow margin of the 5 years x latest revenue (smooths one-off years); the bear case starts from the lower of latest and normalised FCF; bear = base -6 pts, WACC +1 pt, terminal 2.0%; bull = base +6 pts (max 30%), WACC -0.5 pt, terminal 3.0%.</p>
+</body></html>

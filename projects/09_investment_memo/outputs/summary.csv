@@ -1,0 +1,16 @@
+ticker,run,draft_view,words,sections_ok,numeric_citations_ok,unresolved_citations,numbers_not_in_inputs,quotes_found,not_provided,audit_10k
+KO,main,Avoid,867,True,67/68,0,0,0/0,2,10/10
+KO,nofiling,Avoid,887,True,76/77,0,0,0/0,5,
+KO,run1,Avoid,907,True,61/61,0,0,4/4,2,
+KO,run2,Avoid,940,True,61/61,0,0,0/0,2,
+KO,run3,Avoid,895,True,55/56,0,0,0/0,4,
+MSFT,main,Hold,910,True,51/51,0,0,4/4,2,10/10
+MSFT,nofiling,Avoid,864,True,86/86,0,0,0/0,7,
+MSFT,run1,Hold,999,True,53/53,0,0,1/1,2,
+MSFT,run2,Hold,954,True,70/71,0,0,1/1,0,
+MSFT,run3,Hold,825,True,51/51,0,0,2/2,3,
+NVDA,main,Hold,1028,True,49/49,0,0,2/2,2,10/10
+NVDA,nofiling,Hold,915,True,89/91,0,1,0/0,4,
+NVDA,run1,Hold,1017,True,58/58,0,0,4/4,3,
+NVDA,run2,Hold,882,True,41/41,1,0,4/4,1,
+NVDA,run3,Hold,1028,True,57/58,0,1,7/7,3,

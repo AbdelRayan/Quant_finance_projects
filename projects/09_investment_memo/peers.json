@@ -1,0 +1,6 @@
+{
+ "note": "Five same-industry peers per company, chosen before looking at any multiples. Each peer is valued on its own latest fiscal year (fiscal year ends differ and are shown in the peer table).",
+ "NVDA": {"name": "NVIDIA", "peers": ["AMD", "AVGO", "QCOM", "INTC", "MRVL"]},
+ "MSFT": {"name": "Microsoft", "peers": ["GOOGL", "ORCL", "CRM", "ADBE", "IBM"]},
+ "KO":   {"name": "Coca-Cola", "peers": ["PEP", "KDP", "MNST", "KHC", "MDLZ"]}
+}

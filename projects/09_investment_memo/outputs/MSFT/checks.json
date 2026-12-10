@@ -1,0 +1,655 @@
+{
+ "structure": {
+  "sections_ok": true,
+  "headings": [
+   "Company snapshot",
+   "Thesis",
+   "Financial trend",
+   "Risks (ranked by severity)",
+   "Catalysts",
+   "Valuation view",
+   "Draft view",
+   "Open questions for diligence"
+  ],
+  "words": 910,
+  "draft_view": "Hold",
+  "not_provided": 2
+ },
+ "unsupported_numbers": [],
+ "quotes": [
+  {
+   "quote": "underutilization of infrastructure",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "impairment of assets",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "are significant customers of Azure",
+   "found": true,
+   "ratio": 1.0
+  },
+  {
+   "quote": "other investing",
+   "found": true,
+   "ratio": 1.0
+  }
+ ],
+ "quotes_found": "4/4",
+ "citations": [
+  {
+   "citation": "FILING_TEXT.business",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    214400000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue FY2026",
+   "status": "ok",
+   "numbers_before": [
+    331839000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_income FY2026",
+   "status": "ok",
+   "numbers_before": [
+    155237000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.market_cap_musd",
+   "status": "ok",
+   "numbers_before": [
+    3407657800000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    84.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    678000000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    41.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    42.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    46.8
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    66.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    7.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.op_cash_flow FY2026",
+   "status": "ok",
+   "numbers_before": [
+    182935000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.net_debt FY2026",
+   "status": "ok",
+   "numbers_before": [
+    -36549000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    18.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    15.7
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_growth_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    17.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    42.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    44.6
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.operating_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    46.8
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.capex FY2022",
+   "status": "ok",
+   "numbers_before": [
+    23886.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.capex FY2024",
+   "status": "ok",
+   "numbers_before": [
+    44477.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.capex FY2026",
+   "status": "ok",
+   "numbers_before": [
+    115948.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    32.9
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    30.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_margin_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    20.2
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2022",
+   "status": "ok",
+   "numbers_before": [
+    89.6
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2024",
+   "status": "ok",
+   "numbers_before": [
+    84.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.cash_conversion_pct FY2026",
+   "status": "ok",
+   "numbers_before": [
+    50.1
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.revenue_cagr_pct FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    13.7
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_cagr_pct FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    0.7
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.free_cash_flow FY2026",
+   "status": "ok",
+   "numbers_before": [
+    66987000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.free_cash_flow FY2024",
+   "status": "ok",
+   "numbers_before": [
+    74071000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.net_income FY2026",
+   "status": "ok",
+   "numbers_before": [
+    133749000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    5000000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    128786.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": [
+    1.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    194060.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    443506.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.market.price",
+   "status": "ok",
+   "numbers_before": [
+    2.0,
+    458.87
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_growth_at_current_price_pct",
+   "status": "ok",
+   "numbers_before": [
+    28.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.fcf_cagr_pct FY2022-FY2026",
+   "status": "ok",
+   "numbers_before": [
+    0.7
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": [
+    3.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": []
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    4.0,
+    28900000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.risk_factors",
+   "status": "text",
+   "numbers_before": [
+    5.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    1.0,
+    2.0,
+    41.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    12.0,
+    75712.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    28589.0
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    131.29
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.growth",
+   "status": "ok",
+   "numbers_before": [
+    7.74
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bear.wacc",
+   "status": "ok",
+   "numbers_before": [
+    11.21
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    269.59
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.growth",
+   "status": "ok",
+   "numbers_before": [
+    13.74
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.base.wacc",
+   "status": "ok",
+   "numbers_before": [
+    10.21
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    385.93
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.growth",
+   "status": "ok",
+   "numbers_before": [
+    19.74
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.wacc",
+   "status": "ok",
+   "numbers_before": [
+    9.71
+   ]
+  },
+  {
+   "citation": "VALUATION.current_price",
+   "status": "ok",
+   "numbers_before": [
+    458.87
+   ]
+  },
+  {
+   "citation": "VALUATION.upside_to_base_pct",
+   "status": "ok",
+   "numbers_before": [
+    -41.2
+   ]
+  },
+  {
+   "citation": "VALUATION.sensitivity_value_per_share.8.2%.17.7%",
+   "status": "ok",
+   "numbers_before": [
+    430.44
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_ev_sales",
+   "status": "ok",
+   "numbers_before": [
+    10.16
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.ev_sales.median",
+   "status": "ok",
+   "numbers_before": [
+    3.9
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.current_pe",
+   "status": "ok",
+   "numbers_before": [
+    25.5
+   ]
+  },
+  {
+   "citation": "VALUATION.peer_stats.pe.median",
+   "status": "ok",
+   "numbers_before": [
+    19.8
+   ]
+  },
+  {
+   "citation": "VALUATION.implied_price_from_peers.pe.high",
+   "status": "ok",
+   "numbers_before": [
+    484.48
+   ]
+  },
+  {
+   "citation": "VALUATION.fcf_normalised_musd",
+   "status": "ok",
+   "numbers_before": [
+    93246800000.0
+   ]
+  },
+  {
+   "citation": "VALUATION.risk_free_rate_pct",
+   "status": "ok",
+   "numbers_before": [
+    5.08
+   ]
+  },
+  {
+   "citation": "VALUATION.dcf.bull.value_per_share",
+   "status": "ok",
+   "numbers_before": [
+    385.93
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    1.0,
+    678000000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    2.0,
+    22200000000.0
+   ]
+  },
+  {
+   "citation": "COMPANY_DATA.free_cash_flow FY2026",
+   "status": "ok",
+   "numbers_before": [
+    66987000000.0
+   ]
+  },
+  {
+   "citation": "FILING_TEXT.mdna",
+   "status": "text",
+   "numbers_before": [
+    3.0,
+    28900000000.0
+   ]
+  }
+ ],
+ "citation_summary": {
+  "ok": 51,
+  "text": 22
+ },
+ "audit_10k": [
+  {
+   "item": "revenue",
+   "fiscal_year": "FY2026",
+   "value_musd": 331839.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "331,839",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "operating_income",
+   "fiscal_year": "FY2026",
+   "value_musd": 155237.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "155,237",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "op_cash_flow",
+   "fiscal_year": "FY2026",
+   "value_musd": 182935.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "182,935",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "capex",
+   "fiscal_year": "FY2022",
+   "value_musd": 23886.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "23,886",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000156459022026876/msft-10k_20220630.htm"
+  },
+  {
+   "item": "capex",
+   "fiscal_year": "FY2024",
+   "value_musd": 44477.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "44,477",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm"
+  },
+  {
+   "item": "capex",
+   "fiscal_year": "FY2026",
+   "value_musd": 115948.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "115,948",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "net_income",
+   "fiscal_year": "FY2026",
+   "value_musd": 133749.0,
+   "cited_in_memo": true,
+   "found_in_10k_as": "133,749",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "cash",
+   "fiscal_year": "FY2026",
+   "value_musd": 20935.0,
+   "cited_in_memo": false,
+   "found_in_10k_as": "20,935",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "debt",
+   "fiscal_year": "FY2026",
+   "value_musd": 40294.0,
+   "cited_in_memo": false,
+   "found_in_10k_as": "40,294",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm"
+  },
+  {
+   "item": "revenue",
+   "fiscal_year": "FY2025",
+   "value_musd": 281724.0,
+   "cited_in_memo": false,
+   "found_in_10k_as": "281,724",
+   "match": true,
+   "10k": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+  }
+ ]
+}

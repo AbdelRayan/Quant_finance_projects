@@ -1,0 +1,320 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Coca-Cola (KO) first-draft memo</title>
+<style>body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:860px;margin:28px auto;color:#1d1d1f;font-size:14px;line-height:1.45}
+h1{font-size:22px;margin-bottom:2px} h2{font-size:16px;border-bottom:1px solid #c9d3e0;padding-bottom:3px;margin-top:22px;color:#1f3a5f}
+.meta{color:#555;font-size:12px} .disc{background:#fff4e5;padding:6px 10px;border-radius:4px;font-size:12px}
+table{border-collapse:collapse;font-size:12px;margin:8px 0} td,th{border:1px solid #ddd;padding:3px 7px;text-align:right} th{background:#f2f5f9}
+img{max-width:100%} code{font-size:11px} .src{color:#8a8f98;font-size:9px;word-break:break-all}
+td .src{display:block}</style></head><body>
+<h1>Coca-Cola (KO): first-draft investment memo</h1>
+<div class="meta">Date: 2026-12-07 · Financials: SEC EDGAR XBRL (CIK 21344); 10-K: <a href="https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm">10-K filed 2026-02-20 for period ending 2025-12-31</a> ·
+Market data: Yahoo Finance (2026-12-07) · Risk-free rate: FRED DGS10 5.08% (2026-12-03 (FRED DGS10))</div>
+<p class="disc"><b>Educational project. Not investment advice.</b> Draft written by a language model from the inputs below; every number is checked by code against those inputs.</p>
+<h2>Company snapshot</h2>
+<p>Coca-Cola is a total beverage company whose products are sold in more than 200 countries and territories <span class="src">[FILING_TEXT.business]</span>. It earns money mainly by selling concentrates and syrups to bottlers, which made up 59 % of net operating revenues <span class="src">[FILING_TEXT.mdna]</span>, and by running finished-product and bottling operations, which made up 41 <span class="src">[FILING_TEXT.mdna]</span> percent. Revenue was 47941 <span class="src">[COMPANY_DATA.revenue FY2025]</span> USD millions, the system sold 33.8 billion <span class="src">[FILING_TEXT.business]</span> unit cases, and market capitalisation is 415305.7 <span class="src">[COMPANY_DATA.market.market_cap_musd]</span> USD millions.</p>
+<h2>Thesis</h2>
+<ul>
+<li><strong>Franchise quality is intact.</strong> Operating margin was 28.7% <span class="src">[COMPANY_DATA.operating_margin_pct FY2025]</span>, and price/mix contributed 4 % <span class="src">[FILING_TEXT.mdna]</span> to revenue growth while worldwide unit case volume was flat. View: pricing power, not volume, is what drives the business.</li>
+<li><strong>Cash conversion has broken from earnings.</strong> Free cash flow fell to 5296 <span class="src">[COMPANY_DATA.free_cash_flow FY2025]</span> USD millions, against net income of 13107 <span class="src">[COMPANY_DATA.net_income FY2025]</span>. The FCF CAGR is -17.2% <span class="src">[COMPANY_DATA.fcf_cagr_pct FY2021-FY2025]</span>.</li>
+<li><strong>The valuation already assumes a lot.</strong> The current price of 96.54 <span class="src">[COMPANY_DATA.market.price]</span> sits above even the bull DCF value of 85.38 <span class="src">[VALUATION.dcf.bull.value_per_share]</span>. The reverse DCF implies 19.8% <span class="src">[VALUATION.implied_growth_at_current_price_pct]</span> FCF growth, compared with a 5.5% <span class="src">[COMPANY_DATA.revenue_cagr_pct FY2021-FY2025]</span> revenue CAGR.</li>
+</ul>
+<h2>Financial trend</h2>
+<p>FY2020 financials are Not provided, so this covers FY2021 to FY2025.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>FY2021</th>
+<th>FY2022</th>
+<th>FY2023</th>
+<th>FY2024</th>
+<th>FY2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue growth %</td>
+<td>17.1 <span class="src">[COMPANY_DATA.revenue_growth_pct FY2021]</span></td>
+<td>11.3 <span class="src">[COMPANY_DATA.revenue_growth_pct FY2022]</span></td>
+<td>6.4 <span class="src">[COMPANY_DATA.revenue_growth_pct FY2023]</span></td>
+<td>2.9 <span class="src">[COMPANY_DATA.revenue_growth_pct FY2024]</span></td>
+<td>1.9 <span class="src">[COMPANY_DATA.revenue_growth_pct FY2025]</span></td>
+</tr>
+<tr>
+<td>Op margin %</td>
+<td>26.7 <span class="src">[COMPANY_DATA.operating_margin_pct FY2021]</span></td>
+<td>25.4 <span class="src">[COMPANY_DATA.operating_margin_pct FY2022]</span></td>
+<td>24.7 <span class="src">[COMPANY_DATA.operating_margin_pct FY2023]</span></td>
+<td>21.2 <span class="src">[COMPANY_DATA.operating_margin_pct FY2024]</span></td>
+<td>28.7 <span class="src">[COMPANY_DATA.operating_margin_pct FY2025]</span></td>
+</tr>
+<tr>
+<td>FCF</td>
+<td>11258 <span class="src">[COMPANY_DATA.free_cash_flow FY2021]</span></td>
+<td>9534 <span class="src">[COMPANY_DATA.free_cash_flow FY2022]</span></td>
+<td>9747 <span class="src">[COMPANY_DATA.free_cash_flow FY2023]</span></td>
+<td>4741 <span class="src">[COMPANY_DATA.free_cash_flow FY2024]</span></td>
+<td>5296 <span class="src">[COMPANY_DATA.free_cash_flow FY2025]</span></td>
+</tr>
+<tr>
+<td>Cash conversion %</td>
+<td>115.2 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2021]</span></td>
+<td>99.9 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2022]</span></td>
+<td>91.0 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2023]</span></td>
+<td>44.6 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2024]</span></td>
+<td>40.4 <span class="src">[COMPANY_DATA.cash_conversion_pct FY2025]</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Growth.</strong> Revenue growth has slowed every year.</p>
+<p><strong>Margins.</strong> Margins recovered sharply in FY2025. This happened even though the company took a $960 million <span class="src">[FILING_TEXT.mdna]</span> BodyArmor impairment that year. What depressed FY2024 margins is Not provided in the inputs.</p>
+<p><strong>Cash flow.</strong> Operating cash flow dropped from 11599 <span class="src">[COMPANY_DATA.op_cash_flow FY2023]</span> to 6805 <span class="src">[COMPANY_DATA.op_cash_flow FY2024]</span>. Capex rose to 2112 <span class="src">[COMPANY_DATA.capex FY2025]</span>. The cause of the operating cash flow drop is Not provided.</p>
+<p><strong>Balance sheet.</strong> Net debt is 28247 <span class="src">[COMPANY_DATA.net_debt FY2025]</span>.</p>
+<h2>Risks</h2>
+<ol>
+<li><strong>Cash conversion does not recover.</strong> This most directly challenges the base case, which starts from normalised FCF of 10211.4 <span class="src">[VALUATION.fcf_normalised_musd]</span>, roughly double actual FCF. <em>Monitor:</em> quarterly operating cash flow against net income.</li>
+<li><strong>Valuation compression.</strong> The stock trades at a P/E of 31.7 <span class="src">[COMPANY_DATA.current_pe]</span> while the risk-free rate is 5.08% <span class="src">[VALUATION.risk_free_rate_pct]</span>. The value only exceeds the price at low WACC, for example 100.23 <span class="src">[VALUATION.sensitivity_value_per_share.5.4%.7.5%]</span> at a 5.4% WACC. <em>Monitor:</em> the 10-year Treasury yield and the P/E premium to the peer median of 29.55 <span class="src">[VALUATION.peer_stats.pe.median]</span>.</li>
+<li><strong>IRS tax litigation.</strong> The potential liability is approximately $3.3 billion <span class="src">[FILING_TEXT.risk_factors]</span> plus interest, and the dispute could extend to subsequent years. <em>Monitor:</em> court rulings and disclosed reserves.</li>
+<li><strong>Volume stagnation from health trends.</strong> North America unit case volume decreased 1% <span class="src">[FILING_TEXT.mdna]</span>, and the filing cites weight-loss drugs and sweetened-beverage taxes as risks. <em>Monitor:</em> segment unit case volume each quarter.</li>
+<li><strong>Bottler and FX concentration.</strong> One bottler accounts for 10% <span class="src">[FILING_TEXT.risk_factors]</span> of revenues. In Latin America, FX was a (12) <span class="src">[FILING_TEXT.mdna]</span> percentage-point drag that offset price/mix of 11 <span class="src">[FILING_TEXT.mdna]</span>. <em>Monitor:</em> bottler financial health and FX disclosures.</li>
+</ol>
+<h2>Catalysts</h2>
+<ul>
+<li><strong>Next quarterly prints (0–6 months).</strong> These will show whether operating cash flow is normalising.</li>
+<li><strong>FY2026 10-K (likely Q1 2027).</strong> The prior 10-K was filed 2026-02-20 <span class="src">[FILING_TEXT.source]</span>. It should update the IRS case and the BodyArmor trademark, which has a remaining carrying value of $2,440 million <span class="src">[FILING_TEXT.mdna]</span>.</li>
+<li><strong>OECD Pillar Two side-by-side framework (6–18 months).</strong> The guidance largely exempts U.S.-headquartered companies, which could reduce tax uncertainty.</li>
+<li><strong>IRS appeal outcome (timing uncertain).</strong> This is a binary event for cash flow.</li>
+</ul>
+<h2>Valuation view</h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>FCF growth</th>
+<th>WACC</th>
+<th>Value per share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bear</td>
+<td>0.0 <span class="src">[VALUATION.dcf.bear.growth]</span> from latest FCF</td>
+<td>0.0836 <span class="src">[VALUATION.dcf.bear.wacc]</span></td>
+<td>11.52 <span class="src">[VALUATION.dcf.bear.value_per_share]</span></td>
+</tr>
+<tr>
+<td>Base</td>
+<td>0.0553 <span class="src">[VALUATION.dcf.base.growth]</span> from normalised FCF</td>
+<td>0.0736 <span class="src">[VALUATION.dcf.base.wacc]</span></td>
+<td>50.64 <span class="src">[VALUATION.dcf.base.value_per_share]</span></td>
+</tr>
+<tr>
+<td>Bull</td>
+<td>0.1153 <span class="src">[VALUATION.dcf.bull.growth]</span> from normalised FCF</td>
+<td>0.0686 <span class="src">[VALUATION.dcf.bull.wacc]</span></td>
+<td>85.38 <span class="src">[VALUATION.dcf.bull.value_per_share]</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>DCF.</strong> The price implies -47.5% <span class="src">[VALUATION.upside_to_base_pct]</span> downside to the base case.</li>
+<li><strong>Peer multiples.</strong> The median peer P/E implies 90.03 <span class="src">[VALUATION.implied_price_from_peers.pe.median]</span>, close to the current price. The median EV/sales implies only 22.3 <span class="src">[VALUATION.implied_price_from_peers.ev_sales.median]</span>.</li>
+<li>View: the market is pricing Coca-Cola as a low-risk bond proxy (raw beta 0.262 <span class="src">[COMPANY_DATA.market.beta]</span>) at a premium P/E. It is not pricing it on cash flow. To justify the price, cash conversion must recover and investors must keep accepting a sub-6% discount rate.</li>
+<li>Caveat: the DCF may understate a franchise this stable.</li>
+</ul>
+<h2>Draft view</h2>
+<p><strong>Avoid (at current price).</strong> The price sits above every DCF scenario, near the 52-week high of 100.56 <span class="src">[COMPANY_DATA.market.week52_high]</span>, while FCF has roughly halved since FY2023. Only the P/E comparison supports the price, and that rests on earnings that are not converting to cash.</p>
+<p>What would change my mind:
+- Operating cash flow returning near the FY2023 level of 11599 <span class="src">[COMPANY_DATA.op_cash_flow FY2023]</span> with a clean explanation of the drop.
+- A pullback toward the peer P/E range low of 70.08 <span class="src">[VALUATION.implied_price_from_peers.pe.low]</span>.</p>
+<h2>Open questions for diligence</h2>
+<ol>
+<li><strong>What caused operating cash flow to fall in FY2024–FY2025, and is it one-off?</strong> The cause is Not provided. If it is non-recurring, normalised FCF is the right DCF starting point.</li>
+<li><strong>What is booked against the IRS exposure?</strong> Specifically, what cash has been deposited or reserved, and what would a loss for subsequent years cost?</li>
+<li><strong>Are FY2025 marketable securities missing from net debt?</strong> The inputs flag no XBRL value for FY2025 <span class="src">[COMPANY_DATA.data_gaps]</span>, which may distort net debt.</li>
+</ol>
+<h2>Appendix A: 5-year financials (USD m, from SEC filings)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Revenue (USD m)</th>
+      <th>Growth %</th>
+      <th>Op. margin %</th>
+      <th>Net margin %</th>
+      <th>FCF (USD m)</th>
+      <th>FCF / net income %</th>
+      <th>Net debt (USD m)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>FY2021</th>
+      <td>38,655.0</td>
+      <td>17.1</td>
+      <td>26.7</td>
+      <td>25.3</td>
+      <td>11,258.0</td>
+      <td>115.2</td>
+      <td>28,528.0</td>
+    </tr>
+    <tr>
+      <th>FY2022</th>
+      <td>43,004.0</td>
+      <td>11.3</td>
+      <td>25.4</td>
+      <td>22.2</td>
+      <td>9,534.0</td>
+      <td>99.9</td>
+      <td>26,214.0</td>
+    </tr>
+    <tr>
+      <th>FY2023</th>
+      <td>45,754.0</td>
+      <td>6.4</td>
+      <td>24.7</td>
+      <td>23.4</td>
+      <td>9,747.0</td>
+      <td>91.0</td>
+      <td>23,184.0</td>
+    </tr>
+    <tr>
+      <th>FY2024</th>
+      <td>47,061.0</td>
+      <td>2.9</td>
+      <td>21.2</td>
+      <td>22.6</td>
+      <td>4,741.0</td>
+      <td>44.6</td>
+      <td>29,527.0</td>
+    </tr>
+    <tr>
+      <th>FY2025</th>
+      <td>47,941.0</td>
+      <td>1.9</td>
+      <td>28.7</td>
+      <td>27.3</td>
+      <td>5,296.0</td>
+      <td>40.4</td>
+      <td>28,247.0</td>
+    </tr>
+  </tbody>
+</table>
+<img src="revenue_margins.png">
+<h2>Appendix B: valuation (computed in Python)</h2>
+<img src="football_field.png">
+<p>DCF value per share by WACC (rows) and 5-year growth (columns), terminal growth 2.5%, from normalised FCF:</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1.5%</th>
+      <th>3.5%</th>
+      <th>5.5%</th>
+      <th>7.5%</th>
+      <th>9.5%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5.4%</th>
+      <td>74.74</td>
+      <td>82.61</td>
+      <td>91.10</td>
+      <td>100.23</td>
+      <td>110.05</td>
+    </tr>
+    <tr>
+      <th>6.4%</th>
+      <td>53.73</td>
+      <td>59.46</td>
+      <td>65.63</td>
+      <td>72.26</td>
+      <td>79.39</td>
+    </tr>
+    <tr>
+      <th>7.4%</th>
+      <td>41.36</td>
+      <td>45.83</td>
+      <td>50.64</td>
+      <td>55.81</td>
+      <td>61.36</td>
+    </tr>
+    <tr>
+      <th>8.4%</th>
+      <td>33.22</td>
+      <td>36.86</td>
+      <td>40.77</td>
+      <td>44.98</td>
+      <td>49.50</td>
+    </tr>
+    <tr>
+      <th>9.4%</th>
+      <td>27.44</td>
+      <td>30.50</td>
+      <td>33.78</td>
+      <td>37.31</td>
+      <td>41.10</td>
+    </tr>
+  </tbody>
+</table>
+<p>Peers on their own latest fiscal year (USD m):</p><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>ticker</th>
+      <th>fiscal_year_end</th>
+      <th>revenue</th>
+      <th>net_income</th>
+      <th>market_cap</th>
+      <th>ev_sales</th>
+      <th>pe</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PEP</td>
+      <td>2025-12-27</td>
+      <td>93,925.00</td>
+      <td>8,240.00</td>
+      <td>189,645.90</td>
+      <td>2.42</td>
+      <td>23.00</td>
+    </tr>
+    <tr>
+      <td>KDP</td>
+      <td>2025-12-31</td>
+      <td>16,603.00</td>
+      <td>2,079.00</td>
+      <td>50,766.00</td>
+      <td>3.78</td>
+      <td>24.40</td>
+    </tr>
+    <tr>
+      <td>MNST</td>
+      <td>2025-12-31</td>
+      <td>8,294.30</td>
+      <td>1,905.40</td>
+      <td>89,497.40</td>
+      <td>10.54</td>
+      <td>47.00</td>
+    </tr>
+    <tr>
+      <td>KHC</td>
+      <td>2025-12-27</td>
+      <td>24,942.00</td>
+      <td>-5,846.00</td>
+      <td>30,957.10</td>
+      <td>1.91</td>
+      <td>n/a</td>
+    </tr>
+    <tr>
+      <td>MDLZ</td>
+      <td>2025-12-31</td>
+      <td>38,537.00</td>
+      <td>2,451.00</td>
+      <td>84,950.40</td>
+      <td>2.59</td>
+      <td>34.70</td>
+    </tr>
+  </tbody>
+</table>
+<p class="meta">Assumptions: equity risk premium 5.0%, beta 0.508 (Blume-adjusted from 0.262), pre-tax cost of debt = risk-free + 1 pt, tax 21%,
+base growth = revenue CAGR FY2021-FY2025 clipped to 2%-20%; starting FCF = median free-cash-flow margin of the 5 years x latest revenue (smooths one-off years); the bear case starts from the lower of latest and normalised FCF; bear = base -6 pts, WACC +1 pt, terminal 2.0%; bull = base +6 pts (max 30%), WACC -0.5 pt, terminal 3.0%.</p>
+</body></html>
