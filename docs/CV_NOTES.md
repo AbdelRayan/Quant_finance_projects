@@ -47,7 +47,7 @@ more than it helps. See "Before you use the draft bullets" below.
   - Variant without AI words: "Built a Python tool that reads multi-year financial statements in any Excel
     layout, normalises line items and flags balance breaks, sign errors, unusual swings and receivables or
     inventory growing out of line with sales; caught 95% of injected errors on held-out files with 2 false
-    flags per clean file, and flagged Under Armour's receivables build two years before its SEC probe."
+    flags per clean file, and flagged Under Armour's receivables outgrowing sales in both years before its accounting probe became public."
 
 **Systematic strategies and risk**
 
