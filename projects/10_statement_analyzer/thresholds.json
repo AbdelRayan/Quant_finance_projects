@@ -1,0 +1,17 @@
+{
+ "balance_rel_tol": 0.0,
+ "balance_abs_tol": 0.0,
+ "balance_tol_file_units": 1.5,
+ "yoy_threshold": {
+  "default": 0.75,
+  "receivables": 0.25,
+  "borrowings": 0.25
+ },
+ "materiality_share_of_assets": 0.0,
+ "divergence_pts": 0.1,
+ "cash_conversion_min": 0.5,
+ "cash_conversion_years": 2,
+ "equity_rollforward_rel_tol": null,
+ "cash_tie_rel_tol": null,
+ "ratio_change": {}
+}

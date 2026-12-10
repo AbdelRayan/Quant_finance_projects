@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2023,
+  "label": "Total assets",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2025,
+  "label": "Total assets",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2023,
+  "label": "Receivables - trade and other",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2025,
+  "label": "Receivables - trade and other",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "ppe",
+  "year": 2025,
+  "label": "Property, plant and equipment - net",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "payables",
+  "year": 2023,
+  "label": "Accounts payable",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_equity",
+  "year": null,
+  "label": "Total shareholders' equity",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_current_assets",
+  "year": null,
+  "label": "Total current assets",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2023,
+  "label": "Long-term debt due after one year",
+  "sheet": "Financial Position"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2025,
+  "label": "Long-term debt due after one year",
+  "sheet": "Financial Position"
+ }
+]

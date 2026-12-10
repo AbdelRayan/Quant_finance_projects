@@ -25,6 +25,7 @@ fails. Where an LLM is used, code does the maths and checks the model's quotes a
 | 7 | Conversational portfolio rebalancer. Claude turns a client's sentence into validated rules; a convex optimiser (cvxpy) picks trades and tax lots; code checks every rule; impossible requests get the smallest relaxation | 12-stock, $2.4M demo portfolio with tax lots, synthetic prices (live Yahoo prices optional) | 10 trades: volatility 17.5% to 11.3%, beta 0.93 to 0.64, tracking error 7.3% to 1.4%, all 8 rules pass. For an impossible request it returns two feasible alternatives instead of bad trades. |
 | 8 | Forensic accounting screen: Beneish M-Score, Altman Z, accruals, 8 red-flag rules, plus an LLM read of management's words. Code verifies every quote and number | 2014-2018 Wirecard annual reports (159 hand-sourced cells); SEC EDGAR 10-K data for 7 US accounting cases and 11 peers | The scores missed Wirecard: M-Score never above -1.78, Altman "safe". The narrative check found 5 verified receivables and cash gaps (score 6.5 by 2018). On US firms the M-Score flagged 28% of case-years vs 4% of peer-years, with clear misses (Kraft Heinz, Synchronoss). |
 | 9 | Investment memo generator: ticker in, first-draft memo out (thesis, risks, catalysts, valuation, draft view). Financials from SEC filings, DCF / reverse DCF / peer multiples in Python, Claude writes the text with a source tag on every number, code checks every tag | SEC EDGAR XBRL and 10-K text, Yahoo Finance, FRED 10-year Treasury; NVIDIA, Microsoft, Coca-Cola with 5 peers each | 30/30 audited figures match the 10-K documents; 925 of 932 number citations (99.2%) match their input; draft view stable across 3 reruns; without the 10-K text it writes "Not provided" (Microsoft's view moves Hold to Avoid). The word limit was missed in 9 of 15 memos. |
+| 10 | Financial statement analyzer (command line): parses multi-year Excel statements in any layout, maps labels (rules, Claude for the rest, confirmed by the user), runs balance, subtotal, sign, year-on-year, ratio and divergence checks in code; Claude explains the flags and code checks its answer | Fictional Halden plus Apple, Coca-Cola, Walmart, Caterpillar from SEC XBRL in deliberately different formats; Super Micro, Under Armour, Kraft Heinz as first reported | 10 injected errors per file: 95% caught on held-out files after tuning (85% untuned), 2 flags per clean file (from 9.5). Under Armour: receivables outgrew revenue in both pre-probe years. |
 
 ## What ties them together
 
@@ -36,7 +37,7 @@ fails. Where an LLM is used, code does the maths and checks the model's quotes a
 
 ## Next (to be added here as they are done)
 
-- In progress, Track 2: Project 10 statement analyzer, Project 11 portfolio risk (rows go in the Track 2 table when finished).
+- In progress, Track 2: Project 11 portfolio risk (row goes in the Track 2 table when finished).
 - Pairs trading (cointegration), options pricer, equity factor model.
 - Fundamental track: sector analysis, DCF, stock pitch.
 - Project 6: more companies and years, to test the within-company effect.

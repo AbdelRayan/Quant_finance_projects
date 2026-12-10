@@ -1,0 +1,11 @@
+thresholds,split,file,errors,detected,clean_flags,clean_tests,extra_flags_injected,missed
+untuned,train,halden_FY24,10,9,0,130,3,receivables_inflate receivables 2022
+untuned,train,aapl_FY26,10,7,8,119,3,balance_break total_assets 2026; balance_break total_assets 2025; receivables_inflate receivables 2024
+untuned,train,ko_FY25,10,8,13,113,2,balance_break total_assets 2024; balance_break total_assets 2025
+untuned,test (held out),wmt_FY26,10,7,7,113,2,balance_break total_assets 2024; balance_break total_assets 2026; receivables_inflate receivables 2024
+untuned,test (held out),cat_FY25,10,10,12,124,2,
+tuned,train,halden_FY24,10,9,0,119,2,receivables_inflate receivables 2022
+tuned,train,aapl_FY26,10,9,3,108,2,receivables_inflate receivables 2024
+tuned,train,ko_FY25,10,10,0,102,2,
+tuned,test (held out),wmt_FY26,10,9,1,102,1,receivables_inflate receivables 2024
+tuned,test (held out),cat_FY25,10,10,3,113,1,

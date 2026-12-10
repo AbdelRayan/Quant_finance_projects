@@ -39,6 +39,16 @@ more than it helps. See "Before you use the draft bullets" below.
     reverse DCF and peer multiples in Python, with every figure traced to its source and checked
     automatically; 30 of 30 audited figures matched the 10-K filings."
 
+- **Statement analyzer (Project 10).** Developed a Python financial statement analyzer that parses
+  multi-year Excel statements, runs balance-integrity, year-on-year variance and cross-statement divergence
+  checks, and uses the Claude API to interpret flags into prioritized diligence questions; caught 95% of
+  injected errors (19 of 20) with a 1.9% false-positive rate on held-out files, across 5 statement sets and
+  50 injected errors.
+  - Variant without AI words: "Built a Python tool that reads multi-year financial statements in any Excel
+    layout, normalises line items and flags balance breaks, sign errors, unusual swings and receivables or
+    inventory growing out of line with sales; caught 95% of injected errors on held-out files with 2 false
+    flags per clean file, and flagged Under Armour's receivables outgrowing sales in both years before its accounting probe became public."
+
 **Systematic strategies and risk**
 
 - **Monte Carlo risk (Project 5).** Built a Monte Carlo risk engine (bootstrap, block bootstrap, EWMA and filtered historical VaR)

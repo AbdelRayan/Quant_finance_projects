@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2024,
+  "label": "TOTAL ASSETS",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2025,
+  "label": "TOTAL ASSETS",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2023,
+  "label": "Trade accounts receivable, less allowances",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2025,
+  "label": "Trade accounts receivable, less allowances",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "cogs",
+  "year": 2025,
+  "label": "Cost of goods sold",
+  "sheet": "Income Statement"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "inventories",
+  "year": 2023,
+  "label": "Inventories",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_current_assets",
+  "year": null,
+  "label": "TOTAL CURRENT ASSETS",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_equity",
+  "year": null,
+  "label": "TOTAL EQUITY",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2023,
+  "label": "Long-term debt",
+  "sheet": "Balance Sheet"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2025,
+  "label": "Long-term debt",
+  "sheet": "Balance Sheet"
+ }
+]

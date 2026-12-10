@@ -1,0 +1,454 @@
+{
+ "file": "uaa_FY16.xlsx",
+ "flags": [
+  {
+   "id": "F01",
+   "type": "yoy_swing",
+   "item": "cash",
+   "year": 2015,
+   "prior": 593000000.0,
+   "current": 130000000.0,
+   "change_pct": -78.1
+  },
+  {
+   "id": "F02",
+   "type": "yoy_swing",
+   "item": "cash",
+   "year": 2016,
+   "prior": 130000000.0,
+   "current": 250000000.0,
+   "change_pct": 92.3
+  },
+  {
+   "id": "F03",
+   "type": "yoy_swing",
+   "item": "receivables",
+   "year": 2015,
+   "prior": 280000000.0,
+   "current": 434000000.0,
+   "change_pct": 55.0
+  },
+  {
+   "id": "F04",
+   "type": "yoy_swing",
+   "item": "receivables",
+   "year": 2016,
+   "prior": 434000000.0,
+   "current": 623000000.0,
+   "change_pct": 43.5
+  },
+  {
+   "id": "F05",
+   "type": "yoy_swing",
+   "item": "ppe",
+   "year": 2015,
+   "prior": 306000000.0,
+   "current": 539000000.0,
+   "change_pct": 76.1
+  },
+  {
+   "id": "F06",
+   "type": "yoy_swing",
+   "item": "intangibles",
+   "year": 2015,
+   "prior": 123000000.0,
+   "current": 585000000.0,
+   "change_pct": 375.6
+  },
+  {
+   "id": "F07",
+   "type": "yoy_swing",
+   "item": "payables",
+   "year": 2016,
+   "prior": 200000000.0,
+   "current": 410000000.0,
+   "change_pct": 105.0
+  },
+  {
+   "id": "F08",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2015,
+   "prior": 255000000.0,
+   "current": 352000000.0,
+   "change_pct": 38.0
+  },
+  {
+   "id": "F09",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2016,
+   "prior": 352000000.0,
+   "current": 790000000.0,
+   "change_pct": 124.4
+  },
+  {
+   "id": "F10",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2015,
+   "prior": 219000000.0,
+   "current": -44000000.0,
+   "change_pct": -120.1
+  },
+  {
+   "id": "F11",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2016,
+   "prior": -44000000.0,
+   "current": 304000000.0,
+   "change_pct": -790.9
+  },
+  {
+   "id": "F12",
+   "type": "yoy_swing",
+   "item": "cash_end_of_period",
+   "year": 2016,
+   "prior": 130000000.0,
+   "current": 253000000.0,
+   "change_pct": 94.6
+  },
+  {
+   "id": "F13",
+   "type": "divergence",
+   "item": "receivables",
+   "year": 2015,
+   "detail": "receivables growth minus revenue growth",
+   "item_growth_pct": 55.0,
+   "base_growth_pct": 28.5,
+   "gap_pts": 26.5
+  },
+  {
+   "id": "F14",
+   "type": "divergence",
+   "item": "receivables",
+   "year": 2016,
+   "detail": "receivables growth minus revenue growth",
+   "item_growth_pct": 43.5,
+   "base_growth_pct": 21.8,
+   "gap_pts": 21.8
+  },
+  {
+   "id": "F15",
+   "type": "divergence",
+   "item": "inventories",
+   "year": 2015,
+   "detail": "inventories growth minus cogs growth",
+   "item_growth_pct": 45.8,
+   "base_growth_pct": 30.9,
+   "gap_pts": 14.9
+  }
+ ],
+ "interpretation": {
+  "flags": [
+   {
+    "flag_ref": "F01",
+    "plain_english": "Cash fell by 78.1% in 2015, from 593 million to 130 million, in the same year intangibles, PP&E and borrowings all rose sharply.",
+    "plausible_benign_explanations": [
+     "Cash was used, along with new borrowings, to fund an acquisition, which fits the jump in intangibles and PP&E.",
+     "Planned capital spending on PP&E was paid for from cash on hand."
+    ],
+    "plausible_concerning_explanations": [
+     "Negative operating cash flow in 2015 meant the business was consuming cash rather than generating it.",
+     "Cash spent on a costly acquisition may not earn back its price."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Please give a full bridge of the 2015 cash decline by acquisition consideration, capex, operating outflow and financing."
+   },
+   {
+    "flag_ref": "F02",
+    "plain_english": "Cash rose by 92.3% in 2016, from 130 million to 250 million, while borrowings more than doubled.",
+    "plausible_benign_explanations": [
+     "Operating cash flow recovered strongly to 304 million.",
+     "The company built a liquidity buffer after the low 2015 balance."
+    ],
+    "plausible_concerning_explanations": [
+     "The cash rebuild was funded by debt rather than by the business itself.",
+     "Part of the operating cash recovery came from stretching suppliers, since payables more than doubled."
+    ],
+    "severity": "low",
+    "follow_up_question": "How much of the 2016 cash increase came from new borrowings versus organic operating cash flow, excluding working-capital timing?"
+   },
+   {
+    "flag_ref": "F03",
+    "plain_english": "Receivables grew 55.0% in 2015, from 280 million to 434 million.",
+    "plausible_benign_explanations": [
+     "Receivables of an acquired business were consolidated.",
+     "Sales were weighted toward year-end."
+    ],
+    "plausible_concerning_explanations": [
+     "Customers paid more slowly or credit quality weakened, consistent with DSO rising from about 33 to about 40 days.",
+     "Revenue was recognized aggressively before cash collection."
+    ],
+    "severity": "medium",
+    "follow_up_question": "How much of the 2015 receivables increase came from acquired entities, and what does the aging profile show?"
+   },
+   {
+    "flag_ref": "F04",
+    "plain_english": "Receivables grew a further 43.5% in 2016, to 623 million, continuing to outpace revenue.",
+    "plausible_benign_explanations": [
+     "The company deliberately extended payment terms to win business in a growth phase.",
+     "Large contracts were billed near year-end."
+    ],
+    "plausible_concerning_explanations": [
+     "Collectability is deteriorating, with DSO up again to about 47 days.",
+     "Revenue is being pulled forward through channel stuffing or lenient terms."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please provide the 2016 receivables aging, bad-debt allowance movement, and any changes to customer credit terms or revenue recognition."
+   },
+   {
+    "flag_ref": "F05",
+    "plain_english": "PP&E rose 76.1% in 2015, from 306 million to 539 million.",
+    "plausible_benign_explanations": [
+     "Fixed assets were acquired as part of a business combination.",
+     "The company invested in capacity expansion to support revenue growth."
+    ],
+    "plausible_concerning_explanations": [
+     "Operating costs were capitalized as assets, which would inflate earnings.",
+     "The new capacity may be underused, given that margins declined."
+    ],
+    "severity": "medium",
+    "follow_up_question": "What portion of the 2015 PP&E increase came from acquisitions versus capex, and was any internal cost capitalized?"
+   },
+   {
+    "flag_ref": "F06",
+    "plain_english": "Intangibles jumped 375.6% in 2015, from 123 million to 585 million, which points to a significant acquisition.",
+    "plausible_benign_explanations": [
+     "Goodwill and acquired intangibles were recognized on a strategic acquisition.",
+     "Development costs were capitalized under applicable accounting standards."
+    ],
+    "plausible_concerning_explanations": [
+     "The company overpaid, creating impairment risk, especially as margins have since declined.",
+     "Expenses were aggressively capitalized, which would flatter operating profit."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please provide the purchase price allocation for the 2015 acquisition(s) and the latest goodwill impairment test assumptions."
+   },
+   {
+    "flag_ref": "F07",
+    "plain_english": "Payables more than doubled in 2016 (up 105.0%), from 200 million to 410 million.",
+    "plausible_benign_explanations": [
+     "Purchasing volumes rose with business growth.",
+     "The company negotiated better supplier terms."
+    ],
+    "plausible_concerning_explanations": [
+     "The company is stretching suppliers to manufacture the 2016 operating cash flow recovery.",
+     "Supply chain finance or reverse factoring is masking debt-like obligations."
+    ],
+    "severity": "high",
+    "follow_up_question": "How much did the payables increase contribute to 2016 operating cash flow, and are any supplier finance arrangements in place?"
+   },
+   {
+    "flag_ref": "F08",
+    "plain_english": "Borrowings rose 38.0% in 2015, from 255 million to 352 million.",
+    "plausible_benign_explanations": [
+     "Acquisition financing was combined with cash on hand.",
+     "The company took advantage of favorable financing conditions."
+    ],
+    "plausible_concerning_explanations": [
+     "Debt was needed to cover negative operating cash flow.",
+     "This was the start of a rising leverage trend, which accelerated in 2016."
+    ],
+    "severity": "low",
+    "follow_up_question": "What were the purpose, terms and maturity of the debt raised in 2015?"
+   },
+   {
+    "flag_ref": "F09",
+    "plain_english": "Borrowings more than doubled in 2016 (up 124.4%), from 352 million to 790 million, and debt-to-equity rose from 0.211 to 0.389.",
+    "plausible_benign_explanations": [
+     "Bridge or acquisition financing was refinanced into term debt.",
+     "Debt funded further expansion or another acquisition."
+    ],
+    "plausible_concerning_explanations": [
+     "Debt is being used to fund working capital absorbed by rising receivables.",
+     "Covenant headroom is shrinking as margins decline."
+    ],
+    "severity": "high",
+    "follow_up_question": "What was the 2016 debt raised for, and what are the maturity schedule, covenants and current headroom?"
+   },
+   {
+    "flag_ref": "F10",
+    "plain_english": "Operating cash flow swung from 219 million positive to 44 million negative in 2015, and cash conversion fell from 1.053 to -0.189.",
+    "plausible_benign_explanations": [
+     "Integration of an acquisition consumed working capital.",
+     "Inventory was built up ahead of growth."
+    ],
+    "plausible_concerning_explanations": [
+     "Reported earnings are not converting to cash, which suggests low earnings quality.",
+     "Receivables and inventories grew faster than activity, which may indicate revenue or inventory valuation issues."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please reconcile 2015 net income to operating cash flow, with detail on each working-capital line."
+   },
+   {
+    "flag_ref": "F11",
+    "plain_english": "Operating cash flow rebounded to 304 million in 2016 from -44 million; the -790.9% figure is a distortion caused by the negative base, not a decline.",
+    "plausible_benign_explanations": [
+     "The 2015 working-capital build reversed as integration completed.",
+     "Underlying cash earnings improved."
+    ],
+    "plausible_concerning_explanations": [
+     "The recovery depends heavily on payables more than doubling, so it may not be repeatable.",
+     "Cash conversion of 1.183 looks strong but is flattered by supplier timing while receivables keep rising."
+    ],
+    "severity": "medium",
+    "follow_up_question": "What would 2016 operating cash flow have been with payables days held at the 2015 level?"
+   },
+   {
+    "flag_ref": "F12",
+    "plain_english": "Cash flow statement ending cash for 2016 is 253 million, while balance sheet cash is 250 million, so the two statements do not fully agree.",
+    "plausible_benign_explanations": [
+     "Restricted cash or cash equivalents are defined differently on each statement.",
+     "Overdrafts or FX translation are treated differently across the statements."
+    ],
+    "plausible_concerning_explanations": [
+     "There is a data extraction or consolidation error.",
+     "Some cash is restricted or held where it is not freely available."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Please reconcile the 253 million cash flow ending balance with the 250 million balance sheet cash and identify any restricted cash."
+   },
+   {
+    "flag_ref": "F13",
+    "plain_english": "In 2015, receivables grew 55.0% against revenue growth of 28.5%, a gap of 26.5 points.",
+    "plausible_benign_explanations": [
+     "An acquisition consolidated year-end receivables but only part-year revenue.",
+     "Revenue was concentrated late in the year."
+    ],
+    "plausible_concerning_explanations": [
+     "Revenue was recognized aggressively without matching collections.",
+     "Customer credit quality is weakening."
+    ],
+    "severity": "high",
+    "follow_up_question": "What would 2015 DSO be on a pro forma basis, including a full year of acquired revenue?"
+   },
+   {
+    "flag_ref": "F14",
+    "plain_english": "In 2016, receivables again outpaced revenue, growing 43.5% against 21.8%, so the gap persisted beyond the likely acquisition year.",
+    "plausible_benign_explanations": [
+     "Longer payment terms were offered deliberately as a commercial strategy.",
+     "Customer mix shifted toward larger customers with longer standard terms."
+    ],
+    "plausible_concerning_explanations": [
+     "This is a sustained revenue quality problem, since it cannot be explained by acquisition timing alone.",
+     "Bad-debt provisioning may be inadequate."
+    ],
+    "severity": "high",
+    "follow_up_question": "Have revenue recognition policies, customer terms or bad-debt provisioning methods changed since 2014?"
+   },
+   {
+    "flag_ref": "F15",
+    "plain_english": "In 2015, inventories grew 45.8% against COGS growth of 30.9%, and DIO rose from about 125 to about 139 days.",
+    "plausible_benign_explanations": [
+     "Acquired inventory was consolidated at year-end.",
+     "Stock was built up strategically ahead of expected demand."
+    ],
+    "plausible_concerning_explanations": [
+     "Slow-moving or obsolete stock is building up.",
+     "Overhead is being absorbed into inventory, which would inflate gross margin."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Please provide the inventory aging and obsolescence reserve movements for 2015 and 2016."
+   }
+  ],
+  "overall_assessment": "Liquidity remains adequate, with the current ratio still above 2.8, but it has declined each year and the 2016 cash rebuild relied on new debt and stretched payables rather than core collections. Leverage is still moderate in absolute terms, but debt-to-equity nearly doubled in 2016 after a likely 2015 acquisition that added substantial intangibles, which increases impairment and refinancing exposure. Earnings quality is the main concern: receivables have outpaced revenue for two consecutive years, DSO has risen steadily, gross and operating margins are declining, and the 2016 cash conversion recovery appears to depend on supplier timing.",
+  "top_3_priorities": [
+   "Receivables quality and revenue recognition (F04, F13, F14): obtain aging, allowance movements and credit term changes to test whether revenue is converting to cash.",
+   "Sustainability of 2016 operating cash flow and debt build-up (F07, F09, F11): quantify the payables contribution to operating cash flow, identify any supplier finance, and review debt purpose, maturities and covenant headroom.",
+   "2015 acquisition accounting (F05, F06, F10): review the purchase price allocation, goodwill impairment testing, and pro forma working-capital metrics, and reconcile the cash mismatch between statements (F12)."
+  ],
+  "_checks": {
+   "flags_covered": "15/15",
+   "unknown_refs": [],
+   "numbers_not_in_input": [
+    2.8
+   ],
+   "balance_flags_high": true
+  }
+ },
+ "mapping": {
+  "Cash and cash equivalents": {
+   "standard": "cash",
+   "by": "rule"
+  },
+  "Accounts receivable, net": {
+   "standard": "receivables",
+   "by": "rule"
+  },
+  "Inventories": {
+   "standard": "inventories",
+   "by": "rule"
+  },
+  "Total current assets": {
+   "standard": "total_current_assets",
+   "by": "rule"
+  },
+  "Property, plant and equipment, net": {
+   "standard": "ppe",
+   "by": "rule"
+  },
+  "Goodwill": {
+   "standard": "intangibles",
+   "by": "saved"
+  },
+  "Total assets": {
+   "standard": "total_assets",
+   "by": "rule"
+  },
+  "Accounts payable": {
+   "standard": "payables",
+   "by": "rule"
+  },
+  "Total current liabilities": {
+   "standard": "total_current_liabilities",
+   "by": "rule"
+  },
+  "Long-term debt": {
+   "standard": "borrowings",
+   "by": "rule"
+  },
+  "Total liabilities": {
+   "standard": "total_liabilities",
+   "by": "rule"
+  },
+  "Total shareholders' equity": {
+   "standard": "total_equity",
+   "by": "rule"
+  },
+  "Total liabilities and shareholders' equity": {
+   "standard": "total_liabilities_and_equity",
+   "by": "rule"
+  },
+  "Total net sales": {
+   "standard": "revenue",
+   "by": "rule"
+  },
+  "Total cost of sales": {
+   "standard": "cogs",
+   "by": "rule"
+  },
+  "Operating income": {
+   "standard": "operating_income",
+   "by": "rule"
+  },
+  "Net income": {
+   "standard": "net_income",
+   "by": "rule"
+  },
+  "Cash generated by operating activities": {
+   "standard": "op_cash_flow",
+   "by": "rule"
+  },
+  "Payments for dividends and dividend equivalents": {
+   "standard": "dividends_paid",
+   "by": "rule"
+  },
+  "Cash, cash equivalents, and restricted cash and cash equivalents, ending balances": {
+   "standard": "cash_end_of_period",
+   "by": "rule"
+  }
+ },
+ "notes": []
+}

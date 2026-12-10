@@ -1,0 +1,14 @@
+{
+ "Bank loans due after one year": "borrowings",
+ "Common shares repurchased": "share_repurchases",
+ "Debtors": "receivables",
+ "Dividends": "dividends_paid",
+ "Goodwill": "intangibles",
+ "Net Operating Revenues": "revenue",
+ "Profit": "net_income",
+ "Property and equipment, net": "ppe",
+ "Stock": "inventories",
+ "Total liabilities, redeemable noncontrolling interest, and equity": "total_liabilities_and_equity",
+ "Total sales and revenues": "revenue",
+ "Trade creditors": "payables"
+}
