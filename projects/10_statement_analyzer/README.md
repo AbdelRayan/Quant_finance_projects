@@ -45,6 +45,8 @@ Design rule: **code finds the anomalies, Claude only explains them.** Claude is 
 | Tuned | train (3) | 28 / 30 | 93.3% | 3 (1.0 per file) | 0.9% |
 | Tuned | **held-out (2)** | 19 / 20 | **95.0%** | 4 (2.0 per file) | **1.9%** |
 
+![Detection results](outputs/detection_results.png)
+
 Across all 5 files with tuned thresholds: **47 of 50 errors caught (94%)**, and 7 flags on the clean files
 (1.4 per file, 1.3% of 544 checks run).
 
