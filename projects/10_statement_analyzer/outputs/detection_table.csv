@@ -1,0 +1,5 @@
+thresholds,files,errors,detected,detection_rate,clean_flags,clean_tests,false_positive_rate,flags_per_clean_file
+untuned,train,30,24,0.8,21,362,0.058,7.0
+untuned,test (held out),20,17,0.85,19,237,0.08,9.5
+tuned,train,30,28,0.933,3,329,0.009,1.0
+tuned,test (held out),20,19,0.95,4,215,0.019,2.0

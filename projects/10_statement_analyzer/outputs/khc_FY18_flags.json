@@ -1,0 +1,330 @@
+{
+ "file": "khc_FY18.xlsx",
+ "flags": [
+  {
+   "id": "F01",
+   "type": "subtotal_mismatch",
+   "item": "total_liabilities_and_equity",
+   "year": 2017,
+   "detail": "liabilities + equity",
+   "gap": -6000000.0
+  },
+  {
+   "id": "F02",
+   "type": "subtotal_mismatch",
+   "item": "total_liabilities_and_equity",
+   "year": 2018,
+   "detail": "liabilities + equity",
+   "gap": -3000000.0
+  },
+  {
+   "id": "F03",
+   "type": "yoy_swing",
+   "item": "receivables",
+   "year": 2018,
+   "prior": 921000000.0,
+   "current": 2129000000.0,
+   "change_pct": 131.2
+  },
+  {
+   "id": "F04",
+   "type": "yoy_swing",
+   "item": "operating_income",
+   "year": 2018,
+   "prior": 6773000000.0,
+   "current": -10220000000.0,
+   "change_pct": -250.9
+  },
+  {
+   "id": "F05",
+   "type": "yoy_swing",
+   "item": "net_income",
+   "year": 2017,
+   "prior": 3642000000.0,
+   "current": 10990000000.0,
+   "change_pct": 201.8
+  },
+  {
+   "id": "F06",
+   "type": "yoy_swing",
+   "item": "net_income",
+   "year": 2018,
+   "prior": 10990000000.0,
+   "current": -10254000000.0,
+   "change_pct": -193.3
+  },
+  {
+   "id": "F07",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2017,
+   "prior": 5238000000.0,
+   "current": 527000000.0,
+   "change_pct": -89.9
+  },
+  {
+   "id": "F08",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2018,
+   "prior": 527000000.0,
+   "current": 2574000000.0,
+   "change_pct": 388.4
+  },
+  {
+   "id": "F09",
+   "type": "divergence",
+   "item": "receivables",
+   "year": 2017,
+   "detail": "receivables growth minus revenue growth",
+   "item_growth_pct": 19.8,
+   "base_growth_pct": -1.0,
+   "gap_pts": 20.7
+  },
+  {
+   "id": "F10",
+   "type": "divergence",
+   "item": "receivables",
+   "year": 2018,
+   "detail": "receivables growth minus revenue growth",
+   "item_growth_pct": 131.2,
+   "base_growth_pct": 0.1,
+   "gap_pts": 131.0
+  }
+ ],
+ "interpretation": {
+  "flags": [
+   {
+    "flag_ref": "F01",
+    "plain_english": "In 2017, total liabilities plus equity did not equal the reported total, with a gap of -6,000,000. The gap is small next to the company's other figures, but it still means the balance sheet data does not tie out.",
+    "plausible_benign_explanations": [
+     "Rounding differences that build up when line items reported in millions are added together.",
+     "An equity line was left out of the extracted data, such as noncontrolling interest or redeemable noncontrolling interest."
+    ],
+    "plausible_concerning_explanations": [
+     "A liability or equity line was omitted or misclassified, so leverage figures built from this data may be misstated.",
+     "Restated or recast figures were mixed with originally reported figures, so the statements are internally inconsistent."
+    ],
+    "severity": "high",
+    "follow_up_question": "Which line items make up the -6,000,000 gap between liabilities plus equity and the reported total for 2017, and do they include noncontrolling or redeemable interests left out of our extraction?"
+   },
+   {
+    "flag_ref": "F02",
+    "plain_english": "In 2018, total liabilities plus equity again did not equal the reported total, with a gap of -3,000,000. Because this is the second year in a row, the extraction or classification problem appears to be systematic.",
+    "plausible_benign_explanations": [
+     "The same rounding or omitted-line issue as in 2017, such as noncontrolling interest not being captured.",
+     "Figures were taken from a later filing that recast prior-period presentation."
+    ],
+    "plausible_concerning_explanations": [
+     "A persistent omission of a liability or equity component distorts the debt-to-equity trend.",
+     "The 2018 balance sheet was affected by restatement or error corrections that our data does not reflect."
+    ],
+    "severity": "high",
+    "follow_up_question": "Can you reconcile 2018 total liabilities and equity to the audited balance sheet line by line and confirm whether any restatement affected the 2017 or 2018 balance sheets?"
+   },
+   {
+    "flag_ref": "F03",
+    "plain_english": "Receivables more than doubled in 2018, rising from 921,000,000 to 2,129,000,000, an increase of 131.2%.",
+    "plausible_benign_explanations": [
+     "A receivables securitization or factoring program was ended or restructured, bringing previously sold receivables back onto the balance sheet.",
+     "Billing or collection timing around year-end, such as a large late-period shipment or a customer payment slipping into the next period."
+    ],
+    "plausible_concerning_explanations": [
+     "Collections have weakened or customers are being given extended terms to support sales.",
+     "Aggressive revenue recognition or channel stuffing is creating receivables that may not convert to cash."
+    ],
+    "severity": "high",
+    "follow_up_question": "What drove the 2018 receivables increase, specifically whether any securitization or factoring arrangement changed, and what are the aging and terms of the year-end balance?"
+   },
+   {
+    "flag_ref": "F04",
+    "plain_english": "Operating income swung from a profit of 6,773,000,000 in 2017 to a loss of -10,220,000,000 in 2018, even though gross margin stayed broadly stable.",
+    "plausible_benign_explanations": [
+     "A large non-cash goodwill or intangible asset impairment charge recorded within operating expenses.",
+     "One-time restructuring or other non-recurring charges that do not reflect ongoing operations."
+    ],
+    "plausible_concerning_explanations": [
+     "An impairment signals that acquired brands or businesses are worth materially less than their carrying value, reflecting lasting deterioration in earnings power.",
+     "Further impairments may follow if the assumptions behind the remaining goodwill and intangibles are still optimistic."
+    ],
+    "severity": "high",
+    "follow_up_question": "What portion of the 2018 operating loss comes from impairment and other non-recurring charges, and what headroom remains between fair value and carrying value for the remaining goodwill and intangibles?"
+   },
+   {
+    "flag_ref": "F05",
+    "plain_english": "Net income roughly tripled in 2017, from 3,642,000,000 to 10,990,000,000, while revenue was roughly flat and operating cash flow fell sharply.",
+    "plausible_benign_explanations": [
+     "A one-time non-cash tax benefit, such as remeasurement of deferred tax liabilities after a change in statutory tax rates.",
+     "Gains on divestitures or other non-operating items recognized in the year."
+    ],
+    "plausible_concerning_explanations": [
+     "Reported earnings were inflated by non-recurring items and overstate sustainable profitability.",
+     "The gap between net income and operating cash flow suggests accrual-based earnings that are not backed by cash."
+    ],
+    "severity": "medium",
+    "follow_up_question": "How much of 2017 net income came from non-recurring or non-cash items such as tax reform remeasurement, and what was adjusted net income excluding them?"
+   },
+   {
+    "flag_ref": "F06",
+    "plain_english": "Net income fell from 10,990,000,000 in 2017 to a loss of -10,254,000,000 in 2018, reversing the prior year's unusually high result.",
+    "plausible_benign_explanations": [
+     "The 2017 comparison was inflated by one-time gains, and the 2018 loss is dominated by a non-cash impairment.",
+     "Both years were distorted by large non-recurring items that net to a more modest underlying earnings trend."
+    ],
+    "plausible_concerning_explanations": [
+     "The loss wipes out a significant amount of equity, weakening the capital base and potentially pressuring covenants or the credit rating.",
+     "Underlying earnings may be declining once one-time items in both years are stripped out."
+    ],
+    "severity": "high",
+    "follow_up_question": "Excluding impairments, tax effects, and other one-time items, how did underlying net income in 2018 compare with 2017?"
+   },
+   {
+    "flag_ref": "F07",
+    "plain_english": "Operating cash flow fell from 5,238,000,000 in 2016 to 527,000,000 in 2017, a drop of 89.9%, while reported net income rose sharply.",
+    "plausible_benign_explanations": [
+     "Cash collected on securitized receivables was classified in investing rather than operating cash flow, which depressed reported operating cash.",
+     "One-time cash outflows such as pension contributions, tax payments, or restructuring costs."
+    ],
+    "plausible_concerning_explanations": [
+     "Working capital deteriorated, with cash tied up in receivables and inventory.",
+     "Earnings quality is poor, with reported profits not converting to cash."
+    ],
+    "severity": "high",
+    "follow_up_question": "What explains the collapse in 2017 operating cash flow, and how much relates to the cash flow classification of receivables securitization proceeds versus one-time payments or working capital?"
+   },
+   {
+    "flag_ref": "F08",
+    "plain_english": "Operating cash flow recovered from 527,000,000 in 2017 to 2,574,000,000 in 2018, an increase of 388.4%, yet remained well below the 2016 level.",
+    "plausible_benign_explanations": [
+     "Normalization after one-time 2017 outflows or classification effects.",
+     "Changes to the receivables securitization program shifted cash collections back into operating cash flow."
+    ],
+    "plausible_concerning_explanations": [
+     "The recovery may depend on one-off working capital actions, such as stretching payables, rather than sustainable operating cash generation.",
+     "Operating cash flow remains structurally below historical levels, limiting capacity to service debt."
+    ],
+    "severity": "medium",
+    "follow_up_question": "What portion of 2018 operating cash flow is recurring, and did any payables extension or other working capital actions inflate it?"
+   },
+   {
+    "flag_ref": "F09",
+    "plain_english": "In 2017, receivables grew 19.8% while revenue declined 1.0%, a divergence of 20.7 points.",
+    "plausible_benign_explanations": [
+     "Year-end timing of sales or a change in customer mix toward customers with longer payment terms.",
+     "A reduction in receivables sold under a factoring or securitization arrangement."
+    ],
+    "plausible_concerning_explanations": [
+     "Credit terms were extended to support sales in a flat revenue environment.",
+     "Collectability of receivables is deteriorating."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Were customer payment terms or receivables sale arrangements changed in 2017, and how has the allowance for doubtful accounts moved?"
+   },
+   {
+    "flag_ref": "F10",
+    "plain_english": "In 2018, receivables grew 131.2% while revenue grew only 0.1%, a divergence of 131.0 points, and DSO more than doubled.",
+    "plausible_benign_explanations": [
+     "A securitization or factoring program was ended, so receivables previously sold are now held on the balance sheet.",
+     "An accounting or presentation change in how receivables or beneficial interests are reported."
+    ],
+    "plausible_concerning_explanations": [
+     "Revenue may be recognized ahead of collectability, or customers may be paying much more slowly.",
+     "The company may be losing access to receivables financing, a possible liquidity signal."
+    ],
+    "severity": "high",
+    "follow_up_question": "Did the company terminate or change any receivables securitization or factoring program in 2018, and what is the pro forma DSO on a like-for-like basis with 2017?"
+   }
+  ],
+  "overall_assessment": "Liquidity appears improved on the surface, with the current ratio rising from below 1.0 in 2016 and 2017 to 1.21 in 2018, but much of this improvement may reflect the sharp receivables build rather than stronger cash generation, and operating cash flow remains well below 2016 levels. Leverage worsened in 2018, as debt-to-equity rose from 0.428 to 0.594, consistent with a large loss eroding equity. The repeated balance sheet mismatches mean leverage figures should be treated as provisional until reconciled. Earnings quality is weak: 2017 profits appear inflated by non-cash or one-time items, cash conversion fell to 0.048 in 2017 and turned negative in 2018, and the 2018 operating loss despite a stable gross margin points to large non-recurring charges that need to be separated from underlying performance.",
+  "top_3_priorities": [
+   "Reconcile the 2017 and 2018 balance sheet mismatches (F01, F02) to the audited statements before relying on any leverage or liquidity metrics.",
+   "Determine the composition of the 2018 operating and net loss and the 2017 net income spike (F04, F05, F06), including impairment amounts, tax reform effects, and remaining goodwill and intangible headroom.",
+   "Explain the receivables surge and the operating cash flow volatility (F03, F07, F08, F09, F10), focusing on any changes to receivables securitization or factoring and the cash flow classification of related proceeds."
+  ],
+  "_checks": {
+   "flags_covered": "10/10",
+   "unknown_refs": [],
+   "numbers_not_in_input": [],
+   "balance_flags_high": true
+  }
+ },
+ "mapping": {
+  "Cash and cash equivalents": {
+   "standard": "cash",
+   "by": "rule"
+  },
+  "Accounts receivable, net": {
+   "standard": "receivables",
+   "by": "rule"
+  },
+  "Inventories": {
+   "standard": "inventories",
+   "by": "rule"
+  },
+  "Total current assets": {
+   "standard": "total_current_assets",
+   "by": "rule"
+  },
+  "Property, plant and equipment, net": {
+   "standard": "ppe",
+   "by": "rule"
+  },
+  "Goodwill": {
+   "standard": "intangibles",
+   "by": "saved"
+  },
+  "Total assets": {
+   "standard": "total_assets",
+   "by": "rule"
+  },
+  "Total current liabilities": {
+   "standard": "total_current_liabilities",
+   "by": "rule"
+  },
+  "Long-term debt": {
+   "standard": "borrowings",
+   "by": "rule"
+  },
+  "Total liabilities": {
+   "standard": "total_liabilities",
+   "by": "rule"
+  },
+  "Total shareholders' equity": {
+   "standard": "total_equity",
+   "by": "rule"
+  },
+  "Total liabilities and shareholders' equity": {
+   "standard": "total_liabilities_and_equity",
+   "by": "rule"
+  },
+  "Total net sales": {
+   "standard": "revenue",
+   "by": "rule"
+  },
+  "Total cost of sales": {
+   "standard": "cogs",
+   "by": "rule"
+  },
+  "Operating income": {
+   "standard": "operating_income",
+   "by": "rule"
+  },
+  "Net income": {
+   "standard": "net_income",
+   "by": "rule"
+  },
+  "Cash generated by operating activities": {
+   "standard": "op_cash_flow",
+   "by": "rule"
+  },
+  "Payments for dividends and dividend equivalents": {
+   "standard": "dividends_paid",
+   "by": "rule"
+  },
+  "Cash, cash equivalents, and restricted cash and cash equivalents, ending balances": {
+   "standard": "cash_end_of_period",
+   "by": "rule"
+  }
+ },
+ "notes": []
+}

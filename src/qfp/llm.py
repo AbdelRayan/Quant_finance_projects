@@ -106,7 +106,8 @@ def check_numbers(text: str, data, rel_tol: float = 0.01, ignore=(0, 1, 2, 3, 4,
     for x in numbers_in(text):
         if x in ignore or (1900 <= x <= 2100 and float(x).is_integer()):
             continue
-        if not any(abs(x - k) <= rel_tol * max(abs(k), 1e-9) or abs(x - k) < 0.051 for k in known):
+        # signs are compared loosely: "fell 78.1%" is the same fact as a change of -78.1
+        if not any(abs(abs(x) - abs(k)) <= rel_tol * max(abs(k), 1e-9) or abs(abs(x) - abs(k)) < 0.051 for k in known):
             bad.append(x)
     return bad
 

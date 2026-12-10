@@ -1,0 +1,18 @@
+{
+ "balance_rel_tol": 0.005,
+ "balance_abs_tol": 0.0,
+ "yoy_threshold": {
+  "default": 0.25
+ },
+ "materiality_share_of_assets": 0.0,
+ "divergence_pts": 0.1,
+ "cash_conversion_min": 0.8,
+ "cash_conversion_years": 1,
+ "equity_rollforward_rel_tol": 0.01,
+ "cash_tie_rel_tol": 0.001,
+ "ratio_change": {
+  "debt_to_equity": 0.25,
+  "current_ratio": 0.25,
+  "dso_days": 0.25
+ }
+}

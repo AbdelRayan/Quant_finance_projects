@@ -1,0 +1,262 @@
+{
+ "file": "smci_FY17.xlsx",
+ "flags": [
+  {
+   "id": "F01",
+   "type": "yoy_swing",
+   "item": "cash",
+   "year": 2016,
+   "prior": 95000000.0,
+   "current": 181000000.0,
+   "change_pct": 90.5
+  },
+  {
+   "id": "F02",
+   "type": "yoy_swing",
+   "item": "total_current_liabilities",
+   "year": 2017,
+   "prior": 364000000.0,
+   "current": 673000000.0,
+   "change_pct": 84.9
+  },
+  {
+   "id": "F03",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2016,
+   "prior": 1000000.0,
+   "current": 40000000.0,
+   "change_pct": 3900.0
+  },
+  {
+   "id": "F04",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2017,
+   "prior": 40000000.0,
+   "current": 0.0,
+   "change_pct": -100.0
+  },
+  {
+   "id": "F05",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2016,
+   "prior": -45000000.0,
+   "current": 108000000.0,
+   "change_pct": -340.0
+  },
+  {
+   "id": "F06",
+   "type": "yoy_swing",
+   "item": "op_cash_flow",
+   "year": 2017,
+   "prior": 108000000.0,
+   "current": -96000000.0,
+   "change_pct": -188.9
+  },
+  {
+   "id": "F07",
+   "type": "divergence",
+   "item": "inventories",
+   "year": 2017,
+   "detail": "inventories growth minus cogs growth",
+   "item_growth_pct": 64.1,
+   "base_growth_pct": 13.3,
+   "gap_pts": 50.8
+  }
+ ],
+ "interpretation": {
+  "flags": [
+   {
+    "flag_ref": "F01",
+    "plain_english": "Cash rose 90.5% in 2016, from 95,000,000 to 181,000,000.",
+    "plausible_benign_explanations": [
+     "Operating cash flow turned positive in 2016 (108,000,000 versus -45,000,000 the year before), which would build cash naturally.",
+     "New borrowings in 2016 (up from 1,000,000 to 40,000,000) may have been held as a liquidity buffer."
+    ],
+    "plausible_concerning_explanations": [
+     "Part of the cash build may have been borrowed rather than earned, so it overstates the company's underlying cash generation.",
+     "The cash build may reflect a one-off squeeze on working capital, such as aggressive collections or delayed supplier payments, rather than a lasting improvement."
+    ],
+    "severity": "low",
+    "follow_up_question": "What drove the 2016 cash increase, split between operating cash flow, new borrowings and any one-off working capital actions, and is any of the cash restricted?"
+   },
+   {
+    "flag_ref": "F02",
+    "plain_english": "Total current liabilities rose 84.9% in 2017, from 364,000,000 to 673,000,000, even though borrowings fell to zero.",
+    "plausible_benign_explanations": [
+     "Customer advances or deferred revenue rose ahead of future deliveries, which often goes along with building inventory for an order book.",
+     "Trade payables grew because of the 2017 inventory build or better supplier credit terms."
+    ],
+    "plausible_concerning_explanations": [
+     "The company may be stretching suppliers to fund an inventory build and an operating cash shortfall, which is a hidden form of financing.",
+     "Bank debt may have been reclassified into other current liabilities (for example, supplier finance or related-party payables), so true leverage is understated."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please break down the 2017 increase in current liabilities by component (trade payables, customer advances, accruals, supplier finance, related-party balances). Does any of it carry interest or behave like debt?"
+   },
+   {
+    "flag_ref": "F03",
+    "plain_english": "Borrowings rose from 1,000,000 to 40,000,000 in 2016, although leverage stayed low with debt-to-equity at 0.055.",
+    "plausible_benign_explanations": [
+     "A short-term facility was drawn for seasonal working capital or a specific project.",
+     "The company took opportunistic funding to strengthen liquidity during a period of operating cash recovery."
+    ],
+    "plausible_concerning_explanations": [
+     "The company needed external funding after negative operating cash flow in 2015.",
+     "The borrowing may have been timed to make the year-end cash position look stronger."
+    ],
+    "severity": "low",
+    "follow_up_question": "What was the purpose of the 2016 borrowing, and what were its terms, maturity and covenants?"
+   },
+   {
+    "flag_ref": "F04",
+    "plain_english": "Borrowings fell from 40,000,000 to zero in 2017, in the same year operating cash flow turned negative.",
+    "plausible_benign_explanations": [
+     "The facility was short-term and was repaid as scheduled out of the cash built up in 2016.",
+     "Management chose to deleverage given the company's comfortable cash position."
+    ],
+    "plausible_concerning_explanations": [
+     "Repaying debt while operating cash flow was negative used up cash and may have pushed the company to rely on supplier or customer funding instead.",
+     "The debt may have been refinanced through other liabilities that are not reported as borrowings, which would be consistent with the jump in current liabilities."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Was the 40,000,000 borrowing repaid in cash, or was it refinanced, reclassified or replaced with another funding arrangement such as supplier finance or factoring?"
+   },
+   {
+    "flag_ref": "F05",
+    "plain_english": "Operating cash flow swung from -45,000,000 in 2015 to 108,000,000 in 2016, and cash conversion moved from -0.441 to 1.5.",
+    "plausible_benign_explanations": [
+     "Working capital unwound in 2016, with DSO falling from 59.214 to 47.602 days and DIO falling from 101.134 to 86.988 days, which released cash.",
+     "The 2015 figure was depressed by a temporary working capital build that reversed."
+    ],
+    "plausible_concerning_explanations": [
+     "The 2016 improvement may come from one-off actions such as receivables factoring or delayed payments, rather than from underlying earnings.",
+     "Operating cash flow is highly volatile relative to profit, which suggests weak earnings quality or a lumpy, contract-driven business."
+    ],
+    "severity": "medium",
+    "follow_up_question": "How much of the 2016 operating cash flow came from working capital release, including any factoring or receivable sales, rather than from cash earnings?"
+   },
+   {
+    "flag_ref": "F06",
+    "plain_english": "Operating cash flow fell from 108,000,000 in 2016 to -96,000,000 in 2017, and cash conversion dropped to -1.433.",
+    "plausible_benign_explanations": [
+     "Inventory was deliberately built ahead of expected 2017\u20132018 demand or large contracts.",
+     "The timing of large customer receipts or supplier payments fell around the year-end."
+    ],
+    "plausible_concerning_explanations": [
+     "Profits are not turning into cash, with inventory absorbing working capital as margins decline.",
+     "Reported profit may be overstated, for example through capitalising costs into inventory, so earnings and cash diverge."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please reconcile 2017 operating profit to operating cash flow, identifying each working capital driver and any non-cash income."
+   },
+   {
+    "flag_ref": "F07",
+    "plain_english": "Inventories grew 64.1% in 2017 while cost of goods sold grew only 13.3%, a gap of 50.8 points, and DIO rose to 125.998 days.",
+    "plausible_benign_explanations": [
+     "Stock was built up for a confirmed order backlog, a new product launch or a planned capacity expansion.",
+     "The company made strategic purchases ahead of expected supplier price increases or shortages."
+    ],
+    "plausible_concerning_explanations": [
+     "Inventory is slow-moving or obsolete and has not been adequately written down, which would overstate both assets and margins.",
+     "Demand is weakening, consistent with gross margin falling each year from 0.161 to 0.15 to 0.141, leaving unsold goods on hand."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please provide a 2017 inventory ageing by category, the obsolescence provision policy and any changes to it, and the share of inventory backed by firm customer orders."
+   }
+  ],
+  "overall_assessment": "Liquidity still looks adequate, with a current ratio of 1.874 in 2017, but it has weakened from 2.577 in 2016 because current liabilities jumped and operating cash flow turned negative. Reported leverage is negligible, with debt-to-equity at 0.0 after borrowings were repaid, but the large rise in non-debt current liabilities may be a hidden form of financing that needs to be understood. Earnings quality is weak: gross and operating margins have declined every year, cash conversion has swung between negative and positive, and the 2017 inventory build well ahead of cost of goods sold raises valuation and obsolescence risk.",
+  "top_3_priorities": [
+   "F07: Inventory build and DIO rising to 125.998 days. Check inventory ageing, obsolescence provisions and order backing.",
+   "F02: Composition of the 2017 increase in current liabilities. Determine whether any of it is debt-like financing, such as supplier finance or reclassified borrowings.",
+   "F06: Reconcile 2017 operating profit to the -96,000,000 operating cash flow to assess earnings quality alongside the declining margins."
+  ],
+  "_checks": {
+   "flags_covered": "7/7",
+   "unknown_refs": [],
+   "numbers_not_in_input": [],
+   "balance_flags_high": true
+  }
+ },
+ "mapping": {
+  "Cash and cash equivalents": {
+   "standard": "cash",
+   "by": "rule"
+  },
+  "Accounts receivable, net": {
+   "standard": "receivables",
+   "by": "rule"
+  },
+  "Inventories": {
+   "standard": "inventories",
+   "by": "rule"
+  },
+  "Total current assets": {
+   "standard": "total_current_assets",
+   "by": "rule"
+  },
+  "Property, plant and equipment, net": {
+   "standard": "ppe",
+   "by": "rule"
+  },
+  "Total assets": {
+   "standard": "total_assets",
+   "by": "rule"
+  },
+  "Accounts payable": {
+   "standard": "payables",
+   "by": "rule"
+  },
+  "Total current liabilities": {
+   "standard": "total_current_liabilities",
+   "by": "rule"
+  },
+  "Long-term debt": {
+   "standard": "borrowings",
+   "by": "rule"
+  },
+  "Total liabilities": {
+   "standard": "total_liabilities",
+   "by": "rule"
+  },
+  "Total shareholders' equity": {
+   "standard": "total_equity",
+   "by": "rule"
+  },
+  "Total liabilities and shareholders' equity": {
+   "standard": "total_liabilities_and_equity",
+   "by": "rule"
+  },
+  "Total net sales": {
+   "standard": "revenue",
+   "by": "rule"
+  },
+  "Total cost of sales": {
+   "standard": "cogs",
+   "by": "rule"
+  },
+  "Operating income": {
+   "standard": "operating_income",
+   "by": "rule"
+  },
+  "Net income": {
+   "standard": "net_income",
+   "by": "rule"
+  },
+  "Cash generated by operating activities": {
+   "standard": "op_cash_flow",
+   "by": "rule"
+  },
+  "Repurchases of common stock": {
+   "standard": "share_repurchases",
+   "by": "rule"
+  },
+  "Cash, cash equivalents, and restricted cash and cash equivalents, ending balances": {
+   "standard": "cash_end_of_period",
+   "by": "rule"
+  }
+ },
+ "notes": []
+}

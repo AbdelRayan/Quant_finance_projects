@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2023,
+  "label": "Total assets",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "balance_break",
+  "item": "total_assets",
+  "year": 2022,
+  "label": "Total assets",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2022,
+  "label": "Debtors",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "receivables_inflate",
+  "item": "receivables",
+  "year": 2024,
+  "label": "Debtors",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "inventories",
+  "year": 2022,
+  "label": "Stock",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "sign_flip",
+  "item": "cogs",
+  "year": 2022,
+  "label": "Cost of sales",
+  "sheet": "Income statement"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_equity",
+  "year": null,
+  "label": "Total equity",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "drop_subtotal",
+  "item": "total_current_liabilities",
+  "year": null,
+  "label": "Total current liabilities",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2022,
+  "label": "Bank loans due after one year",
+  "sheet": "Balance sheet"
+ },
+ {
+  "kind": "debt_spike",
+  "item": "borrowings",
+  "year": 2024,
+  "label": "Bank loans due after one year",
+  "sheet": "Balance sheet"
+ }
+]

@@ -1,0 +1,413 @@
+{
+ "file": "halden_FY24_injected.xlsx",
+ "flags": [
+  {
+   "id": "F01",
+   "type": "missing_line",
+   "item": "total_current_liabilities",
+   "year": null,
+   "detail": "total_current_liabilities not found in the statement"
+  },
+  {
+   "id": "F02",
+   "type": "missing_line",
+   "item": "total_equity",
+   "year": null,
+   "detail": "total_equity not found in the statement"
+  },
+  {
+   "id": "F03",
+   "type": "balance_mismatch",
+   "item": "total_assets",
+   "year": 2022,
+   "assets": 89347000.0,
+   "liab_equity": 88847000.0,
+   "gap": 500000.0
+  },
+  {
+   "id": "F04",
+   "type": "subtotal_mismatch",
+   "item": "total_assets",
+   "year": 2022,
+   "detail": "current + non-current assets",
+   "gap": -500000.0
+  },
+  {
+   "id": "F05",
+   "type": "sign_error",
+   "item": "inventories",
+   "year": 2022,
+   "value": -9257000.0
+  },
+  {
+   "id": "F06",
+   "type": "sign_error",
+   "item": "cogs",
+   "year": 2022,
+   "value": -48720000.0
+  },
+  {
+   "id": "F07",
+   "type": "balance_mismatch",
+   "item": "total_assets",
+   "year": 2023,
+   "assets": 94023000.0,
+   "liab_equity": 93523000.0,
+   "gap": 500000.0
+  },
+  {
+   "id": "F08",
+   "type": "subtotal_mismatch",
+   "item": "total_assets",
+   "year": 2023,
+   "detail": "current + non-current assets",
+   "gap": -500000.0
+  },
+  {
+   "id": "F09",
+   "type": "yoy_swing",
+   "item": "receivables",
+   "year": 2024,
+   "prior": 14640000.0,
+   "current": 21996800.0,
+   "change_pct": 50.3
+  },
+  {
+   "id": "F10",
+   "type": "yoy_swing",
+   "item": "inventories",
+   "year": 2023,
+   "prior": -9257000.0,
+   "current": 10083000.0,
+   "change_pct": -208.9
+  },
+  {
+   "id": "F11",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2023,
+   "prior": 46984600.0,
+   "current": 26874000.0,
+   "change_pct": -42.8
+  },
+  {
+   "id": "F12",
+   "type": "yoy_swing",
+   "item": "borrowings",
+   "year": 2024,
+   "prior": 26874000.0,
+   "current": 43516600.0,
+   "change_pct": 61.9
+  },
+  {
+   "id": "F13",
+   "type": "yoy_swing",
+   "item": "cogs",
+   "year": 2023,
+   "prior": -48720000.0,
+   "current": 53070000.0,
+   "change_pct": -208.9
+  },
+  {
+   "id": "F14",
+   "type": "divergence",
+   "item": "receivables",
+   "year": 2024,
+   "detail": "receivables growth minus revenue growth",
+   "item_growth_pct": 50.3,
+   "base_growth_pct": 7.3,
+   "gap_pts": 42.9
+  }
+ ],
+ "interpretation": {
+  "flags": [
+   {
+    "flag_ref": "F01",
+    "plain_english": "The statements have no total current liabilities line, so the current ratio cannot be computed for any year and short-term liquidity cannot be assessed.",
+    "plausible_benign_explanations": [
+     "The source presents liabilities without a current/non-current split, or under a label the extraction did not recognize.",
+     "Current liabilities are listed line by line without a subtotal."
+    ],
+    "plausible_concerning_explanations": [
+     "The subtotal was left out to obscure a large near-term maturity, such as the borrowings that swung sharply in 2023 and 2024.",
+     "The statements are incomplete or not prepared to a recognized framework, which lowers confidence in all figures."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Can you provide total current liabilities for each year, with the current portion of borrowings shown separately?"
+   },
+   {
+    "flag_ref": "F02",
+    "plain_english": "The statements have no total equity line, so debt-to-equity cannot be computed and leverage cannot be assessed, even though borrowings moved sharply.",
+    "plausible_benign_explanations": [
+     "Equity is shown as separate components (share capital, reserves, retained earnings) with no subtotal, or under a different label.",
+     "Liabilities and equity are reported only as one combined total."
+    ],
+    "plausible_concerning_explanations": [
+     "Equity may be small or negative, and leaving out the subtotal hides weak capitalization.",
+     "The combined liabilities-and-equity figure used in the balance check may itself be a plug, so the mismatches in F03 and F07 cannot be relied on to locate the error."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please provide the full statement of changes in equity and total equity for each year. Has equity been negative at any point?"
+   },
+   {
+    "flag_ref": "F03",
+    "plain_english": "In 2022, total assets exceed total liabilities plus equity by 500,000, so the balance sheet does not balance.",
+    "plausible_benign_explanations": [
+     "A transcription or extraction error in the total assets line. The same 500,000 gap appears in the F04 subtotal check, which suggests the components may balance and only the reported total is wrong.",
+     "A reclassified item was left in the total but removed from the components, or the reverse."
+    ],
+    "plausible_concerning_explanations": [
+     "An unexplained asset or an unrecorded liability is hidden in the gap.",
+     "The statements were assembled manually or altered after the fact, so other figures may also be unreliable."
+    ],
+    "severity": "high",
+    "follow_up_question": "Can you reconcile 2022 total assets to the sum of its components and to total liabilities plus equity, and identify the 500,000 difference?"
+   },
+   {
+    "flag_ref": "F04",
+    "plain_english": "In 2022, current plus non-current assets do not add up to reported total assets; the gap is 500,000, the same size as the balance sheet mismatch.",
+    "plausible_benign_explanations": [
+     "A typo or extraction error in the reported total assets figure.",
+     "A sub-line, such as assets held for sale, was included in the total but not captured in either current or non-current assets."
+    ],
+    "plausible_concerning_explanations": [
+     "The reported total was adjusted without matching changes to the underlying asset lines.",
+     "An asset of doubtful existence or value is included in the headline total."
+    ],
+    "severity": "high",
+    "follow_up_question": "Which asset line accounts for the 500,000 difference between the components and reported total assets in 2022?"
+   },
+   {
+    "flag_ref": "F05",
+    "plain_english": "2022 inventories are reported as a negative value, which is not possible for a physical asset balance.",
+    "plausible_benign_explanations": [
+     "A sign-convention or extraction error, where the value was entered as a deduction.",
+     "A data-entry error in the 2022 column only. The 2023 and 2024 values are positive and of similar magnitude."
+    ],
+    "plausible_concerning_explanations": [
+     "Inventory records are poorly controlled, and the 2022 balance may be net of an unexplained adjustment.",
+     "The same sign problem appears in COGS (F06), pointing to a systematic data-integrity problem across the 2022 figures."
+    ],
+    "severity": "high",
+    "follow_up_question": "Can you confirm the correct sign and amount of 2022 inventories and explain how the negative value arose?"
+   },
+   {
+    "flag_ref": "F06",
+    "plain_english": "2022 cost of goods sold is reported as a negative value, which pushes the 2022 gross margin to an impossible 1.58.",
+    "plausible_benign_explanations": [
+     "COGS was recorded as a deduction (negative) in 2022 but as a positive expense in later years, a presentation inconsistency.",
+     "An extraction error in the 2022 column."
+    ],
+    "plausible_concerning_explanations": [
+     "The 2022 income statement may have other sign or classification errors, which would make 2022 profitability unreliable.",
+     "If any figure was derived by netting against the mis-signed COGS, other 2022 metrics may also be wrong."
+    ],
+    "severity": "high",
+    "follow_up_question": "Can you confirm 2022 COGS on a consistent sign basis and restate the 2022 gross margin?"
+   },
+   {
+    "flag_ref": "F07",
+    "plain_english": "In 2023, total assets again exceed total liabilities plus equity by 500,000, repeating the 2022 imbalance.",
+    "plausible_benign_explanations": [
+     "The same 500,000 error was carried forward from 2022 in the total assets line. The matching subtotal gap in F08 supports this.",
+     "A recurring presentation or extraction issue with one specific asset line."
+    ],
+    "plausible_concerning_explanations": [
+     "A persistent unreconciled item, such as a suspense balance or an unsupported asset, is sitting on the balance sheet.",
+     "The repeated identical gap suggests a plugged or templated figure rather than true accounting records."
+    ],
+    "severity": "high",
+    "follow_up_question": "Is the 500,000 gap in 2023 the same item as in 2022, and why was it not corrected?"
+   },
+   {
+    "flag_ref": "F08",
+    "plain_english": "In 2023, the asset components again fail to add up to reported total assets, by 500,000.",
+    "plausible_benign_explanations": [
+     "The 2022 total assets error rolled forward.",
+     "An asset category that the extraction did not map to current or non-current assets."
+    ],
+    "plausible_concerning_explanations": [
+     "Reported total assets are inflated relative to identifiable assets.",
+     "Weak close-and-reconciliation controls across multiple periods."
+    ],
+    "severity": "high",
+    "follow_up_question": "Please provide a 2023 asset roll-up that ties components to reported total assets and explains the 500,000 difference."
+   },
+   {
+    "flag_ref": "F09",
+    "plain_english": "Receivables rose 50.3% in 2024, from 14,640,000 to 21,996,800.",
+    "plausible_benign_explanations": [
+     "Large sales were concentrated near year-end and are collectible in the normal course.",
+     "Receivables returned to a normal level. DSO in 2024 matches 2022, so 2023 may have been unusually low, possibly because of factoring or early collections."
+    ],
+    "plausible_concerning_explanations": [
+     "Collections are deteriorating, or customers are stretching payments, with rising credit risk.",
+     "Revenue is being recognized aggressively, for example through channel stuffing or bill-and-hold, ahead of cash receipt."
+    ],
+    "severity": "medium",
+    "follow_up_question": "Can you provide a 2024 receivables aging and customer concentration analysis, and say whether any receivables were factored or sold in 2023?"
+   },
+   {
+    "flag_ref": "F10",
+    "plain_english": "The reported change in inventories from 2022 to 2023 is -208.9%, which is an artifact of the negative 2022 inventory value, not a real operating movement.",
+    "plausible_benign_explanations": [
+     "The swing is driven entirely by the 2022 sign error. On a consistent sign basis the balances appear similar in size.",
+     "DIO is nearly unchanged across all three years, consistent with stable inventory management."
+    ],
+    "plausible_concerning_explanations": [
+     "If the 2022 balance is not just a sign error, the true inventory movement is unknown.",
+     "Nearly identical DIO every year may mean inventory figures were derived from COGS rather than counted."
+    ],
+    "severity": "low",
+    "follow_up_question": "Once the 2022 inventory sign is corrected, what was the actual year-over-year change in inventory, and how is the balance verified (physical count or derived)?"
+   },
+   {
+    "flag_ref": "F11",
+    "plain_english": "Borrowings fell 42.8% in 2023, from 46,984,600 to 26,874,000.",
+    "plausible_benign_explanations": [
+     "Debt was repaid from operating cash flow or asset sale proceeds.",
+     "Debt was reclassified between borrowing lines (current vs non-current, or into lease liabilities), so only part of total debt is captured here."
+    ],
+    "plausible_concerning_explanations": [
+     "Debt was temporarily paid down around year-end (window dressing) and redrawn afterward, as the 2024 rebound suggests.",
+     "Debt was moved off balance sheet or into another liability caption, understating leverage."
+    ],
+    "severity": "medium",
+    "follow_up_question": "What drove the 2023 reduction in borrowings: repayment, refinancing, reclassification, or a derecognition arrangement?"
+   },
+   {
+    "flag_ref": "F12",
+    "plain_english": "Borrowings rose 61.9% in 2024, from 26,874,000 to 43,516,600, reversing most of the 2023 decline.",
+    "plausible_benign_explanations": [
+     "New financing was drawn to fund growth, capital expenditure, or an acquisition.",
+     "Debt was reclassified back into this line after a 2023 presentation change."
+    ],
+    "plausible_concerning_explanations": [
+     "Debt is funding working capital as receivables grew much faster than revenue (F14), so cash is being consumed rather than generated.",
+     "A recurring pattern of year-end debt management obscures true average leverage."
+    ],
+    "severity": "medium",
+    "follow_up_question": "What was the 2024 borrowing used for, and what are its maturity profile and covenant terms?"
+   },
+   {
+    "flag_ref": "F13",
+    "plain_english": "The reported change in COGS from 2022 to 2023 is -208.9%, which is an artifact of the negative 2022 COGS value, not a real cost movement.",
+    "plausible_benign_explanations": [
+     "The swing is driven entirely by the 2022 sign error.",
+     "Gross margin was stable at 0.42 in 2023 and 2024, consistent with a normal cost structure once the sign is corrected."
+    ],
+    "plausible_concerning_explanations": [
+     "If 2022 COGS is wrong in amount as well as sign, 2022 profitability cannot be benchmarked.",
+     "The identical percentage swing in inventories and COGS suggests the two figures are mechanically linked, which raises questions about how inventory is valued."
+    ],
+    "severity": "low",
+    "follow_up_question": "After correcting the 2022 COGS sign, what was the underlying change in cost of sales and gross margin from 2022 to 2023?"
+   },
+   {
+    "flag_ref": "F14",
+    "plain_english": "In 2024, receivables grew 50.3% while revenue grew only 7.3%, a gap of 42.9 points, and DSO lengthened from 58.4 to 81.76 days.",
+    "plausible_benign_explanations": [
+     "Payment terms were extended to a major customer, or year-end timing differed.",
+     "2023 was the outlier (DSO in 2024 equals 2022), possibly because of one-off collection efforts or factoring in 2023."
+    ],
+    "plausible_concerning_explanations": [
+     "Revenue quality is weakening, with sales booked that may not convert to cash.",
+     "Credit losses are building and may not yet be reflected in provisions."
+    ],
+    "severity": "high",
+    "follow_up_question": "How did revenue recognition, customer payment terms, and the bad-debt provision change in 2024, and how much of the receivables increase has been collected since year-end?"
+   }
+  ],
+  "overall_assessment": "Liquidity cannot be assessed because total current liabilities are missing, and the gap between receivables growth and revenue growth in 2024, together with borrowing that rose again, suggests working capital is absorbing cash. Leverage cannot be measured because total equity is missing, and borrowings fell sharply in 2023 and then rebounded in 2024, a pattern that needs explanation (repayment and redraw, reclassification, or year-end management) before any leverage view is possible. Earnings quality is hard to judge: sign errors in 2022 inventories and COGS make 2022 ratios meaningless (including an impossible gross margin), the balance sheet failed to balance in both 2022 and 2023, and the near-identical operating margin, DIO, and cash conversion figures across years raise the possibility that some figures are derived or templated rather than drawn from actual records.",
+  "top_3_priorities": [
+   "Resolve data integrity: reconcile the recurring 500,000 balance sheet and total-asset mismatches in 2022 and 2023 (F03, F04, F07, F08) and correct the 2022 sign errors in inventories and COGS (F05, F06), confirming whether the statements are audited.",
+   "Obtain total equity and total current liabilities (F01, F02), so leverage and liquidity can be assessed in light of the 2023 drop and 2024 rebound in borrowings (F11, F12), including debt maturities and covenants.",
+   "Investigate the 2024 receivables build relative to revenue (F09, F14) through an aging analysis, customer concentration review, changes in credit terms, any 2023 factoring, and collections since year-end."
+  ],
+  "_checks": {
+   "flags_covered": "14/14",
+   "unknown_refs": [],
+   "numbers_not_in_input": [],
+   "balance_flags_high": true
+  }
+ },
+ "mapping": {
+  "Cash at bank and in hand": {
+   "standard": "cash",
+   "by": "rule"
+  },
+  "Debtors": {
+   "standard": "receivables",
+   "by": "saved"
+  },
+  "Stock": {
+   "standard": "inventories",
+   "by": "saved"
+  },
+  "Total current assets": {
+   "standard": "total_current_assets",
+   "by": "rule"
+  },
+  "Tangible fixed assets": {
+   "standard": "ppe",
+   "by": "rule"
+  },
+  "Intangible assets": {
+   "standard": "intangibles",
+   "by": "rule"
+  },
+  "Total non-current assets": {
+   "standard": "total_non_current_assets",
+   "by": "rule"
+  },
+  "Total assets": {
+   "standard": "total_assets",
+   "by": "rule"
+  },
+  "Trade creditors": {
+   "standard": "payables",
+   "by": "saved"
+  },
+  "Bank loans due after one year": {
+   "standard": "borrowings",
+   "by": "saved"
+  },
+  "Total liabilities": {
+   "standard": "total_liabilities",
+   "by": "rule"
+  },
+  "Total equity and liabilities": {
+   "standard": "total_liabilities_and_equity",
+   "by": "rule"
+  },
+  "Turnover": {
+   "standard": "revenue",
+   "by": "rule"
+  },
+  "Cost of sales": {
+   "standard": "cogs",
+   "by": "rule"
+  },
+  "Operating profit": {
+   "standard": "operating_income",
+   "by": "rule"
+  },
+  "Profit for the year": {
+   "standard": "net_income",
+   "by": "rule"
+  },
+  "Cash generated from operations": {
+   "standard": "op_cash_flow",
+   "by": "rule"
+  },
+  "Dividends paid": {
+   "standard": "dividends_paid",
+   "by": "rule"
+  },
+  "Cash at bank at end of year": {
+   "standard": "cash_end_of_period",
+   "by": "rule"
+  }
+ },
+ "notes": []
+}

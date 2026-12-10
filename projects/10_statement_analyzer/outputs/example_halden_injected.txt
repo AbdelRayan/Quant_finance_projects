@@ -1,0 +1,113 @@
+                 Label mapping (check before the checks run)                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Raw label                      ┃ Standard item                ┃ Mapped by ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩
+│ Cash at bank and in hand       │ cash                         │ rule      │
+│ Debtors                        │ receivables                  │ saved     │
+│ Stock                          │ inventories                  │ saved     │
+│ Total current assets           │ total_current_assets         │ rule      │
+│ Tangible fixed assets          │ ppe                          │ rule      │
+│ Intangible assets              │ intangibles                  │ rule      │
+│ Total non-current assets       │ total_non_current_assets     │ rule      │
+│ Total assets                   │ total_assets                 │ rule      │
+│ Trade creditors                │ payables                     │ saved     │
+│ Bank loans due after one year  │ borrowings                   │ saved     │
+│ Total liabilities              │ total_liabilities            │ rule      │
+│ Total equity and liabilities   │ total_liabilities_and_equity │ rule      │
+│ Turnover                       │ revenue                      │ rule      │
+│ Cost of sales                  │ cogs                         │ rule      │
+│ Operating profit               │ operating_income             │ rule      │
+│ Profit for the year            │ net_income                   │ rule      │
+│ Cash generated from operations │ op_cash_flow                 │ rule      │
+│ Dividends paid                 │ dividends_paid               │ rule      │
+│ Cash at bank at end of year    │ cash_end_of_period           │ rule      │
+└────────────────────────────────┴──────────────────────────────┴───────────┘
+╭───────────────────────────────────────────────────────────────────── Statement analyzer ─────────────────────────────────────────────────────────────────────╮
+│ halden_FY24_injected.xlsx  ·  years 2022, 2023, 2024  ·  file units: thousands  ·  14 flags from 106 checks  ·  labels: 15 by rule, 0 by Claude, 4 saved, 0  │
+│ unmapped                                                                                                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                     Flags (found by code)                                                                      
+┏━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ ID  ┃ Type              ┃ Item                      ┃ Year ┃ Detail                                    ┃ Severity ┃ Question for management                  ┃
+┡━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ F01 │ missing_line      │ total_current_liabilities │      │ detail=total_current_liabilities not      │ medium   │ Can you provide total current            │
+│     │                   │                           │      │ found in the statement                    │          │ liabilities for each year, with the      │
+│     │                   │                           │      │                                           │          │ current portion of borrowings shown      │
+│     │                   │                           │      │                                           │          │ separately?                              │
+│ F02 │ missing_line      │ total_equity              │      │ detail=total_equity not found in the      │ high     │ Please provide the full statement of     │
+│     │                   │                           │      │ statement                                 │          │ changes in equity and total equity for   │
+│     │                   │                           │      │                                           │          │ each year. Has equity been negative at   │
+│     │                   │                           │      │                                           │          │ any point?                               │
+│ F03 │ balance_mismatch  │ total_assets              │ 2022 │ assets=89,347,000.0,                      │ high     │ Can you reconcile 2022 total assets to   │
+│     │                   │                           │      │ liab_equity=88,847,000.0, gap=500,000.0   │          │ the sum of its components and to total   │
+│     │                   │                           │      │                                           │          │ liabilities plus equity, and identify    │
+│     │                   │                           │      │                                           │          │ the 500,000 difference?                  │
+│ F04 │ subtotal_mismatch │ total_assets              │ 2022 │ detail=current + non-current assets,      │ high     │ Which asset line accounts for the        │
+│     │                   │                           │      │ gap=-500,000.0                            │          │ 500,000 difference between the           │
+│     │                   │                           │      │                                           │          │ components and reported total assets in  │
+│     │                   │                           │      │                                           │          │ 2022?                                    │
+│ F05 │ sign_error        │ inventories               │ 2022 │ value=-9,257,000.0                        │ high     │ Can you confirm the correct sign and     │
+│     │                   │                           │      │                                           │          │ amount of 2022 inventories and explain   │
+│     │                   │                           │      │                                           │          │ how the negative value arose?            │
+│ F06 │ sign_error        │ cogs                      │ 2022 │ value=-48,720,000.0                       │ high     │ Can you confirm 2022 COGS on a           │
+│     │                   │                           │      │                                           │          │ consistent sign basis and restate the    │
+│     │                   │                           │      │                                           │          │ 2022 gross margin?                       │
+│ F07 │ balance_mismatch  │ total_assets              │ 2023 │ assets=94,023,000.0,                      │ high     │ Is the 500,000 gap in 2023 the same item │
+│     │                   │                           │      │ liab_equity=93,523,000.0, gap=500,000.0   │          │ as in 2022, and why was it not           │
+│     │                   │                           │      │                                           │          │ corrected?                               │
+│ F08 │ subtotal_mismatch │ total_assets              │ 2023 │ detail=current + non-current assets,      │ high     │ Please provide a 2023 asset roll-up that │
+│     │                   │                           │      │ gap=-500,000.0                            │          │ ties components to reported total assets │
+│     │                   │                           │      │                                           │          │ and explains the 500,000 difference.     │
+│ F09 │ yoy_swing         │ receivables               │ 2024 │ prior=14,640,000.0, current=21,996,800.0, │ medium   │ Can you provide a 2024 receivables aging │
+│     │                   │                           │      │ change_pct=50.3                           │          │ and customer concentration analysis, and │
+│     │                   │                           │      │                                           │          │ say whether any receivables were         │
+│     │                   │                           │      │                                           │          │ factored or sold in 2023?                │
+│ F10 │ yoy_swing         │ inventories               │ 2023 │ prior=-9,257,000.0, current=10,083,000.0, │ low      │ Once the 2022 inventory sign is          │
+│     │                   │                           │      │ change_pct=-208.9                         │          │ corrected, what was the actual           │
+│     │                   │                           │      │                                           │          │ year-over-year change in inventory, and  │
+│     │                   │                           │      │                                           │          │ how is the balance verified (physical    │
+│     │                   │                           │      │                                           │          │ count or derived)?                       │
+│ F11 │ yoy_swing         │ borrowings                │ 2023 │ prior=46,984,600.0, current=26,874,000.0, │ medium   │ What drove the 2023 reduction in         │
+│     │                   │                           │      │ change_pct=-42.8                          │          │ borrowings: repayment, refinancing,      │
+│     │                   │                           │      │                                           │          │ reclassification, or a derecognition     │
+│     │                   │                           │      │                                           │          │ arrangement?                             │
+│ F12 │ yoy_swing         │ borrowings                │ 2024 │ prior=26,874,000.0, current=43,516,600.0, │ medium   │ What was the 2024 borrowing used for,    │
+│     │                   │                           │      │ change_pct=61.9                           │          │ and what are its maturity profile and    │
+│     │                   │                           │      │                                           │          │ covenant terms?                          │
+│ F13 │ yoy_swing         │ cogs                      │ 2023 │ prior=-48,720,000.0,                      │ low      │ After correcting the 2022 COGS sign,     │
+│     │                   │                           │      │ current=53,070,000.0, change_pct=-208.9   │          │ what was the underlying change in cost   │
+│     │                   │                           │      │                                           │          │ of sales and gross margin from 2022 to   │
+│     │                   │                           │      │                                           │          │ 2023?                                    │
+│ F14 │ divergence        │ receivables               │ 2024 │ detail=receivables growth minus revenue   │ high     │ How did revenue recognition, customer    │
+│     │                   │                           │      │ growth, item_growth_pct=50.3,             │          │ payment terms, and the bad-debt          │
+│     │                   │                           │      │ base_growth_pct=7.3, gap_pts=42.9         │          │ provision change in 2024, and how much   │
+│     │                   │                           │      │                                           │          │ of the receivables increase has been     │
+│     │                   │                           │      │                                           │          │ collected since year-end?                │
+└─────┴───────────────────┴───────────────────────────┴──────┴───────────────────────────────────────────┴──────────┴──────────────────────────────────────────┘
+                   Ratios                   
+┏━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃ Ratio            ┃  2022 ┃  2023 ┃  2024 ┃
+┡━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ current_ratio    │       │       │       │
+│ debt_to_equity   │       │       │       │
+│ dso_days         │ 81.76 │ 58.40 │ 81.76 │
+│ dio_days         │ 69.35 │ 69.35 │ 69.35 │
+│ gross_margin     │  1.58 │  0.42 │  0.42 │
+│ operating_margin │  0.12 │  0.12 │  0.12 │
+│ cash_conversion  │  1.25 │  1.25 │  1.25 │
+└──────────────────┴───────┴───────┴───────┘
+╭──────────────────────────────────────────────────────── Overall assessment (Claude, from the flags) ─────────────────────────────────────────────────────────╮
+│ Liquidity cannot be assessed because total current liabilities are missing, and the gap between receivables growth and revenue growth in 2024, together with │
+│ borrowing that rose again, suggests working capital is absorbing cash. Leverage cannot be measured because total equity is missing, and borrowings fell      │
+│ sharply in 2023 and then rebounded in 2024, a pattern that needs explanation (repayment and redraw, reclassification, or year-end management) before any     │
+│ leverage view is possible. Earnings quality is hard to judge: sign errors in 2022 inventories and COGS make 2022 ratios meaningless (including an impossible │
+│ gross margin), the balance sheet failed to balance in both 2022 and 2023, and the near-identical operating margin, DIO, and cash conversion figures across   │
+│ years raise the possibility that some figures are derived or templated rather than drawn from actual records.                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Top 3 priorities: Resolve data integrity: reconcile the recurring 500,000 balance sheet and total-asset mismatches in 2022 and 2023 (F03, F04, F07, F08) and 
+correct the 2022 sign errors in inventories and COGS (F05, F06), confirming whether the statements are audited. | Obtain total equity and total current 
+liabilities (F01, F02), so leverage and liquidity can be assessed in light of the 2023 drop and 2024 rebound in borrowings (F11, F12), including debt maturities
+and covenants. | Investigate the 2024 receivables build relative to revenue (F09, F14) through an aging analysis, customer concentration review, changes in 
+credit terms, any 2023 factoring, and collections since year-end.
+Checks on Claude's answer: {'flags_covered': '14/14', 'unknown_refs': [], 'numbers_not_in_input': [], 'balance_flags_high': True}
+Wrote outputs/halden_FY24_injected_flags.json and outputs/halden_FY24_injected_annotated.xlsx
